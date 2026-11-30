@@ -8,13 +8,15 @@ TODAY="$(date +%F)"
 LOG_FILE="$LOG_DIR/daily-$TODAY.log"
 
 export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
+AGY_MODEL="${AGY_MODEL:-claude-opus-4-6-thinking}"
 
 {
-  echo "[$(date -Iseconds)] Starting daily-ai-info-hub daily run..."
+  echo "[$(date -Iseconds)] Starting daily-ai-info-hub daily run (model=$AGY_MODEL)..."
   cd "$REPO_DIR"
 
   "$HOME/.local/bin/agy" -p \
-    "Read AGENTS.md, config/*, and state/dedup_index.jsonl. Define and dispatch parallel flash worker subagents (Gmail, Defense/Gov 13 sites, Tech/Cloud 9 sites, Academic 13 sources) per AGENTS.md, then synthesize today's daily delta for $TODAY into runs/$TODAY/{daily_ai_info_hub.html,briefing.md,coverage.csv,audit.md} and update state/dedup_index.jsonl." \
+    "Read AGENTS.md, config/AOS.md, config/*, and state/dedup_index.jsonl. Follow AGENTS.md + config/AOS.md (use scripts/run_opus_worker.sh for deep paper extraction if needed, collect 1-2 relevant 2026/2027 Top Venue papers alongside fresh preprints, and record source_origin + venue_name on every paper) to produce runs/$TODAY/{daily_ai_info_hub.html,briefing.md,coverage.csv,audit.md} and update state/dedup_index.jsonl." \
+    --model "$AGY_MODEL" \
     --dangerously-skip-permissions \
     --print-timeout 900s
 

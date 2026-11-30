@@ -26,11 +26,11 @@ arXiv,success_results,"site:arxiv.org/abs/2611 (""UAV"" OR ""uncertainty"" OR ""
 alphaXiv,success_results,"site:alphaxiv.org/abs/2611 (""uncertainty"" OR ""calibration"" OR ""multi-agent"" OR ""falsification"" OR ""self-improvement"" OR ""recursive"")",7d,Checked FGSE (2611.14326), TT-RSI, MA-ICP; prior 11-28/29 items deduped
 Hugging Face,success_results,"site:huggingface.co/papers/2611 (""uncertainty"" OR ""agent"" OR ""calibration"" OR ""safety"" OR ""robotics"" OR ""UAV"")",72h,Nov 30 Daily Papers: 2611.37375 LightDecision-1, 2611.36564 LEAP, 2611.35081 EponaX
 OpenReview,success_empty,"site:openreview.net (""NeurIPS"" OR ""ICLR"" OR ""CoRL"" OR ""AAMAS"") 2026 (""uncertainty"" OR ""calibration"" OR ""multi-agent"" OR ""falsification"")",7d,ICLR/NeurIPS 2026 calibration & multi-agent papers checked; no new 7d delta
-PMLR,success_empty,"site:proceedings.mlr.press 2026 (""uncertainty"" OR ""calibration"" OR ""multi-agent"" OR ""autonomous"")",7d,UAI 2026 Vol. 337 checked; outside 7d window
+PMLR,success_results,"site:proceedings.mlr.press 2026 (""uncertainty"" OR ""calibration"" OR ""multi-agent"" OR ""autonomous"")",2026-2027-venue,UAI 2026 Vol. 337 kostka26a selected (Track A / CUSP multi-agent UQ)
 other formal proceedings,success_empty,"(""NeurIPS 2026"" OR ""EMNLP 2026"" OR ""CoRL 2026"" OR ""MILCOM 2026"") (""uncertainty"" OR ""calibration"" OR ""falsification"" OR ""UAV"") proceedings",7d,NeurIPS/EMNLP/CoRL/MILCOM 2026 checked; outside 7d window
 Semantic Scholar,success_results,"site:semanticscholar.org 2026 ""multi-agent"" (""uncertainty"" OR ""falsification"")",auxiliary,ACL 2026 MATU & Agent UQ & ICML 2026 Vanishing Uncertainty indexed (>7d)
 OpenAlex,success_results,"site:openalex.org 2026 (""uncertainty quantification"" OR ""calibration"") (""multi-agent"" OR ""UAV"")",auxiliary,EMNLP 2026 PropUQ-MAS / MASCAL & multi-UAV calibration indexed (>7d)
-ACL Anthology,success_results,"site:aclanthology.org 2026 ""uncertainty"" OR ""calibration"" ""EMNLP"" OR ""ACL""",auxiliary,EMNLP/UncertaiNLP 2026 CoCA, UIKD, CUD, TAC indexed (>7d)
+ACL Anthology,success_results,"site:aclanthology.org 2026 ""uncertainty"" OR ""calibration"" ""EMNLP"" OR ""ACL""",2026-2027-venue,ACL 2026 MATU (2026.acl-long.737) selected; EMNLP/UncertaiNLP 2026 indexed
 CVF,success_results,"site:openaccess.thecvf.com 2026 ""UAV"" OR ""uncertainty"" OR ""remote sensing""",auxiliary,CVPR/WACV 2026 UAV-CB, UAVLight, RaUF indexed (>7d)
 IEEE Xplore,success_empty,"site:ieeexplore.ieee.org 2026 ""UAV"" ""ISR"" OR ""uncertainty"" ""multi-agent""",auxiliary,Portal search summary returned; no new 7d delta
 ACM DL,success_results,"""dl.acm.org"" 2026 ""multi-agent"" ""uncertainty"" OR ""AAMAS 2026""",auxiliary,AAMAS 2026 MISTNU extended abstract indexed (>7d)

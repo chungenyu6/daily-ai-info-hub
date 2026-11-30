@@ -22,7 +22,7 @@
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1">
           <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-            Configuration v1.2 · Local &amp; GitHub Pages
+            Configuration v1.4 · Local &amp; GitHub Pages
           </span>
           <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-500/20 text-sky-300 border border-sky-500/30">
             2026-11-30 每日增量 (Delta)
@@ -47,7 +47,7 @@
         </div>
         <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
           <div class="text-[11px] text-slate-400">新增論文雷達</div>
-          <div class="text-lg font-bold text-sky-400">6</div>
+          <div class="text-lg font-bold text-sky-400">8</div>
         </div>
         <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
           <div class="text-[11px] text-slate-400">已收藏</div>
@@ -75,7 +75,7 @@
         今日增量總覽 (15)
       </button>
       <button type="button" data-tab="radar" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200">
-        Research Radar 雙軌 (6)
+        Research Radar 雙軌 (8)
       </button>
       <button type="button" data-tab="coverage" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200">
         來源覆蓋與 3 日趨勢
@@ -137,10 +137,12 @@
             <option value="Multi-Agent System">Multi-Agent System</option>
             <option value="Agent Safety">Agent Safety</option>
             <option value="Robotics">Robotics</option>
+            <option value="CUSP">CUSP</option>
             <option value="AI 趨勢">AI 趨勢</option>
           </select>
         </div>
       </div>
+      <div id="radarOriginStats" class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm flex flex-wrap items-center gap-2 text-xs"></div>
       <div id="radarCards" class="space-y-4"></div>
     </section>
 
@@ -165,8 +167,8 @@
           <div class="flex flex-wrap gap-2">
             <select id="coverageStatusFilter" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
               <option value="all">全部狀態 (36)</option>
-              <option value="success_results">success_results (14)</option>
-              <option value="success_empty">success_empty (22)</option>
+              <option value="success_results">success_results (15)</option>
+              <option value="success_empty">success_empty (21)</option>
               <option value="failed">failed (0)</option>
             </select>
             <input id="coverageSearch" type="search" placeholder="搜尋來源名稱或查詢詞..." class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg" />
@@ -360,8 +362,44 @@
 
     const RADAR_PAPERS = [
       {
+        id: "r-acl26-matu",
+        track: "core",
+        source_origin: "Top Venue",
+        venue_name: "ACL 2026",
+        title: "Every Response Counts: Quantifying Uncertainty of LLM-based Multi-Agent Systems through Tensor Decomposition",
+        venue: "ACL 2026 (Long Paper)",
+        date: "2026-07 (2026 Top Venue 精選)",
+        status: "Peer-reviewed",
+        tags: ["Multi-Agent System", "AI Reliability"],
+        url: "https://aclanthology.org/2026.acl-long.737/",
+        problem: "現有不確定性量化多針對單輪輸出，無法處理多代理系統（MAS）中多步推理的級聯不確定性、溝通路徑變異與拓撲多樣性。",
+        method: "提出 MATU 框架，將完整推理軌跡表示為嵌入矩陣，並把多次執行組織為高階張量進行張量分解，藉以分離並量化不同來源的不確定性。",
+        results: "在多種任務與不同代理溝通拓撲結構下，皆能穩健估計整體不確定性，實現跨架構的通用 UQ 度量。",
+        limits: "摘要未明列具體計算開銷；依方法特性推論，張量分解成本可能隨代理數量與推理步數增加而上升。",
+        alignment: "直接對應多代理推理與集體不確定性量化（Multi-Agent UQ）。"
+      },
+      {
+        id: "r-uai26-kostka",
+        track: "core",
+        source_origin: "Top Venue",
+        venue_name: "UAI 2026",
+        title: "Controlling Uncertainty and Hallucination Risk in Multi-Agent Fact Verification",
+        venue: "UAI 2026 (PMLR Vol. 337)",
+        date: "2026-08 (2026 Top Venue 精選)",
+        status: "Peer-reviewed",
+        tags: ["Multi-Agent System", "AI Reliability", "Agent Safety", "CUSP"],
+        url: "https://proceedings.mlr.press/v337/kostka26a.html",
+        problem: "當多代理系統共享相同偏差時，「諂媚式共識」會把相關錯誤偽裝成強烈一致，導致幻覺風險與未校準信心缺乏部署級統計保證。",
+        method: "提出 Score Deviation penalty 在事證分歧上升時直接下調信心，再以 Learn-Then-Test 校準程序轉為可證明約束預期虛假發現率（FDR）的決策門檻。",
+        results: "在嚴格 2% 風險預算下，召回率達 71.7%（樸素基線僅 47.4%），顯著降低校準保守度。",
+        limits: "細節與消融實驗局限需參閱 PMLR v337 pp. 3143–3161 完整論文。",
+        alignment: "高度貼合 CUSP、多代理幻覺控制與具統計保證之不確定性校準。"
+      },
+      {
         id: "r-37888",
         track: "core",
+        source_origin: "arXiv",
+        venue_name: "",
         title: "Localization Is Sufficient for GPS-Denied Aerial Navigation",
         venue: "arXiv:2611.37888",
         date: "2026-11-30 (Submitted Nov 27)",
@@ -377,6 +415,8 @@
       {
         id: "r-36564",
         track: "core",
+        source_origin: "Hugging Face",
+        venue_name: "",
         title: "LEAP: Lean as Policy for Verifiable Robot Control",
         venue: "arXiv:2611.36564 · HF Papers",
         date: "2026-11-30 (Submitted Nov 26)",
@@ -392,6 +432,8 @@
       {
         id: "r-37375",
         track: "core",
+        source_origin: "Hugging Face",
+        venue_name: "",
         title: "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model",
         venue: "arXiv:2611.37375 · HF Daily Papers",
         date: "2026-11-30 (Submitted Nov 27)",
@@ -407,6 +449,8 @@
       {
         id: "r-35547",
         track: "core",
+        source_origin: "arXiv",
+        venue_name: "",
         title: "Collective Intelligence or Collective Error? Social-Epistemic Dynamics in Diverse Multi-Agent Societies",
         venue: "arXiv:2611.35547",
         date: "2026-11-30 (Submitted Nov 26)",
@@ -422,6 +466,8 @@
       {
         id: "r-35642",
         track: "core",
+        source_origin: "arXiv",
+        venue_name: "",
         title: "Guardrails Between Agents: Enforcing Rules in a Simulated Society of AI Agents",
         venue: "arXiv:2611.35642",
         date: "2026-11-30 (Submitted Nov 26)",
@@ -437,6 +483,8 @@
       {
         id: "r-35081",
         track: "trend",
+        source_origin: "Hugging Face",
+        venue_name: "",
         title: "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
         venue: "arXiv:2611.35081 · HF Daily Papers",
         date: "2026-11-30 (Submitted Nov 25)",
@@ -479,11 +527,11 @@
       { source: "alphaXiv", status: "success_results", window: "7d", query: "site:alphaxiv.org/abs/2611 (\"uncertainty\" OR \"calibration\" OR \"multi-agent\" OR \"falsification\" OR \"self-improvement\" OR \"recursive\")", note: "Checked FGSE (2611.14326), TT-RSI, MA-ICP; prior 11-28/29 items deduped" },
       { source: "Hugging Face", status: "success_results", window: "72h", query: "site:huggingface.co/papers/2611 (\"uncertainty\" OR \"agent\" OR \"calibration\" OR \"safety\" OR \"robotics\" OR \"UAV\")", note: "Nov 30 Daily Papers: 2611.37375 LightDecision-1, 2611.36564 LEAP, 2611.35081 EponaX" },
       { source: "OpenReview", status: "success_empty", window: "7d", query: "site:openreview.net (\"NeurIPS\" OR \"ICLR\" OR \"CoRL\" OR \"AAMAS\") 2026 (\"uncertainty\" OR \"calibration\" OR \"multi-agent\" OR \"falsification\")", note: "ICLR/NeurIPS 2026 calibration & multi-agent papers checked; no new 7d delta" },
-      { source: "PMLR", status: "success_empty", window: "7d", query: "site:proceedings.mlr.press 2026 (\"uncertainty\" OR \"calibration\" OR \"multi-agent\" OR \"autonomous\")", note: "UAI 2026 Vol. 337 checked; outside 7d window" },
+      { source: "PMLR", status: "success_results", window: "2026-2027-venue", query: "site:proceedings.mlr.press 2026 (\"uncertainty\" OR \"calibration\" OR \"multi-agent\" OR \"autonomous\")", note: "UAI 2026 Vol. 337 kostka26a selected (Track A / CUSP multi-agent UQ)" },
       { source: "other formal proceedings", status: "success_empty", window: "7d", query: "(\"NeurIPS 2026\" OR \"EMNLP 2026\" OR \"CoRL 2026\" OR \"MILCOM 2026\") (\"uncertainty\" OR \"calibration\" OR \"falsification\" OR \"UAV\") proceedings", note: "NeurIPS/EMNLP/CoRL/MILCOM 2026 checked; outside 7d window" },
       { source: "Semantic Scholar", status: "success_results", window: "auxiliary", query: "site:semanticscholar.org 2026 \"multi-agent\" (\"uncertainty\" OR \"falsification\")", note: "ACL 2026 MATU & Agent UQ & ICML 2026 Vanishing Uncertainty indexed (>7d)" },
       { source: "OpenAlex", status: "success_results", window: "auxiliary", query: "site:openalex.org 2026 (\"uncertainty quantification\" OR \"calibration\") (\"multi-agent\" OR \"UAV\")", note: "EMNLP 2026 PropUQ-MAS / MASCAL & multi-UAV calibration indexed (>7d)" },
-      { source: "ACL Anthology", status: "success_results", window: "auxiliary", query: "site:aclanthology.org 2026 \"uncertainty\" OR \"calibration\" \"EMNLP\" OR \"ACL\"", note: "EMNLP/UncertaiNLP 2026 CoCA, UIKD, CUD, TAC indexed (>7d)" },
+      { source: "ACL Anthology", status: "success_results", window: "2026-2027-venue", query: "site:aclanthology.org 2026 \"uncertainty\" OR \"calibration\" \"EMNLP\" OR \"ACL\"", note: "ACL 2026 MATU (2026.acl-long.737) selected; EMNLP/UncertaiNLP 2026 indexed" },
       { source: "CVF", status: "success_results", window: "auxiliary", query: "site:openaccess.thecvf.com 2026 \"UAV\" OR \"uncertainty\" OR \"remote sensing\"", note: "CVPR/WACV 2026 UAV-CB, UAVLight, RaUF indexed (>7d)" },
       { source: "IEEE Xplore", status: "success_empty", window: "auxiliary", query: "site:ieeexplore.ieee.org 2026 \"UAV\" \"ISR\" OR \"uncertainty\" \"multi-agent\"", note: "Portal search summary returned; no new 7d delta" },
       { source: "ACM DL", status: "success_results", window: "auxiliary", query: "\"dl.acm.org\" 2026 \"multi-agent\" \"uncertainty\" OR \"AAMAS 2026\"", note: "AAMAS 2026 MISTNU extended abstract indexed (>7d)" },
@@ -553,6 +601,17 @@
     }
 
     function renderRadar() {
+      const originCounts = {};
+      const venueCounts = {};
+      for (const p of RADAR_PAPERS) {
+        originCounts[p.source_origin] = (originCounts[p.source_origin] || 0) + 1;
+        if (p.venue_name) venueCounts[p.venue_name] = (venueCounts[p.venue_name] || 0) + 1;
+      }
+      document.getElementById("radarOriginStats").innerHTML =
+        `<span class="font-bold text-slate-900 mr-1">今日論文來源組成 (${RADAR_PAPERS.length} 篇)：</span>` +
+        Object.entries(originCounts).map(([k, v]) => `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">${k}: ${v}</span>`).join("") +
+        Object.entries(venueCounts).map(([k, v]) => `<span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 font-semibold">頂會 ${k}: ${v}</span>`).join("");
+
       const filtered = RADAR_PAPERS.filter(p => {
         if (state.radarTrack !== "all" && p.track !== state.radarTrack) return false;
         if (state.radarTag !== "all" && !p.tags.includes(state.radarTag)) return false;
@@ -566,8 +625,9 @@
               <div>
                 <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
                   <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${p.track === 'core' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-purple-50 text-purple-700 border border-purple-200'}">${p.track === 'core' ? '個人研究相關' : '整體 AI 趨勢'}</span>
-                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">${p.status}</span>
-                  <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-700">${p.venue} · ${p.date}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${p.source_origin === 'Top Venue' ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-sky-50 text-sky-700 border border-sky-200'}">${p.venue_name || p.source_origin}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700">${p.status}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-50 text-slate-600 border border-slate-200">${p.venue} · ${p.date}</span>
                   ${p.tags.map(t => `<span class="px-2 py-0.5 rounded text-[11px] bg-slate-50 text-slate-700 border border-slate-200">${t}</span>`).join("")}
                 </div>
                 <h3 class="text-sm sm:text-base font-bold text-slate-900">
@@ -619,8 +679,8 @@
       new Chart(document.getElementById("chartCoverageStatus"), {
         type: "doughnut",
         data: {
-          labels: ["success_results (14)", "success_empty (22)", "failed (0)"],
-          datasets: [{ data: [14, 22, 0], backgroundColor: ["#10b981", "#94a3b8", "#f43f5e"], borderWidth: 1 }]
+          labels: ["success_results (15)", "success_empty (21)", "failed (0)"],
+          datasets: [{ data: [15, 21, 0], backgroundColor: ["#10b981", "#94a3b8", "#f43f5e"], borderWidth: 1 }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
       });
@@ -631,7 +691,7 @@
           datasets: [
             { label: "成功查詢來源數", data: [36, 36, 36], backgroundColor: "#0ea5e9", borderRadius: 4 },
             { label: "新增增量情報數", data: [19, 6, 15], backgroundColor: "#0f172a", borderRadius: 4 },
-            { label: "新增論文雷達數", data: [10, 4, 6], backgroundColor: "#10b981", borderRadius: 4 }
+            { label: "新增論文雷達數", data: [10, 4, 8], backgroundColor: "#10b981", borderRadius: 4 }
           ]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true } } }

@@ -8,13 +8,15 @@ WEEK_ID="$(date +%G-W%V)"
 LOG_FILE="$LOG_DIR/weekly-$WEEK_ID.log"
 
 export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
+AGY_MODEL="${AGY_MODEL:-claude-opus-4-6-thinking}"
 
 {
-  echo "[$(date -Iseconds)] Starting daily-ai-info-hub weekly synthesis ($WEEK_ID)..."
+  echo "[$(date -Iseconds)] Starting daily-ai-info-hub weekly synthesis ($WEEK_ID, model=$AGY_MODEL)..."
   cd "$REPO_DIR"
 
   "$HOME/.local/bin/agy" -p \
-    "Read AGENTS.md, config/WEEKLY_REVIEW.md, config/RESEARCH_PROFILE.md, and the past 7 days of runs/*/briefing.md and runs/*/daily_ai_info_hub.html. Synthesize this week's highlights per config/WEEKLY_REVIEW.md and write runs/weekly-$WEEK_ID/weekly_digest.md and runs/weekly-$WEEK_ID/weekly_digest.json (strictly sanitized, Traditional Chinese)." \
+    "Read AGENTS.md, config/WEEKLY_REVIEW.md, config/RESEARCH_PROFILE.md, and the past 7 days of runs/*/briefing.md and runs/*/daily_ai_info_hub.html. Synthesize this week's highlights per config/WEEKLY_REVIEW.md (including source_breakdown and venue_breakdown) and write runs/weekly-$WEEK_ID/weekly_digest.md and runs/weekly-$WEEK_ID/weekly_digest.json (strictly sanitized, Traditional Chinese)." \
+    --model "$AGY_MODEL" \
     --dangerously-skip-permissions \
     --print-timeout 900s
 

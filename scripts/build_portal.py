@@ -9,6 +9,41 @@ import subprocess
 ROOT = Path(__file__).resolve().parent.parent
 
 WEEKDAYS_ZH = ["週一", "週二", "週三", "週四", "週五", "週六", "週日"]
+KNOWN_VENUES = [
+    "NeurIPS", "ICML", "ICLR", "AAAI", "IJCAI", "UAI", "AISTATS", "AAMAS",
+    "CVPR", "ICCV", "ECCV", "WACV", "BMVC", "ACL", "EMNLP", "NAACL", "EACL",
+    "COLM", "RSS", "CoRL", "ICRA", "IROS", "MLSys", "KDD", "ECML-PKDD", "MILCOM",
+]
+
+
+def classify_paper_origin(paper: dict) -> tuple[str, str]:
+    explicit_origin = paper.get("source_origin")
+    explicit_venue = paper.get("venue_name")
+    venue_text = f"{paper.get('venue', '')} {paper.get('url', '')} {paper.get('status', '')}"
+
+    venue_name = explicit_venue or ""
+    if not venue_name:
+        for v in KNOWN_VENUES:
+            m = re.search(rf"\b{re.escape(v)}(?:\s+(?:202[67]))?\b", venue_text)
+            if m:
+                yr = re.search(r"202[67]", venue_text)
+                venue_name = f"{v} {yr.group(0)}" if yr else v
+                break
+
+    if explicit_origin in {"arXiv", "Hugging Face", "alphaXiv", "Top Venue"}:
+        origin = explicit_origin
+    elif venue_name or paper.get("status") in {"Peer-reviewed", "Workshop"}:
+        origin = "Top Venue"
+    elif "huggingface.co" in venue_text.lower() or "hf " in venue_text.lower() or "hugging face" in venue_text.lower():
+        origin = "Hugging Face"
+    elif "alphaxiv" in venue_text.lower():
+        origin = "alphaXiv"
+    elif "arxiv" in venue_text.lower():
+        origin = "arXiv"
+    else:
+        origin = paper.get("status") or "Other"
+
+    return origin, venue_name
 
 
 def extract_js_array(html_text: str, var_name: str) -> list[dict]:
@@ -74,6 +109,10 @@ def collect_runs() -> list[dict]:
         html_text = html_path.read_text(encoding="utf-8")
         briefing_items = extract_js_array(html_text, "BRIEFING_ITEMS")
         radar_papers = extract_js_array(html_text, "RADAR_PAPERS")
+        for rp in radar_papers:
+            origin, vname = classify_paper_origin(rp)
+            rp["source_origin"] = origin
+            rp["venue_name"] = vname
         bookmark_key = extract_bookmark_key(html_text, date_str)
         coverage_rate, ok_res, ok_emp, failed = extract_coverage_summary(run_dir, html_text)
         summary_snippet = extract_summary_snippet(run_dir, html_text)
@@ -173,7 +212,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
         <h1 class="text-xl sm:text-2xl font-bold tracking-tight">daily-ai-info-hub 情報與研究總覽中心</h1>
         <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-          一站式回顧每日互動儀表板、每週精華摘要、跨日收藏庫與雙軌 Research Radar 全文檢索
+          一站式回顧每日互動儀表板、每週精華摘要、跨日收藏庫、論文來源／Top Venue 統計與全文檢索
         </p>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
@@ -197,7 +236,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </header>
 
-  <!-- HUB-ONLY SYSTEM ALERTS (OAuth expiry, failed sources, privacy checks) -->
   <div id="hubAlertsContainer" class="hidden border-b"></div>
 
   <nav class="bg-white border-b border-slate-200 sticky top-0 z-20">
@@ -216,7 +254,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           🔍 跨日檢索與論文庫
         </button>
         <button type="button" data-tab="trends" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200">
-          📊 長期趨勢與稽核
+          📊 來源統計與月度稽核
         </button>
       </div>
       <a id="btnOpenLatestTab" href="__LATEST_PATH__" target="_blank" rel="noopener noreferrer"
@@ -227,7 +265,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   </nav>
 
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
-    <!-- TAB 1: DAILY ARCHIVE + LIVE VIEWER -->
     <section id="tab-archive" class="space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <aside class="lg:col-span-4 space-y-3">
@@ -263,13 +300,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
     </section>
 
-    <!-- TAB 2: WEEKLY SYNTHESIS -->
     <section id="tab-weekly" class="hidden space-y-5">
       <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
           <h2 class="text-base font-bold text-slate-900">每週精華摘要（Weekly Synthesis）</h2>
           <p class="text-xs text-slate-500 mt-0.5">
-            每週日維持正常每日增量收集（08:00 CST）後，於 08:20 CST 自動回顧過去 7 天（週一至週日），結合 Track A 研究匹配度、跨來源交叉熱度與量化實證突破產出精選。
+            每週日維持正常每日增量收集（08:00 CST）後，於 08:20 CST 回顧過去 7 天，優先彙整 2026/2027 Top Venue 正式論文、Track A 高匹配突破與跨來源熱榜，並統計本週論文來源組成。
           </p>
         </div>
         <span class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">
@@ -279,7 +315,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div id="weeklyContent" class="space-y-5"></div>
     </section>
 
-    <!-- TAB 3: SAVED BOOKMARKS HUB -->
     <section id="tab-saved" class="hidden space-y-5">
       <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
@@ -315,18 +350,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div id="savedCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- TAB 4: CROSS-DAY SEARCH & RADAR -->
     <section id="tab-search" class="hidden space-y-5">
       <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
             <h2 class="text-base font-bold text-slate-900">跨日全文檢索與 Research Radar 總庫</h2>
-            <p class="text-xs text-slate-500">一次搜尋所有歷史情報卡片與雙軌研究論文，並可直接加入或取消收藏。</p>
+            <p class="text-xs text-slate-500">一次搜尋所有歷史情報卡片與雙軌研究論文，支援依來源（arXiv / HF / alphaXiv / Top Venue）篩選並直接收藏。</p>
           </div>
           <div class="text-xs text-slate-500">符合結果：<span id="globalSearchCount" class="font-semibold text-slate-900">0</span> 筆</div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-          <input id="globalSearchInput" type="search" placeholder="搜尋關鍵字 (UAV, UQ, Lean, DRAM...)" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <input id="globalSearchInput" type="search" placeholder="搜尋關鍵字 (UAV, UQ, ACL...)" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900" />
           <select id="globalTypeFilter" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
             <option value="all">全部類型 (情報 + 論文)</option>
             <option value="briefing">僅看每日情報卡片</option>
@@ -343,6 +377,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <option value="產業財務">產業財務</option>
             <option value="即將截止提醒">即將截止提醒</option>
           </select>
+          <select id="globalOriginFilter" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
+            <option value="all">全部論文來源</option>
+            <option value="Top Venue">Top Venue (頂會論文)</option>
+            <option value="arXiv">arXiv</option>
+            <option value="Hugging Face">Hugging Face</option>
+            <option value="alphaXiv">alphaXiv</option>
+          </select>
           <select id="globalDateFilter" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
             <option value="all">全部日期</option>
           </select>
@@ -352,7 +393,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div id="globalSearchCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- TAB 5: TRENDS & MONTHLY AUDITS -->
     <section id="tab-trends" class="hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
@@ -362,6 +402,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
           <h3 class="text-sm font-bold text-slate-900 mb-3">累積情報主題分布</h3>
           <div class="relative h-72"><canvas id="chartPortalTopics"></canvas></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">論文來源組成統計 (arXiv / HF / alphaXiv / Top Venue)</h3>
+          <div class="relative h-72"><canvas id="chartPaperOrigins"></canvas></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">Top Venue 頂會論文分布 (2026 / 2027)</h3>
+          <div class="relative h-72"><canvas id="chartTopVenues"></canvas></div>
         </div>
       </div>
 
@@ -444,7 +492,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           url: b.url || "#",
           summary: b.summary || "",
           relevance: b.relevance || "",
-          track: ""
+          track: "",
+          sourceOrigin: "",
+          venueName: ""
         });
       }
       for (const r of run.radar_papers) {
@@ -465,9 +515,24 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           results: r.results || "",
           limits: r.limits || "",
           tags: Array.isArray(r.tags) ? r.tags : [],
-          track: r.track || "core"
+          track: r.track || "core",
+          sourceOrigin: r.source_origin || "arXiv",
+          venueName: r.venue_name || ""
         });
       }
+    }
+
+    function computePaperBreakdown(papers) {
+      const origins = {};
+      const venues = {};
+      for (const p of papers) {
+        const org = p.sourceOrigin || "Other";
+        origins[org] = (origins[org] || 0) + 1;
+        if (p.venueName) {
+          venues[p.venueName] = (venues[p.venueName] || 0) + 1;
+        }
+      }
+      return { origins, venues };
     }
 
     function readBookmarksForKey(storageKey) {
@@ -573,6 +638,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       document.getElementById("archiveDateList").innerHTML = filtered.length ? filtered.map(r => {
         const active = r.date === portalState.selectedDate;
         const okRate = r.failed === 0;
+        const topVenueCount = (r.radar_papers || []).filter(p => p.source_origin === "Top Venue").length;
         return `
           <button type="button" data-run-date="${escapeHtml(r.date)}"
             class="run-select-btn w-full text-left p-3 rounded-xl border transition ${active ? "bg-slate-900 text-white border-slate-900 shadow-sm" : "bg-slate-50 hover:bg-slate-100 text-slate-900 border-slate-200"}">
@@ -583,7 +649,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               </span>
             </div>
             <div class="text-[11px] ${active ? "text-slate-300" : "text-slate-500"} mb-1">
-              情報 ${r.briefing_count} 筆 · 論文雷達 ${r.radar_count} 篇
+              情報 ${r.briefing_count} 筆 · 論文 ${r.radar_count} 篇${topVenueCount ? ` (含頂會 ${topVenueCount})` : ""}
             </div>
             <p class="text-[11px] line-clamp-2 ${active ? "text-slate-300" : "text-slate-600"}">${escapeHtml(r.summary_snippet)}</p>
           </button>`;
@@ -602,6 +668,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               </div>
               ${w.md_path ? `<a href="${escapeHtml(w.md_path)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-sky-700 underline">開啟完整週報 Markdown ↗</a>` : ""}
             </div>
+            ${w.source_breakdown ? `
+              <div class="flex flex-wrap gap-2 text-[11px]">
+                ${Object.entries(w.source_breakdown).map(([k, v]) => `<span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 font-semibold">${escapeHtml(k)}: ${v}</span>`).join("")}
+                ${Object.entries(w.venue_breakdown || {}).map(([k, v]) => `<span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200 font-semibold">${escapeHtml(k)}: ${v}</span>`).join("")}
+              </div>` : ""}
             ${Array.isArray(w.meta_trends) ? `
               <div>
                 <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2">本週核心趨勢結論</h4>
@@ -624,26 +695,54 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         return;
       }
 
-      // Rolling 7-day automatic preview when formal weekly digest hasn't run yet
       const recentRuns = PORTAL_RUNS.slice(0, 7);
-      const trackAPapers = ALL_ITEMS.filter(i => i.kind === "radar" && i.track === "core").slice(0, 6);
-      const trackBPapers = ALL_ITEMS.filter(i => i.kind === "radar" && i.track === "trend").slice(0, 4);
+      const recentPapers = ALL_ITEMS.filter(i => i.kind === "radar");
+      const { origins, venues } = computePaperBreakdown(recentPapers);
+      const topVenuePapers = recentPapers.filter(p => p.sourceOrigin === "Top Venue");
+      const trackAPapers = recentPapers.filter(p => p.track === "core" && p.sourceOrigin !== "Top Venue").slice(0, 6);
+      const trackBPapers = recentPapers.filter(p => p.track === "trend").slice(0, 4);
+
       el.innerHTML = `
         <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
-              <h3 class="text-sm font-bold text-slate-900">Rolling 7-Day 精華預覽（${escapeHtml(recentRuns[recentRuns.length - 1]?.date || "")} → ${escapeHtml(recentRuns[0]?.date || "")}）</h3>
-              <p class="text-xs text-slate-500">正式「每週日精華摘要」將於週日 08:20 CST 自動寫入 runs/weekly-YYYY-Www/；以下即時彙整近 ${recentRuns.length} 日高相關研究。</p>
+              <h3 class="text-sm font-bold text-slate-900">Rolling 7-Day 精華與來源組成預覽（${escapeHtml(recentRuns[recentRuns.length - 1]?.date || "")} → ${escapeHtml(recentRuns[0]?.date || "")}）</h3>
+              <p class="text-xs text-slate-500">正式週報將於週日 08:20 CST 自動寫入 runs/weekly-YYYY-Www/；以下為目前近 ${recentRuns.length} 日來源統計與研究焦點。</p>
             </div>
-            <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">累計 Track A ${ALL_ITEMS.filter(i => i.kind === "radar" && i.track === "core").length} 篇 / Track B ${ALL_ITEMS.filter(i => i.kind === "radar" && i.track === "trend").length} 篇</span>
+            <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">Track A ${recentPapers.filter(i => i.track === "core").length} 篇 / Track B ${recentPapers.filter(i => i.track === "trend").length} 篇</span>
           </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-slate-800">論文來源與 Top Venue 組成統計（共 ${recentPapers.length} 篇）</div>
+            <div class="flex flex-wrap gap-2 text-[11px]">
+              ${Object.entries(origins).map(([k, v]) => `<span class="px-2.5 py-1 rounded bg-white border border-slate-300 font-semibold text-slate-800">${escapeHtml(k)}: ${v} 篇</span>`).join("")}
+              ${Object.entries(venues).map(([k, v]) => `<span class="px-2.5 py-1 rounded bg-indigo-50 border border-indigo-200 font-semibold text-indigo-800">頂會 ${escapeHtml(k)}: ${v} 篇</span>`).join("")}
+            </div>
+          </div>
+
+          ${topVenuePapers.length ? `
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold text-indigo-800 uppercase tracking-wider">Top Venue (2026/2027) 頂會精選</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${topVenuePapers.map(p => `
+                  <div class="p-3 rounded-lg bg-indigo-50/40 border border-indigo-200/80 space-y-1">
+                    <div class="flex items-center justify-between text-[11px] text-indigo-800 font-semibold">
+                      <span>${escapeHtml(p.venueName || p.source)} · ${escapeHtml(p.badge)}</span>
+                      <span class="text-slate-500 font-normal">${escapeHtml(p.runDate)}</span>
+                    </div>
+                    <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-900 hover:text-sky-700 hover:underline block">${escapeHtml(p.title)}</a>
+                    <p class="text-[11px] text-slate-600">${escapeHtml(p.relevance || p.summary)}</p>
+                  </div>`).join("")}
+              </div>
+            </div>` : ""}
+
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="space-y-2.5">
-              <h4 class="text-xs font-bold text-emerald-800 uppercase tracking-wider">Track A · 個人研究高度相關精選</h4>
+              <h4 class="text-xs font-bold text-emerald-800 uppercase tracking-wider">Track A · 最新 Preprints 精選</h4>
               ${trackAPapers.map(p => `
                 <div class="p-3 rounded-lg bg-emerald-50/40 border border-emerald-200/80 space-y-1">
                   <div class="flex items-center justify-between text-[11px] text-slate-500">
-                    <span>${escapeHtml(p.source)}</span>
+                    <span>${escapeHtml(p.sourceOrigin)} · ${escapeHtml(p.source)}</span>
                     <span>${escapeHtml(p.runDate)}</span>
                   </div>
                   <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-900 hover:text-sky-700 hover:underline block">${escapeHtml(p.title)}</a>
@@ -655,7 +754,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               ${trackBPapers.map(p => `
                 <div class="p-3 rounded-lg bg-purple-50/40 border border-purple-200/80 space-y-1">
                   <div class="flex items-center justify-between text-[11px] text-slate-500">
-                    <span>${escapeHtml(p.source)}</span>
+                    <span>${escapeHtml(p.sourceOrigin)} · ${escapeHtml(p.source)}</span>
                     <span>${escapeHtml(p.runDate)}</span>
                   </div>
                   <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-900 hover:text-sky-700 hover:underline block">${escapeHtml(p.title)}</a>
@@ -675,6 +774,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <div class="flex items-start justify-between gap-2 mb-2">
               <div class="flex flex-wrap gap-1.5">
                 <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${isRadar ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-slate-100 text-slate-800"}">${escapeHtml(item.category)}</span>
+                ${item.sourceOrigin ? `<span class="px-2 py-0.5 rounded text-[11px] font-semibold ${item.sourceOrigin === "Top Venue" ? "bg-indigo-50 text-indigo-700 border border-indigo-200" : "bg-sky-50 text-sky-700 border border-sky-100"}">${escapeHtml(item.venueName || item.sourceOrigin)}</span>` : ""}
                 ${item.badge ? `<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-sky-50 text-sky-700 border border-sky-100">${escapeHtml(item.badge)}</span>` : ""}
                 <span class="px-2 py-0.5 rounded text-[11px] bg-slate-50 text-slate-600 border border-slate-200">${escapeHtml(item.runDate)}</span>
               </div>
@@ -724,10 +824,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const q = document.getElementById("globalSearchInput").value.trim().toLowerCase();
       const typeF = document.getElementById("globalTypeFilter").value;
       const trackF = document.getElementById("globalTrackFilter").value;
+      const originF = document.getElementById("globalOriginFilter").value;
       const dateF = document.getElementById("globalDateFilter").value;
       const filtered = ALL_ITEMS.filter(item => {
         if (typeF !== "all" && item.kind !== typeF) return false;
         if (dateF !== "all" && item.runDate !== dateF) return false;
+        if (originF !== "all" && item.sourceOrigin !== originF) return false;
         if (trackF !== "all") {
           if (trackF === "core" || trackF === "trend") {
             if (item.track !== trackF) return false;
@@ -735,7 +837,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             return false;
           }
         }
-        if (q && !(item.title + " " + item.summary + " " + item.source + " " + item.relevance + " " + (item.tags || []).join(" ")).toLowerCase().includes(q)) return false;
+        if (q && !(item.title + " " + item.summary + " " + item.source + " " + item.venueName + " " + item.relevance + " " + (item.tags || []).join(" ")).toLowerCase().includes(q)) return false;
         return true;
       });
       document.getElementById("globalSearchCount").textContent = String(filtered.length);
@@ -776,6 +878,37 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
+      });
+
+      const radarPapers = ALL_ITEMS.filter(i => i.kind === "radar");
+      const { origins, venues } = computePaperBreakdown(radarPapers);
+      const originLabels = Object.keys(origins);
+      new Chart(document.getElementById("chartPaperOrigins"), {
+        type: "doughnut",
+        data: {
+          labels: originLabels.map(k => `${k} (${origins[k]})`),
+          datasets: [{
+            data: originLabels.map(k => origins[k]),
+            backgroundColor: ["#0ea5e9", "#f59e0b", "#8b5cf6", "#4f46e5", "#64748b"],
+            borderWidth: 1
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
+      });
+
+      const venueLabels = Object.keys(venues);
+      new Chart(document.getElementById("chartTopVenues"), {
+        type: "bar",
+        data: {
+          labels: venueLabels.length ? venueLabels : ["尚無頂會論文"],
+          datasets: [{
+            label: "收錄篇數",
+            data: venueLabels.length ? venueLabels.map(k => venues[k]) : [0],
+            backgroundColor: "#4f46e5",
+            borderRadius: 4
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
       });
     }
 
@@ -843,6 +976,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     document.getElementById("globalSearchInput").addEventListener("input", renderGlobalSearch);
     document.getElementById("globalTypeFilter").addEventListener("change", renderGlobalSearch);
     document.getElementById("globalTrackFilter").addEventListener("change", renderGlobalSearch);
+    document.getElementById("globalOriginFilter").addEventListener("change", renderGlobalSearch);
     document.getElementById("globalDateFilter").addEventListener("change", renderGlobalSearch);
 
     document.getElementById("btnExportSavedJson").addEventListener("click", () => {
