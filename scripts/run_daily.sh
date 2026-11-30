@@ -14,10 +14,11 @@ export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
   cd "$REPO_DIR"
 
   "$HOME/.local/bin/agy" -p \
-    "Read AGENTS.md, config/*, and state/dedup_index.jsonl, then execute today's daily delta run for $TODAY per AGENTS.md, output runs/$TODAY/{daily_ai_info_hub.html,briefing.md,coverage.csv,audit.md}, update state/dedup_index.jsonl, run python3 scripts/build_portal.py, and run python3 scripts/validate.py." \
+    "Read AGENTS.md, config/*, and state/dedup_index.jsonl. Define and dispatch parallel flash worker subagents (Gmail, Defense/Gov 13 sites, Tech/Cloud 9 sites, Academic 13 sources) per AGENTS.md, then synthesize today's daily delta for $TODAY into runs/$TODAY/{daily_ai_info_hub.html,briefing.md,coverage.csv,audit.md} and update state/dedup_index.jsonl." \
     --dangerously-skip-permissions \
     --print-timeout 900s
 
+  python3 "$REPO_DIR/scripts/check_health.py"
   python3 "$REPO_DIR/scripts/build_portal.py"
   python3 "$REPO_DIR/scripts/validate.py"
 

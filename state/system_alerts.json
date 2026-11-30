@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-11-30T22:51:05.818749+00:00",
+  "oauth": {
+    "status": "ok",
+    "age_days": 0.0,
+    "testing_days_left": 7.0
+  },
+  "privacy_passed": true,
+  "public_files_scanned": 11,
+  "alerts": []
+}

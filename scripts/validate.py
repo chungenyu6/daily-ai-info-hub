@@ -2,7 +2,10 @@ from pathlib import Path
 import csv
 import json
 import os
-import re
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from privacy_audit import run_audit  # noqa: E402
 
 root = Path(__file__).resolve().parent.parent
 
@@ -14,6 +17,7 @@ required_files = [
     "config/RESEARCH_PROFILE.md",
     "config/BRIEFING_TEMPLATE.md",
     "config/COVERAGE_LOG.md",
+    "config/WEEKLY_REVIEW.md",
     "config/MONTHLY_REVIEW.md",
     "config/venues.json",
     "config/CHANGELOG.md",
@@ -40,21 +44,15 @@ for cov in sorted(root.glob("runs/*/coverage.csv")):
     assert all(r["status"] in {"success_results", "success_empty", "failed", "not_queried"} for r in rows), f"Invalid status in {cov}"
     assert all(r["query"] for r in rows if r["status"].startswith("success")), f"Missing query on success row in {cov}"
 
-pii_pattern = re.compile(
-    r"[A-Za-z0-9._%+-]+@gmail\.com|mail\.google\.com|authuser=|"
-    r"tldrnewsletter\.com/unsubscribe|refer\.tldr\.tech|beehiiv\.com/unsubscribe|"
-    r"statementdog\.com/ahoy/messages|wegreened|wenzo\.com|"
-    r"hertzgoldoffers|marriottbonvoy|southwestairlines|client_secret|GOCSPX-",
-    re.IGNORECASE,
+alerts_path = root / "state/system_alerts.json"
+if alerts_path.is_file():
+    alerts_obj = json.loads(alerts_path.read_text(encoding="utf-8"))
+    assert "oauth" in alerts_obj and "alerts" in alerts_obj, "Invalid state/system_alerts.json schema"
+
+audit = run_audit()
+assert audit["passed"], f"Privacy audit failed: public={audit['public_findings']}, repo={audit['repo_findings']}"
+
+print(
+    f"daily-ai-info-hub validation PASS ({len(dedup_lines)} dedup records verified, "
+    f"{audit['public_files_scanned']} public files sanitized)"
 )
-
-public_files = [p for p in sorted(root.glob("runs/**/*")) if p.is_file()]
-if (root / "index.html").is_file():
-    public_files.append(root / "index.html")
-
-for pub_file in public_files:
-    text = pub_file.read_text(encoding="utf-8", errors="ignore")
-    match = pii_pattern.search(text)
-    assert not match, f"Unsanitized PII/private link found in {pub_file}: {match.group(0)}"
-
-print(f"daily-ai-info-hub validation PASS ({len(dedup_lines)} dedup records verified, {len(public_files)} public files sanitized)")

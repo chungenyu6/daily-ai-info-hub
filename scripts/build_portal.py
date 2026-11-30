@@ -99,6 +99,26 @@ def collect_runs() -> list[dict]:
     return runs
 
 
+def collect_weekly_digests() -> list[dict]:
+    digests = []
+    for wdir in sorted(ROOT.glob("runs/weekly-*"), reverse=True):
+        if not wdir.is_dir():
+            continue
+        json_path = wdir / "weekly_digest.json"
+        if json_path.is_file():
+            try:
+                obj = json.loads(json_path.read_text(encoding="utf-8"))
+                obj["week_id"] = wdir.name
+                obj["md_path"] = f"runs/{wdir.name}/weekly_digest.md" if (wdir / "weekly_digest.md").is_file() else None
+                digests.append(obj)
+                continue
+            except json.JSONDecodeError:
+                pass
+        files = [f"runs/{wdir.name}/{p.name}" for p in sorted(wdir.iterdir()) if p.is_file()]
+        digests.append({"week_id": wdir.name, "files": files})
+    return digests
+
+
 def collect_monthly_audits() -> list[dict]:
     audits = []
     for mdir in sorted(ROOT.glob("runs/monthly-*"), reverse=True):
@@ -106,6 +126,16 @@ def collect_monthly_audits() -> list[dict]:
             files = [f"runs/{mdir.name}/{p.name}" for p in sorted(mdir.iterdir()) if p.is_file()]
             audits.append({"name": mdir.name, "files": files})
     return audits
+
+
+def load_system_alerts() -> dict:
+    p = ROOT / "state/system_alerts.json"
+    if p.is_file():
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            pass
+    return {"checked_at": None, "oauth": {"status": "unknown", "age_days": None, "testing_days_left": None}, "privacy_passed": True, "public_files_scanned": 0, "alerts": []}
 
 
 HTML_TEMPLATE = r"""<!DOCTYPE html>
@@ -137,13 +167,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-500/20 text-sky-300 border border-sky-500/30" id="badgeLatestDate">
             最新更新：__LATEST_DATE__
           </span>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
-            36 項公開／個人來源自動彙整
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700" id="badgeHealthPill">
+            系統健康檢查載入中...
           </span>
         </div>
         <h1 class="text-xl sm:text-2xl font-bold tracking-tight">daily-ai-info-hub 情報與研究總覽中心</h1>
         <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-          一站式回顧每日互動儀表板、跨日收藏庫、雙軌 Research Radar 全文檢索與長期趨勢稽核
+          一站式回顧每日互動儀表板、每週精華摘要、跨日收藏庫與雙軌 Research Radar 全文檢索
         </p>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
@@ -167,11 +197,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </header>
 
+  <!-- HUB-ONLY SYSTEM ALERTS (OAuth expiry, failed sources, privacy checks) -->
+  <div id="hubAlertsContainer" class="hidden border-b"></div>
+
   <nav class="bg-white border-b border-slate-200 sticky top-0 z-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap gap-2" role="tablist">
         <button type="button" data-tab="archive" class="tab-btn tab-btn-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">
           📅 每日儀表板回顧
+        </button>
+        <button type="button" data-tab="weekly" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200">
+          ✨ 每週精華摘要
         </button>
         <button type="button" data-tab="saved" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200">
           ★ 跨日收藏庫 (<span id="tabSavedCount">0</span>)
@@ -180,7 +216,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           🔍 跨日檢索與論文庫
         </button>
         <button type="button" data-tab="trends" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200">
-          📊 長期趨勢與月度稽核
+          📊 長期趨勢與稽核
         </button>
       </div>
       <a id="btnOpenLatestTab" href="__LATEST_PATH__" target="_blank" rel="noopener noreferrer"
@@ -227,7 +263,23 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
     </section>
 
-    <!-- TAB 2: SAVED BOOKMARKS HUB -->
+    <!-- TAB 2: WEEKLY SYNTHESIS -->
+    <section id="tab-weekly" class="hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">每週精華摘要（Weekly Synthesis）</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            每週日維持正常每日增量收集（08:00 CST）後，於 08:20 CST 自動回顧過去 7 天（週一至週日），結合 Track A 研究匹配度、跨來源交叉熱度與量化實證突破產出精選。
+          </p>
+        </div>
+        <span class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">
+          排程：每週日 08:20 CST
+        </span>
+      </div>
+      <div id="weeklyContent" class="space-y-5"></div>
+    </section>
+
+    <!-- TAB 3: SAVED BOOKMARKS HUB -->
     <section id="tab-saved" class="hidden space-y-5">
       <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
@@ -263,7 +315,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div id="savedCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- TAB 3: CROSS-DAY SEARCH & RADAR -->
+    <!-- TAB 4: CROSS-DAY SEARCH & RADAR -->
     <section id="tab-search" class="hidden space-y-5">
       <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
@@ -300,7 +352,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div id="globalSearchCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- TAB 4: TRENDS & MONTHLY AUDITS -->
+    <!-- TAB 5: TRENDS & MONTHLY AUDITS -->
     <section id="tab-trends" class="hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
@@ -316,8 +368,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h3 class="text-sm font-bold text-slate-900">每月 28 號覆蓋率稽核報告 (Monthly Audits)</h3>
-            <p class="text-xs text-slate-500">依據《MONTHLY_REVIEW.md》，每月 28 號 08:15 CST 自動彙整覆蓋率、主題分布與規則封存。</p>
+            <h3 class="text-sm font-bold text-slate-900">每月 28 號覆蓋率與隱私安全稽核報告 (Monthly Audits)</h3>
+            <p class="text-xs text-slate-500">依據《MONTHLY_REVIEW.md》，每月 28 號 08:15 CST 自動執行來源覆蓋統計、隱私與公開資料雙重檢查及本地壓縮封存。</p>
           </div>
           <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">下次自動稽核：每月 28 號</span>
         </div>
@@ -335,7 +387,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   <script>
     const PORTAL_RUNS = __PORTAL_RUNS_JSON__;
+    const WEEKLY_DIGESTS = __WEEKLY_DIGESTS_JSON__;
     const MONTHLY_AUDITS = __MONTHLY_AUDITS_JSON__;
+    const SYSTEM_HEALTH = __SYSTEM_HEALTH_JSON__;
 
     function escapeHtml(str) {
       return String(str ?? "").replace(/[&<>"']/g, ch => ({
@@ -343,12 +397,41 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       }[ch]));
     }
 
-    // Build unified catalog of all briefing items & radar papers across runs
+    function renderSystemHealth() {
+      const pill = document.getElementById("badgeHealthPill");
+      const oauth = SYSTEM_HEALTH.oauth || {};
+      const privacyOk = SYSTEM_HEALTH.privacy_passed !== false;
+      const ageText = typeof oauth.age_days === "number" ? `OAuth 已用 ${oauth.age_days}d` : "OAuth 未設定";
+      pill.textContent = `${ageText} · 隱私稽核 ${privacyOk ? "PASS" : "FAIL"}`;
+
+      const alerts = Array.isArray(SYSTEM_HEALTH.alerts) ? SYSTEM_HEALTH.alerts : [];
+      const container = document.getElementById("hubAlertsContainer");
+      if (!alerts.length) {
+        container.classList.add("hidden");
+        return;
+      }
+      const hasError = alerts.some(a => a.level === "error");
+      container.className = hasError
+        ? "bg-rose-50 border-b border-rose-200"
+        : "bg-amber-50 border-b border-amber-200";
+      container.innerHTML = `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 space-y-1.5 text-xs ${hasError ? "text-rose-950" : "text-amber-950"}">
+          ${alerts.map(a => `
+            <div class="flex items-start gap-2">
+              <span class="shrink-0 px-2 py-0.5 rounded font-semibold ${a.level === "error" ? "bg-rose-200 text-rose-950" : "bg-amber-200 text-amber-950"}">
+                ${a.level === "error" ? "緊急提醒" : "系統提醒"}
+              </span>
+              <div>
+                <strong>${escapeHtml(a.title)}</strong>：${escapeHtml(a.detail)}
+              </div>
+            </div>`).join("")}
+        </div>`;
+    }
+
     const ALL_ITEMS = [];
-    const ITEM_BY_STORAGE_ID = {};
     for (const run of PORTAL_RUNS) {
       for (const b of run.briefing_items) {
-        const entry = {
+        ALL_ITEMS.push({
           kind: "briefing",
           runDate: run.date,
           bookmarkKey: run.bookmark_key,
@@ -362,12 +445,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           summary: b.summary || "",
           relevance: b.relevance || "",
           track: ""
-        };
-        ALL_ITEMS.push(entry);
-        ITEM_BY_STORAGE_ID[`${run.bookmark_key}::${b.id}`] = entry;
+        });
       }
       for (const r of run.radar_papers) {
-        const entry = {
+        ALL_ITEMS.push({
           kind: "radar",
           runDate: run.date,
           bookmarkKey: run.bookmark_key,
@@ -385,9 +466,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           limits: r.limits || "",
           tags: Array.isArray(r.tags) ? r.tags : [],
           track: r.track || "core"
-        };
-        ALL_ITEMS.push(entry);
-        ITEM_BY_STORAGE_ID[`${run.bookmark_key}::${r.id}`] = entry;
+        });
       }
     }
 
@@ -403,7 +482,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     function isItemSaved(item) {
       const map = readBookmarksForKey(item.bookmarkKey);
       if (map[item.id]) return true;
-      // Fallback check across any known bookmark key for items with matching id
       for (const run of PORTAL_RUNS) {
         const m = readBookmarksForKey(run.bookmark_key);
         if (m[item.id]) return true;
@@ -467,6 +545,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           ? "tab-btn tab-btn-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition"
           : "tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200";
       });
+      if (tabName === "weekly") renderWeeklySection();
       if (tabName === "saved") renderSavedHub();
       if (tabName === "search") renderGlobalSearch();
       if (tabName === "trends" && !portalState.chartsRendered) {
@@ -509,6 +588,82 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <p class="text-[11px] line-clamp-2 ${active ? "text-slate-300" : "text-slate-600"}">${escapeHtml(r.summary_snippet)}</p>
           </button>`;
       }).join("") : '<div class="text-xs text-slate-500 text-center py-6">找不到符合的日期紀錄。</div>';
+    }
+
+    function renderWeeklySection() {
+      const el = document.getElementById("weeklyContent");
+      if (WEEKLY_DIGESTS.length && WEEKLY_DIGESTS[0].top_papers) {
+        el.innerHTML = WEEKLY_DIGESTS.map(w => `
+          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">${escapeHtml(w.title || w.week_id)}</h3>
+                <p class="text-xs text-slate-500">${escapeHtml(w.window || "")}</p>
+              </div>
+              ${w.md_path ? `<a href="${escapeHtml(w.md_path)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-sky-700 underline">開啟完整週報 Markdown ↗</a>` : ""}
+            </div>
+            ${Array.isArray(w.meta_trends) ? `
+              <div>
+                <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2">本週核心趨勢結論</h4>
+                <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-700">
+                  ${w.meta_trends.map(t => `<li>${escapeHtml(t)}</li>`).join("")}
+                </ul>
+              </div>` : ""}
+            <div>
+              <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2">本週 Top 精讀論文與情報</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${w.top_papers.map(p => `
+                  <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                    <div class="text-[11px] font-semibold text-emerald-700">${escapeHtml(p.signal || "Track A")}</div>
+                    <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-900 hover:text-sky-700 hover:underline block">${escapeHtml(p.title)}</a>
+                    <p class="text-[11px] text-slate-600">${escapeHtml(p.reason || "")}</p>
+                  </div>`).join("")}
+              </div>
+            </div>
+          </div>`).join("");
+        return;
+      }
+
+      // Rolling 7-day automatic preview when formal weekly digest hasn't run yet
+      const recentRuns = PORTAL_RUNS.slice(0, 7);
+      const trackAPapers = ALL_ITEMS.filter(i => i.kind === "radar" && i.track === "core").slice(0, 6);
+      const trackBPapers = ALL_ITEMS.filter(i => i.kind === "radar" && i.track === "trend").slice(0, 4);
+      el.innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Rolling 7-Day 精華預覽（${escapeHtml(recentRuns[recentRuns.length - 1]?.date || "")} → ${escapeHtml(recentRuns[0]?.date || "")}）</h3>
+              <p class="text-xs text-slate-500">正式「每週日精華摘要」將於週日 08:20 CST 自動寫入 runs/weekly-YYYY-Www/；以下即時彙整近 ${recentRuns.length} 日高相關研究。</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">累計 Track A ${ALL_ITEMS.filter(i => i.kind === "radar" && i.track === "core").length} 篇 / Track B ${ALL_ITEMS.filter(i => i.kind === "radar" && i.track === "trend").length} 篇</span>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="space-y-2.5">
+              <h4 class="text-xs font-bold text-emerald-800 uppercase tracking-wider">Track A · 個人研究高度相關精選</h4>
+              ${trackAPapers.map(p => `
+                <div class="p-3 rounded-lg bg-emerald-50/40 border border-emerald-200/80 space-y-1">
+                  <div class="flex items-center justify-between text-[11px] text-slate-500">
+                    <span>${escapeHtml(p.source)}</span>
+                    <span>${escapeHtml(p.runDate)}</span>
+                  </div>
+                  <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-900 hover:text-sky-700 hover:underline block">${escapeHtml(p.title)}</a>
+                  <p class="text-[11px] text-slate-600">${escapeHtml(p.relevance || p.summary)}</p>
+                </div>`).join("")}
+            </div>
+            <div class="space-y-2.5">
+              <h4 class="text-xs font-bold text-purple-800 uppercase tracking-wider">Track B · 整體 AI 趨勢與工程焦點</h4>
+              ${trackBPapers.map(p => `
+                <div class="p-3 rounded-lg bg-purple-50/40 border border-purple-200/80 space-y-1">
+                  <div class="flex items-center justify-between text-[11px] text-slate-500">
+                    <span>${escapeHtml(p.source)}</span>
+                    <span>${escapeHtml(p.runDate)}</span>
+                  </div>
+                  <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-900 hover:text-sky-700 hover:underline block">${escapeHtml(p.title)}</a>
+                  <p class="text-[11px] text-slate-600">${escapeHtml(p.relevance || p.summary)}</p>
+                </div>`).join("")}
+            </div>
+          </div>
+        </div>`;
     }
 
     function renderItemCard(item, idxKey) {
@@ -627,7 +782,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     function renderMonthlyAudits() {
       const container = document.getElementById("monthlyAuditList");
       if (!MONTHLY_AUDITS.length) {
-        container.innerHTML = '<div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-slate-600">尚未產生月度稽核報告；每月 28 號自動排程執行後，報告將會自動列於此處。</div>';
+        container.innerHTML = '<div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-slate-600">尚未產生月度稽核報告；每月 28 號自動排程執行後，覆蓋率報告與《隱私與公開資料雙重檢查紀錄》將會自動列於此處。</div>';
         return;
       }
       container.innerHTML = MONTHLY_AUDITS.map(a => `
@@ -650,7 +805,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       URL.revokeObjectURL(a.href);
     }
 
-    // Initialize KPIs & filters
     document.getElementById("kpiTotalDays").textContent = String(PORTAL_RUNS.length);
     document.getElementById("kpiTotalBriefing").textContent = String(PORTAL_RUNS.reduce((s, r) => s + r.briefing_count, 0));
     document.getElementById("kpiTotalRadar").textContent = String(PORTAL_RUNS.reduce((s, r) => s + r.radar_count, 0));
@@ -662,7 +816,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       dateSel.appendChild(opt);
     }
 
-    // Event bindings
     document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
     document.getElementById("archiveDateSearch").addEventListener("input", renderArchiveList);
     document.getElementById("archiveDateList").addEventListener("click", e => {
@@ -732,6 +885,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       e.target.value = "";
     });
 
+    renderSystemHealth();
     refreshBookmarkCounts();
     renderMonthlyAudits();
     if (PORTAL_RUNS.length) selectArchiveDate(PORTAL_RUNS[0].date);
@@ -743,22 +897,28 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
 def main() -> None:
     runs = collect_runs()
+    weekly_digests = collect_weekly_digests()
     audits = collect_monthly_audits()
+    health = load_system_alerts()
     latest_date = runs[0]["date"] if runs else "N/A"
     latest_path = runs[0]["path"] if runs else "#"
 
     runs_json = json.dumps(runs, ensure_ascii=False).replace("</", "<\\/")
+    weekly_json = json.dumps(weekly_digests, ensure_ascii=False).replace("</", "<\\/")
     audits_json = json.dumps(audits, ensure_ascii=False).replace("</", "<\\/")
+    health_json = json.dumps(health, ensure_ascii=False).replace("</", "<\\/")
 
     html = (
         HTML_TEMPLATE.replace("__LATEST_DATE__", latest_date)
         .replace("__LATEST_PATH__", latest_path)
         .replace("__PORTAL_RUNS_JSON__", runs_json)
+        .replace("__WEEKLY_DIGESTS_JSON__", weekly_json)
         .replace("__MONTHLY_AUDITS_JSON__", audits_json)
+        .replace("__SYSTEM_HEALTH_JSON__", health_json)
     )
     out = ROOT / "index.html"
     out.write_text(html, encoding="utf-8")
-    print(f"Generated {out} ({len(runs)} runs, {sum(r['briefing_count'] for r in runs)} briefings, {sum(r['radar_count'] for r in runs)} radar papers)")
+    print(f"Generated {out} ({len(runs)} runs, {len(weekly_digests)} weekly digests, alerts={len(health.get('alerts', []))})")
 
 
 if __name__ == "__main__":
