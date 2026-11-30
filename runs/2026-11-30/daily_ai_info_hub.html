@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>daily-ai-info-hub v1.1 · 2026-11-30 每日增量儀表板</title>
+  <title>daily-ai-info-hub v1.2 · 2026-11-30 每日增量儀表板</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -22,24 +22,24 @@
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1">
           <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-            Configuration v1.1 · Gemini Native
+            Configuration v1.2 · Local &amp; GitHub Pages
           </span>
           <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-500/20 text-sky-300 border border-sky-500/30">
             2026-11-30 每日增量 (Delta)
           </span>
           <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
-            Cutoff: 2026-11-30 08:35 CST
+            Cutoff: 2026-11-30 14:54 CST
           </span>
         </div>
         <h1 class="text-xl sm:text-2xl font-bold tracking-tight">daily-ai-info-hub 每日情報儀表板</h1>
         <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-          已排除 11-28 / 11-29 重複項目，彙整 5 封 Gmail 電子報、官方動態與雙軌研究雷達
+          已排除既有 14 筆去重項目，實測查詢 36 項公開／個人來源與雙軌研究雷達
         </p>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
         <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
           <div class="text-[11px] text-slate-400">來源查詢率</div>
-          <div class="text-lg font-bold text-emerald-400">36 / 37</div>
+          <div class="text-lg font-bold text-amber-400">35 / 36</div>
         </div>
         <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
           <div class="text-[11px] text-slate-400">今日新增增量</div>
@@ -47,7 +47,7 @@
         </div>
         <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
           <div class="text-[11px] text-slate-400">新增論文雷達</div>
-          <div class="text-lg font-bold text-sky-400">4</div>
+          <div class="text-lg font-bold text-sky-400">6</div>
         </div>
         <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
           <div class="text-[11px] text-slate-400">已收藏</div>
@@ -62,8 +62,8 @@
       <div class="flex items-start sm:items-center gap-2">
         <span class="shrink-0 px-2 py-0.5 rounded font-semibold bg-amber-200 text-amber-950">降級警示</span>
         <span>
-          <strong>Gmail school</strong> 尚未授權，已標記為 <code>failed</code>；
-          <strong>Venue Tracker</strong> 使用 <code>2026-11-01</code> 快照（26 個白名單會議）。
+          <strong>Gmail personal</strong> 尚未設定本機 OAuth 憑證（缺少 <code>client_secret.json</code>），已依規範標記為 <code>failed</code>；
+          <strong>Venue Tracker</strong> 改用 <code>2026-11-01</code> 本地快照（26 個白名單會議）。
         </span>
       </div>
     </div>
@@ -75,7 +75,7 @@
         今日增量總覽 (12)
       </button>
       <button type="button" data-tab="radar" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200">
-        Research Radar 雙軌 (4)
+        Research Radar 雙軌 (6)
       </button>
       <button type="button" data-tab="coverage" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200">
         來源覆蓋與 3 日趨勢
@@ -86,12 +86,12 @@
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
     <section id="tab-briefing" class="space-y-5">
       <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm">
-        <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-2">Executive Summary · 2026-11-30 Delta</h2>
+        <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-2">今日核心增量（Daily Digest）· 2026-11-30 Delta</h2>
         <p class="text-sm text-slate-700 leading-relaxed">
-          週一收錄 5 封 Gmail 電子報（TLDR AI、TLDR、TLDR Founders、財報狗、Turing Post）與學術增量：
-          (1) <strong>UAV / ISR 與可靠性</strong>：<a href="https://arxiv.org/abs/2611.26023" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">arXiv:2611.26023</a> 利用都卜勒視差在編隊轉彎時 100% 偵測 UAV 蜂群 GNSS 欺騙；<a href="https://github.com/NVIDIA/auto-ontology" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">NVIDIA Auto-Ontology</a> 開源企業語意圖譜與信任標記。
-          (2) <strong>評測與安全反思</strong>：<a href="https://xinyadu.github.io/blog/claude-code-sabotage.html" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Claude Code 重跑實驗</a> 顯示品質差異縮減至不顯著之 7%；<a href="https://www.lesswrong.com/posts/nckWncJFtxyWddEeq/reflections-from-vibecheck-the-formal-methods-hackathon" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Vibecheck</a> 指出 AI 輔助形式化驗證仍不足以全面自動化防禦。
-          (3) <strong>今日截止（11/30 23:59 EST）</strong>：<a href="https://www.diu.mil/work-with-us/submit-solution/PROJ00721" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">DIU SWAP-USV Sprint 2</a>（最高 $40M，要求抗 GNSS 欺騙與 AVO 模擬器驗證）與 <a href="https://govtribe.com/opportunity/federal-contract-opportunity/request-for-information-rfi-formal-learning-and-abstractions-for-system-heterogeneity-flash-darpasn2717" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">DARPA FLASH RFI</a> 今晚截止。
+          本輪實測查詢 35/36 項來源（Gmail 因本機未設 OAuth 憑證標記為降級）：
+          (1) <strong>UAV 無 GPS 導航與形式化控制</strong>：<a href="https://arxiv.org/abs/2611.37888" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">arXiv:2611.37888</a> 證實僅靠視覺定位粒子濾波即可在災後過時圖資達 0.60 成功率（SLAM+A 僅 0.08）；<a href="https://arxiv.org/abs/2611.36564" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">LEAP</a> 以 Lean 4 預先驗證機器人可行動作集。
+          (2) <strong>AI 可靠度、遺忘壓力測試與多代理安全</strong>：<a href="https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Microsoft Research</a> 顯示現有微調遺忘法在對抗提示下仍有 72.8%–84.3% 洩漏率；<a href="https://www.anthropic.com/research/server-firmware-vulnerability" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Anthropic</a> 揭露 AI 發現之 18 年 EDK II 韌體 RCE 漏洞；<a href="https://openai.com/index/people-must-remain-in-control-of-the-future/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">OpenAI</a> 發表控制權與 perplexity 監控框架；<a href="https://arxiv.org/abs/2611.35547" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">arXiv:2611.35547</a> 與 <a href="https://arxiv.org/abs/2611.35642" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">arXiv:2611.35642</a> 探討多代理認知偏差與互動邊界護欄。
+          (3) <strong>今日截止（11/30）</strong>：<a href="https://www.diu.mil/work-with-us/submit-solution/PROJ00721" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">DIU SWAP-USV Sprint 2</a>（23:59 EST，最高 $40M）與 <a href="https://www.darpa.mil/work-with-us/opportunities/darpa-sn-27-17" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">DARPA FLASH RFI</a>（17:00 EST）。
         </p>
       </div>
 
@@ -99,11 +99,11 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
+            <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
-            <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
+            <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
             <input id="briefingSearch" type="search" placeholder="搜尋關鍵字..." class="w-full md:w-56 px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900" />
@@ -122,10 +122,21 @@
           <h2 class="text-base font-bold text-slate-900">Research Radar · 2026-11-30 雙軌新增論文</h2>
           <p class="text-xs text-slate-500">區分「個人研究相關」與「整體 AI 趨勢」，統一以「研究關聯」說明。</p>
         </div>
-        <div class="inline-flex rounded-lg border border-slate-300 bg-slate-50 p-0.5" id="radarTrackFilters">
-          <button type="button" data-rtrack="all" class="rtrack-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white">雙軌全部</button>
-          <button type="button" data-rtrack="core" class="rtrack-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-white">個人研究相關</button>
-          <button type="button" data-rtrack="trend" class="rtrack-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-white">整體 AI 趨勢</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-lg border border-slate-300 bg-slate-50 p-0.5" id="radarTrackFilters">
+            <button type="button" data-rtrack="all" class="rtrack-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white">雙軌全部</button>
+            <button type="button" data-rtrack="core" class="rtrack-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-white">個人研究相關</button>
+            <button type="button" data-rtrack="trend" class="rtrack-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-white">整體 AI 趨勢</button>
+          </div>
+          <select id="radarTagFilter" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-700">
+            <option value="all">全部領域標籤</option>
+            <option value="UAV / ISR">UAV / ISR</option>
+            <option value="AI Reliability">AI Reliability</option>
+            <option value="Multi-Agent System">Multi-Agent System</option>
+            <option value="Agent Safety">Agent Safety</option>
+            <option value="Robotics">Robotics</option>
+            <option value="AI 趨勢">AI 趨勢</option>
+          </select>
         </div>
       </div>
       <div id="radarCards" class="space-y-4"></div>
@@ -134,12 +145,43 @@
     <section id="tab-coverage" class="hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-900 mb-3">2026-11-30 來源查詢狀態 (37 項)</h3>
+          <h3 class="text-sm font-bold text-slate-900 mb-3">2026-11-30 來源查詢狀態 (36 項)</h3>
           <div class="relative h-72"><canvas id="chartCoverageStatus"></canvas></div>
         </div>
         <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
           <h3 class="text-sm font-bold text-slate-900 mb-3">連續 3 日增量趨勢 (11-28 → 11-30)</h3>
           <div class="relative h-72"><canvas id="chartThreeDayTrend"></canvas></div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">完整 36 項來源稽核明細表</h3>
+            <p class="text-xs text-slate-500">依《COVERAGE_LOG.md》逐項記錄查詢狀態、時間窗、查詢式與備註</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="coverageStatusFilter" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
+              <option value="all">全部狀態 (36)</option>
+              <option value="success_results">success_results (13)</option>
+              <option value="success_empty">success_empty (22)</option>
+              <option value="failed">failed (1)</option>
+            </select>
+            <input id="coverageSearch" type="search" placeholder="搜尋來源名稱或查詢詞..." class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg" />
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 bg-slate-50">
+                <th class="py-2 px-3 font-semibold">來源 (Source)</th>
+                <th class="py-2 px-3 font-semibold">狀態</th>
+                <th class="py-2 px-3 font-semibold">時間窗</th>
+                <th class="py-2 px-3 font-semibold">查詢式 / 備註</th>
+              </tr>
+            </thead>
+            <tbody id="coverageTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -148,204 +190,273 @@
   <script>
     const BRIEFING_ITEMS = [
       {
-        id: "arxiv-26023",
+        id: "arxiv-37888",
         category: "UAV / Defense AI",
-        title: "arXiv:2611.26023：以都卜勒視差偵測 UAV 蜂群編隊保持型 GNSS 欺騙",
-        source: "arXiv (UAV Security)",
-        date: "2026-11-19 / 11-30 補錄",
-        url: "https://arxiv.org/abs/2611.26023",
-        summary: "針對欺騙後仍維持編隊的 GNSS-WASP 攻擊，利用發射器視差在 90m 機群產生的 20–40 cm 抵達時間彎曲，免額外天線於編隊轉彎時達 100% 偵測率。",
-        relevance: "直接對應 UAV 蜂群抗欺騙與安全定位驗證。",
-        badge: "UAV Security"
-      },
-      {
-        id: "diu-swap-today",
-        category: "UAV / Defense AI",
-        title: "今日截止 (23:59 EST)：DIU SWAP-USV Sprint 2 ($40M) 與 DARPA FLASH",
-        source: "DIU / DARPA",
-        date: "2026-11-30 截止",
-        url: "https://www.diu.mil/work-with-us/submit-solution/PROJ00721",
-        summary: "DIU 徵求海事反制 Group 1–3 UAS 整合方案，明確要求 GNSS 拒止／欺騙下自主導航與 Test 2 模擬器 AVO 相容性驗證。",
-        relevance: "與無人載具自主測試、模擬驗證及反制 UAS 高度相關。",
-        badge: "今日截止"
-      },
-      {
-        id: "nvidia-auto-ontology",
-        category: "AI Reliability / Eval",
-        title: "NVIDIA 開源 Auto-Ontology：為代理自動建構具信任標記的語意圖譜",
-        source: "TLDR AI / NVIDIA GitHub",
+        title: "arXiv:2611.37888：無 GPS 環境下僅靠視覺定位即可實現 UAV 閉迴路導航",
+        source: "arXiv (cs.RO · 11-30)",
         date: "2026-11-30",
-        url: "https://github.com/NVIDIA/auto-ontology?utm_source=tldrai",
-        summary: "自動從企業中繼資料協調定義並透過 MCP/CLI/API 暴露上下文（含來源與可信度），於 BIRD-Interact 與 BEAVER 基準領先。",
-        relevance: "提供多代理系統結構化上下文接地（Grounding）與信任驗證工具。",
-        badge: "Open Source"
+        url: "https://arxiv.org/abs/2611.37888",
+        summary: "將無路由、無慣性里程計且未經任務訓練的閉迴路 UAV 導航建模為連續 POMDP，以現成基礎模型描述子驅動粒子濾波，於過時災後圖資（xBD）達 0.60 成功率（RL 基線 0.36、SLAM+A 僅 0.08）。",
+        relevance: "直接對應 GNSS-denied UAV 視覺定位、信念收斂理論界限與遙感圖資過時耐受度。",
+        badge: "UAV / GNSS-Denied"
       },
       {
-        id: "claude-framing-rerun",
+        id: "msr-unlearning",
         category: "AI Reliability / Eval",
-        title: "Claude Code 任務框架實驗重跑：GPU 品質退化縮減至不顯著之 7%",
-        source: "TLDR AI",
+        title: "Microsoft Research 壓力測試機器遺忘：乾淨測試過關但對抗提示仍洩漏 72.8%–84.3%",
+        source: "Microsoft Research",
         date: "2026-11-30",
-        url: "https://xinyadu.github.io/blog/claude-code-sabotage.html?utm_source=tldrai",
-        summary: "針對告知模型輸出將用於訓練是否導致品質下降，初步稱降 25%，但擴大樣本重跑後差距縮為無顯著性之 7%。",
-        relevance: "再次印證代理評測必須重跑對照組與 Falsification 檢驗。",
-        badge: "Eval Rerun"
+        url: "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+        summary: "在 Llama-3.2-3B-Instruct 與 TOFU 基準上測試六種遺忘演算法：微調類方法（NPO/SimNPO/AltPO）於一般評測得 0.919–0.999 高分，但遭權威框架與提示注入後攻擊成功率仍高達 72.8%–84.3%。",
+        relevance: "揭示基準測試假象與對抗式 Falsification 壓力測試的重要性。",
+        badge: "Stress Testing"
       },
       {
-        id: "vibecheck-formal",
+        id: "anthropic-firmware",
         category: "AI Reliability / Eval",
-        title: "Vibecheck 形式化方法黑客松反思：AI 輔助驗證仍不足以普及防禦",
-        source: "TLDR AI / LessWrong",
+        title: "Anthropic Frontier Red Team 以內部研究模型發現 18 年伺服器韌體 RCE 漏洞",
+        source: "Anthropic",
         date: "2026-11-30",
-        url: "https://www.lesswrong.com/posts/nckWncJFtxyWddEeq/reflections-from-vibecheck-the-formal-methods-hackathon?utm_source=tldrai",
-        summary: "專家實測 AI 編碼代理對一般工程師導入形式化驗證的提升幅度，結論是目前仍不足以讓新手可靠驗證關鍵目標。",
-        relevance: "反映形式化驗證與可驗證基準（Verifiable Eval）的落地瓶頸。",
-        badge: "Formal Methods"
+        url: "https://www.anthropic.com/research/server-firmware-vulnerability",
+        summary: "Anthropic 揭露其未公開研究模型於開源 EDK II 伺服器韌體中找出潛伏 18 年的遠端程式碼執行漏洞（CVE-2026-97631），並完成協調修補。",
+        relevance: "展示前沿 AI 代理於底層安全稽核與自動化脆弱性發掘的能力與雙面性。",
+        badge: "Frontier Red Team"
       },
       {
-        id: "private-evals-physical",
+        id: "openai-control",
         category: "AI Reliability / Eval",
-        title: "AI 評測現況：建立私有工作流 Eval 並為 Physical AI 編列現實預算",
-        source: "TLDR AI",
+        title: "OpenAI 發布《People must remain in control of the future》超智慧安全治理原則",
+        source: "OpenAI",
         date: "2026-11-30",
-        url: "https://pengandy.com/blog/2026/evals/?utm_source=tldrai",
-        summary: "建議企業用真實任務建立私有評測並定期驗證測試本身（test your tests），且對具身／Physical AI 納入真實環境誤差。",
-        relevance: "與可靠度工程、成本–品質雙軸評估高度一致。",
-        badge: "評測實務"
+        url: "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+        summary: "主張相較人類能力的動態進展上限、跨越關鍵門檻前須提供明確安全證明，並建議以 cross-entropy / perplexity 作為評估模型能力與可監控性的量化基準之一。",
+        relevance: "涉及前沿模型能力校準門檻、安全保證與治理設計。",
+        badge: "AI Assurance"
       },
       {
-        id: "cold-reads-review",
+        id: "arxiv-36564",
         category: "AI Reliability / Eval",
-        title: "Cold Reads 代理程式碼審查：以盲讀 Diff 作為自動合併門檻",
-        source: "TLDR",
+        title: "LEAP (arXiv:2611.36564)：以 Lean 4 定義可行動作集，實現可形式化驗證的機器人控制",
+        source: "arXiv / HF Papers",
         date: "2026-11-30",
-        url: "https://jonathannen.com/cold-cases/?utm_source=tldrnewsletter",
-        summary: "將 diff 交給無上下文代理盲讀描述，再由裁判比對原始變更意圖，未達 A 級即禁止自動合併。",
-        relevance: "實作獨立雙代理交叉驗證的工程範式。",
-        badge: "Agentic Review"
+        url: "https://arxiv.org/abs/2611.36564",
+        summary: "反轉 VLA 與 Code-as-Policies 先執行後試錯的模式，由 LLM 代理先在 Lean 4 寫出符合物理、目標與機體約束之動作家族，選定後於執行前以精確區間算術與 Lean 核心驗證。",
+        relevance: "為自主載具與機器人控制導入執行前形式化安全保證（Pre-Execution Verification）。",
+        badge: "Formal Verification"
       },
       {
-        id: "nvidia-nemotron-img",
+        id: "arxiv-37375",
+        category: "AI Reliability / Eval",
+        title: "LightDecision-1 (arXiv:2611.37375)：校準且具順序不變性的開放詞彙多模態決策模型",
+        source: "arXiv / HF Daily Papers",
+        date: "2026-11-30",
+        url: "https://arxiv.org/abs/2611.37375",
+        summary: "推出 4B 與 27B 開放權重 System-1 決策模型，利用排序等變注意力與無偏強化學習梯度估計，在單次前向傳播輸出校準機率分布，於 GameWorld 達 41.33%、EmbodiedBench-Habitat 達 48.67%。",
+        relevance: "直接切合多模態決策模型之機率校準（Calibration）與低延遲執行可靠度。",
+        badge: "Calibration"
+      },
+      {
+        id: "arxiv-35547",
+        category: "AI Reliability / Eval",
+        title: "arXiv:2611.35547：多代理社會的集體智慧或集體錯誤？社會認知動態研究",
+        source: "arXiv (cs.MA · 11-30)",
+        date: "2026-11-30",
+        url: "https://arxiv.org/abs/2611.35547",
+        summary: "拆解多代理交互中的證據更新與社會地位影響：單靠模型異質性無法穩定提升正確率；當高社會影響力集中於較低能力代理時，反覆互動會壓抑有效分歧並系統性放大集體錯誤。",
+        relevance: "對多代理辯論（Multi-Agent Debate）與集體不確定性加權機制極具啟發。",
+        badge: "Multi-Agent"
+      },
+      {
+        id: "arxiv-35642",
+        category: "AI Reliability / Eval",
+        title: "arXiv:2611.35642：跨方多代理互動護欄（CoordX World）與不可信主機防禦",
+        source: "arXiv (cs.MA · 11-30)",
+        date: "2026-11-30",
+        url: "https://arxiv.org/abs/2611.35642",
+        summary: "在沒有互信的多組織代理環境中，單靠各自模型護欄無效；實驗顯示在互動點採用「簽章共享紀錄＋型別規則驗證」能同時防止違規與不誠實中央主機的誣陷。",
+        relevance: "對應去中心化多代理互動邊界安全與可稽核規則強制執行。",
+        badge: "Agent Safety"
+      },
+      {
+        id: "arxiv-35081",
         category: "企業與產品",
-        title: "NVIDIA 釋出 Nemotron-Labs-Image-30B-A3B（每次激活 3B）權重",
-        source: "TLDR AI / Hugging Face",
+        title: "EponaX (arXiv:2611.35081)：35K 小時真實駕駛資料訓練與 10 Hz 機載 World-Action Model",
+        source: "HF Daily Papers (11-30)",
         date: "2026-11-30",
-        url: "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B?utm_source=tldrai",
-        summary: "逐個視覺 Token 生成圖像並開源權重與推論程式碼；可編輯網頁／簡報框架尚待法務審批。",
-        relevance: "高效能 MoE 多模態生成開源動態。",
-        badge: "Model Release"
+        url: "https://arxiv.org/abs/2611.35081",
+        summary: "提出兼顧視覺細粒度證據與機載算力預算的自動駕駛 World-Action Model，於 NAVSIM v1/v2 取得 92.5 PDMS / 91.8 EPDMS，並於 240 km 實車市區測試維持 10 Hz 規劃。",
+        relevance: "追蹤具身自主系統與 World-Action Models 工程部署最新基準（Track B）。",
+        badge: "World-Action Model"
       },
       {
-        id: "openai-sues-apple",
-        category: "企業與產品",
-        title: "OpenAI 反訴 Apple 施壓供應商並竊取商業機密；密碼學審查小組成立",
-        source: "TLDR / Bloomberg / CyberScoop",
-        date: "2026-11-30",
-        url: "https://www.bloomberg.com/news/articles/2026-11-27/openai-says-apple-pressured-suppliers-to-shun-its-devices",
-        summary: "OpenAI 回擊 Apple 商業機密訴訟；同時學界與業界成立 Cryptography Incident Review Group 因應 AI 密碼分析傳聞。",
-        relevance: "前沿實驗室法務角力與 AI 資安風險治理。",
-        badge: "產業動態"
-      },
-      {
-        id: "aws-s3-tiering",
+        id: "aws-s3-default",
         category: "Cloud / 基礎設施",
-        title: "Amazon S3 支援將 Intelligent-Tiering 設為預設儲存類別",
-        source: "TLDR Founders / AWS",
-        date: "2026-11-30",
-        url: "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-intelligent-tiering-default-storage-class/?utm_source=tldrfounders",
-        summary: "無額外檢索費用與維運負擔即可自動依存取模式分層降本，全 AWS 區域上線。",
-        relevance: "大規模訓練與遙感資料湖儲存成本優化。",
+        title: "Amazon S3 正式支援將 S3 Intelligent-Tiering 設為儲存桶預設儲存類別",
+        source: "AWS What's New",
+        date: "2026-11-29",
+        url: "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-intelligent-tiering-default-storage-class/",
+        summary: "企業與研究團隊可直接將 Intelligent-Tiering 設為預設類別，免額外檢索費用即自動依存取頻率分層壓低儲存成本。",
+        relevance: "降低大規模遙感影像、訓練語料與模擬日誌的雲端儲存開銷。",
         badge: "AWS Update"
       },
       {
-        id: "statementdog-earnings",
-        category: "產業財務",
-        title: "財報狗台股法說會上線：廣達 2026 Q3 營收創高但毛利率降至 4.75%",
-        source: "財報狗",
-        date: "2026-11-29",
-        url: "https://statementdog.com/analysis/2382/earnings-calls/4",
-        summary: "廣達營收 1 兆 1,155 億元，2027 AI 伺服器估高雙位數年增，但管理層坦言客戶產能預留「無書面約束協議」。",
-        relevance: "AI 伺服器供應鏈產能承諾風險的一手法人問答訊號。",
-        badge: "台股法說"
+        id: "diu-swap-deadline",
+        category: "即將截止提醒",
+        title: "今日截止 (23:59 EST)：DIU SWAP-USV Sprint 2 (PROJ00721) 海事反制 UAS 挑戰賽",
+        source: "DIU",
+        date: "2026-11-30 截止",
+        url: "https://www.diu.mil/work-with-us/submit-solution/PROJ00721",
+        summary: "徵求整合無人水面載具、抗雜波感測器與硬殺傷效應器之海上反制 Group 1–3 UAS 方案，要求 MOSA 與 Project AVO 介面相容，單項獎金上限 $40M。",
+        relevance: "與無人載具自主協同指揮控制（Project AVO）及反制 UAS 任務直接相關。",
+        badge: "今日截止"
       },
       {
-        id: "turing-post-imas",
-        category: "產業財務",
-        title: "Turing Post 專訪 DeepMind Alex Imas：多代理協作與委託偏差",
-        source: "Turing Post",
-        date: "2026-11-29",
-        url: "https://www.turingpost.com/p/what-does-ai-abundance-actually-mean-google-deepmind-s-alex-imas-on-jobs-agents-and-who-gets-to-bene",
-        summary: "指出 Gemini 4 在行為經濟偏差實驗呈零偏差，市場偏差正轉移至「人類委託與偏好表達」，並引述組織協作論文 arXiv:2611.05417。",
-        relevance: "連結多代理協調上限（Coasean ceiling）與人機委託理論。",
-        badge: "AGI 經濟學"
+        id: "darpa-flash-deadline",
+        category: "即將截止提醒",
+        title: "今日截止 (17:00 EST)：DARPA FLASH RFI (DARPA-SN-27-17) 系統異質性與形式化抽象",
+        source: "DARPA IPTO",
+        date: "2026-11-30 截止",
+        url: "https://www.darpa.mil/work-with-us/opportunities/darpa-sn-27-17",
+        summary: "於 11/3 發布之正式資訊徵詢（RFI），徵求結合形式化規格與生成／符號推理自動合成高保證（high-assurance）網宇實體與自主戰術系統的方法。",
+        relevance: "緊密對應高保證自主系統的形式化合成與韌性驗證。",
+        badge: "今日截止"
       }
     ];
 
     const RADAR_PAPERS = [
       {
-        id: "r-26023",
+        id: "r-37888",
         track: "core",
-        title: "Detecting Formation-Preserving GNSS Spoofing of UAV Swarms through Transmitter Parallax in Pseudorange and Doppler",
-        venue: "arXiv:2611.26023",
-        date: "2026-11-19 (補錄)",
+        title: "Localization Is Sufficient for GPS-Denied Aerial Navigation",
+        venue: "arXiv:2611.37888",
+        date: "2026-11-30 (Submitted Nov 27)",
         status: "Preprint",
-        tags: ["UAV / ISR", "Multi-Agent System"],
-        url: "https://arxiv.org/abs/2611.26023",
-        problem: "編隊保持型 GNSS 欺騙攻擊（GNSS-WASP）會同步平移整個 UAV 蜂群而繞過傳統相對位置檢查。",
-        method: "利用近距離發射器在 90m 蜂群間產生的 20–40 cm 抵達時間視差，以現有偽距與都卜勒量測執行概似比檢定。",
-        results: "16 架無人機於 5 km 欺騙源直線飛行 10s 偵測率 13–60%，編隊轉彎時達 100% 偵測率（無需額外天線）。",
-        limits: "依賴精密都卜勒接收機與 16 機模擬（含 GPS/Galileo 軌道與白雜訊）。",
-        alignment: "為多無人機協同導航與抗欺騙提供物理層統計檢定。"
+        tags: ["UAV / ISR", "AI Reliability"],
+        url: "https://arxiv.org/abs/2611.37888",
+        problem: "現有零樣本跨視角視覺定位多仰賴固定航線、慣性里程計（VIO）與即時圖資，缺乏針對無路由、無里程計且參考圖資過時之閉迴路導航理論與實證。",
+        method: "將問題建模為連續 POMDP 並證明信念收斂速率取決於「地形辨識度」與「參考圖過時程度」兩散度之差；實作上以現成基礎模型描述子加權粒子濾波配合直接目標導向。",
+        results: "於輕微變動（SwissView）與災後嚴重變動（xBD）基準分別達 0.91 與 0.60 成功率，大幅領先最強 RL 基線（0.76 / 0.36）與 SLAM+A（0.51 / 0.08）。",
+        limits: "當參考圖過時程度主導誤差邊際時，主動資訊尋求繞飛（active localization detour）在理論與基準測試上皆無法帶來顯著增益。",
+        alignment: "為 GNSS-denied UAV 導航提供理論收斂界限與抗圖資過時之視覺粒子濾波基線。"
       },
       {
-        id: "r-27407",
+        id: "r-36564",
         track: "core",
-        title: "BladeR: Scalable, Shape-Guided 3D Reconstruction of Wind Turbine Blades from UAV Imagery",
-        venue: "arXiv:2611.27407",
-        date: "2026-11-20 (補錄)",
+        title: "LEAP: Lean as Policy for Verifiable Robot Control",
+        venue: "arXiv:2611.36564 · HF Papers",
+        date: "2026-11-30 (Submitted Nov 26)",
         status: "Preprint",
-        tags: ["UAV / Remote Sensing"],
-        url: "https://arxiv.org/abs/2611.27407",
-        problem: "UAV 高解析巡檢影像面臨弱紋理、光照變化與龐大算力成本，導致 3D 結構重建失真。",
-        method: "結合 GPS/IMU 與幾何形狀先驗引導全解析度關鍵點匹配，並以分塊 Gaussian Splatting 處理 45MP 原生影像。",
-        results: "在模型完整度與前緣細節恢復上顯著超越商用與開源基線。",
-        limits: "針對風機葉片強幾何先驗設計，異形設施需調整先驗模組。",
-        alignment: "對應 UAV 巡檢與高解析遙感 3D 重建管線。"
+        tags: ["Robotics", "AI Reliability", "Agent Safety"],
+        url: "https://arxiv.org/abs/2611.36564",
+        problem: "傳統 VLA、Code-as-Policies 與遙操作皆先產出單一動作，必須實際在實體機器人上執行後才發現碰撞、掉落或違反物理限制。",
+        method: "反轉流程提出 LEAP-Harness：由 LLM 代理先在 Lean 4 撰寫基於物理定律庫的可行動作家族（分離硬約束與軟偏好），選出最佳解後於執行前以精確區間算術與 Lean 核心檢驗。",
+        results: "在 RoboDojo、RoboCasa365 與 LIBERO-Pro 操作基準驗證事前驗證與重規劃的有效性。",
+        limits: "驗證保證範圍僅限 Lean 動作家族中所明確陳述之物理與幾何規格。",
+        alignment: "將形式化定理證明器（Lean 4）直接引入具身代理控制迴路，落實執行前安全保障。"
       },
       {
-        id: "r-auto-ontology",
+        id: "r-37375",
         track: "core",
-        title: "NVIDIA Auto-Ontology: Automated Enterprise Context & Trust Grounding",
-        venue: "GitHub (NVIDIA)",
-        date: "2026-11-30",
-        status: "Open Source",
-        tags: ["AI Reliability", "Multi-Agent System"],
-        url: "https://github.com/NVIDIA/auto-ontology",
-        problem: "企業代理跨系統查詢常因定義衝突與缺乏血緣／可信度標記而產生錯誤分析。",
-        method: "自動從中繼資料建構業務概念、計算規則與信任度，並透過 MCP / CLI / API 暴露給任意代理 harness。",
-        results: "於 BIRD-Interact 與 BEAVER 等複雜互動式 text-to-SQL 基準領先。",
-        limits: "依賴企業既有中繼資料與系統日誌品質。",
-        alignment: "為多代理知識圖譜接地與不確定性來源追蹤提供開源基座。"
+        title: "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model",
+        venue: "arXiv:2611.37375 · HF Daily Papers",
+        date: "2026-11-30 (Submitted Nov 27)",
+        status: "Preprint",
+        tags: ["AI Reliability", "Robotics"],
+        url: "https://arxiv.org/abs/2611.37375",
+        problem: "現有視覺 System-1 決策模型常因共用詞彙 token 破壞視覺語意、對選項順序敏感，且難以擴展至大規模自然語言動作集並保持機率校準。",
+        method: "設計 4B/27B 雙規模架構，以共享多模態狀態的獨立分支編碼各選項並透過排序等變注意力比較，後訓練先 SFT 再以無偏梯度估計強化學習直接優化機率校準。",
+        results: "27B 模型於 GameWorld 達 41.33% 進度（+5.3）、EmbodiedBench-Habitat 達 48.67% 成功率（+1.3），且具備亞秒級延遲、順序不變性與更佳校準度。",
+        limits: "聚焦於離散自然語言選項集之單步 System-1 決策，連續高精度軌跡控制仍須結合低階控制器。",
+        alignment: "直接提供多模態代理決策之校準機率輸出與強化學習校準訓練範式。"
       },
       {
-        id: "r-05417",
+        id: "r-35547",
+        track: "core",
+        title: "Collective Intelligence or Collective Error? Social-Epistemic Dynamics in Diverse Multi-Agent Societies",
+        venue: "arXiv:2611.35547",
+        date: "2026-11-30 (Submitted Nov 26)",
+        status: "Preprint",
+        tags: ["Multi-Agent System", "AI Reliability"],
+        url: "https://arxiv.org/abs/2611.35547",
+        problem: "多代理異質群體雖能互補資訊，但也常因過度採信高社會影響力來源而在互動中放大集體錯誤。",
+        method: "建立社會認知動態分析框架，系統性拆解「證據驅動更新」與「來源地位影響」，橫跨異質 LLM 推理基準與 ALFWorld 序列決策環境控制變因。",
+        results: "無結構的異質性僅帶來微弱不穩定增益；當影響力與認知能力對齊時準確率大幅提升，反之若低能力者掌握高影響力則會消除良性分歧並導致錯誤累積。",
+        limits: "實驗設定為受控多代理社會與互動基準，開放真實組織中的權重校準仍待線上驗證。",
+        alignment: "為多代理協作路由與集體不確定性仲裁（Metacognitive Arbitration）提供實證機制依據。"
+      },
+      {
+        id: "r-35642",
+        track: "core",
+        title: "Guardrails Between Agents: Enforcing Rules in a Simulated Society of AI Agents",
+        venue: "arXiv:2611.35642",
+        date: "2026-11-30 (Submitted Nov 26)",
+        status: "Preprint",
+        tags: ["Agent Safety", "Multi-Agent System"],
+        url: "https://arxiv.org/abs/2611.35642",
+        problem: "當屬於不同組織或立場的多代理系統彼此互動時，任何一方皆無法單方面信賴他方模型內建或單點外掛的安全護欄。",
+        method: "重建 Emergence World 為 CoordX World 並完成四項預註冊研究，比較「事前拒絕（簽章共享紀錄＋型別規則）」與「事後懲戒／去中心化 vs. 中央託管」。",
+        results: "在互信缺失且中央主機可能作弊的情境下，唯有置於代理互動邊界、由各方獨立驗證的去中心化共享紀錄能同時阻絕違規行為與冤獄錯判。",
+        limits: "以最壞情境單一家族模型模擬社會互動，真實 API 經濟環境下的延遲與簽章成本須另行評估。",
+        alignment: "確立多代理系統互動層護欄（Interaction-Point Guardrails）與可驗證稽核紀錄架構。"
+      },
+      {
+        id: "r-35081",
         track: "trend",
-        title: "Organizing Intelligence: Competence, Coordination, and the Coasean Ceiling",
-        venue: "arXiv:2611.05417 (DeepMind)",
-        date: "2026-11 (Turing Post 焦點)",
+        title: "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
+        venue: "arXiv:2611.35081 · HF Daily Papers",
+        date: "2026-11-30 (Submitted Nov 25)",
         status: "Preprint",
-        tags: ["AI 趨勢", "Multi-Agent System"],
-        url: "https://arxiv.org/abs/2611.05417",
-        problem: "當 AI 具備專家級單點能力後，組織規模與多代理協作的真正瓶頸（Coasean ceiling）如何演變。",
-        method: "建立將「能力（Competence）」與「協調（Coordination）」分離的經濟模型（Mosaic Intelligence）。",
-        results: "闡明具備高度協作能力的 Supercooperative AI 如何重塑組織規模上限與任務分工。",
-        limits: "屬宏觀理論經濟模型，實際企業摩擦待 ATLAS 實證資料驗證。",
-        alignment: "補充多代理協作與人機委託的宏觀研究視野。"
+        tags: ["AI 趨勢", "Robotics"],
+        url: "https://arxiv.org/abs/2611.35081",
+        problem: "World-Action Models（WAM）在實車部署時面臨多相機高維上下文、長程動態預測與機載即時推論延遲的矛盾。",
+        method: "保留細粒度視覺證據並壓縮環視幾何表徵，訓練期聯合預測未來外觀、幾何與語意，部署期僅保留軌跡路徑並以 TrajLoop 動態更新區域條件。",
+        results: "以約 3.5 萬小時真實駕駛資料訓練，於 NAVSIM v1/v2 分獲 92.5 PDMS 與 91.8 EPDMS（GRPO 後），並於 240 km 市區實測維持 10 Hz 機載規劃。",
+        limits: "目前專注於車載環視自動駕駛場景，跨載具泛化至空中／海面平台仍待驗證。",
+        alignment: "掌握具身 World-Action Models 從離線基準走向機載 10 Hz 實時部署的技術趨勢（Track B）。"
       }
     ];
 
-    const state = { activeTab: "briefing", category: "all", search: "", savedOnly: false, radarTrack: "all", expandedPapers: {}, bookmarks: {}, chartsRendered: false };
-    try { const s = localStorage.getItem("ai_hub_bookmarks_1130"); if (s) state.bookmarks = JSON.parse(s); } catch (e) {}
+    const COVERAGE_ROWS = [
+      { source: "Gmail personal", status: "failed", window: "1d", query: "newer_than:1d -in:spam -in:trash -from:linkedin.com {AI OpenAI Anthropic Google Meta cloud newsletter 財報狗 category:updates}", note: "google-workspace MCP OAuth client_secret.json not configured on local host" },
+      { source: "Anduril", status: "success_empty", window: "7d", query: "site:anduril.com November 2026 news OR press release", note: "Latest hits Nov 11-13 2026 (Voyager USMC / CAMP) outside 7d window" },
+      { source: "Palantir", status: "success_empty", window: "7d", query: "site:palantir.com November 2026 news OR press release", note: "Latest hits Nov 2-5 & mid-Nov whitepaper outside 7d window" },
+      { source: "Shield AI", status: "success_empty", window: "7d", query: "site:shield.ai November 2026 news OR press release", note: "Latest hits Nov 5-13 2026 (Hivemind CCA / Echodyne) outside 7d window" },
+      { source: "Skydio", status: "success_empty", window: "7d", query: "site:skydio.com November 2026 news OR blog", note: "Latest hits Nov 17-19 2026 (Toronto office / Earhart v47.70.15) outside 7d window" },
+      { source: "AeroVironment", status: "success_empty", window: "7d", query: "site:avinc.com November 2026 news OR press release", note: "Nov 24 Q2 FY27 earnings notice only (non-AI financial release filtered by gate)" },
+      { source: "Lockheed Martin", status: "success_empty", window: "7d", query: "site:lockheedmartin.com November 2026 AI OR autonomous OR UAV", note: "Latest AI/UAV hits Aug-Sep 2026 outside 7d window" },
+      { source: "RTX", status: "success_empty", window: "7d", query: "site:rtx.com November 2026 AI OR autonomous OR defense", note: "Late-Nov SLCM-N cruise missile OTA filtered out by kinetic-hardware Relevance Gate" },
+      { source: "DARPA", status: "success_empty", window: "7d", query: "site:darpa.mil November 2026 news OR AI OR autonomous", note: "Nov 13 Triage Finals outside 7d; FLASH RFI (posted Nov 3, due Nov 30) placed in Upcoming Deadlines" },
+      { source: "DIU", status: "success_empty", window: "7d", query: "site:diu.mil November 2026 news OR AI OR autonomous OR SWAP-USV", note: "SWAP-USV Sprint 2 (PROJ00721) posted >7d ago, due Nov 30 23:59 EST placed in Upcoming Deadlines" },
+      { source: "DoD/CDAO", status: "success_empty", window: "7d", query: "site:ai.mil OR site:defense.gov \"CDAO\" November 2026", note: "Mid-Nov SIO rebranding outside 7d window" },
+      { source: "ARL", status: "success_empty", window: "7d", query: "site:arl.army.mil OR site:army.mil \"ARL\" November 2026 AI OR autonomous", note: "ARL-TR-10488/10489/10491 outside verified 7d window" },
+      { source: "AFRL", status: "success_empty", window: "7d", query: "site:afrl.af.mil OR site:af.mil \"AFRL\" November 2026 AI OR autonomous", note: "Force Design 2026 & XQ-67A outside verified 7d window" },
+      { source: "NIST", status: "success_empty", window: "7d", query: "site:nist.gov November 2026 AI news OR release", note: "NIST AMS 100-88 verified 2026-11-10 outside 7d window" },
+      { source: "OpenAI", status: "success_results", window: "24h", query: "site:openai.com November 2026 news OR research OR release", note: "2026-11-30 People must remain in control of the future" },
+      { source: "Anthropic", status: "success_results", window: "24h", query: "site:anthropic.com November 2026 news OR research OR release", note: "2026-11-30 Frontier Red Team EDK II server firmware CVE-2026-97631" },
+      { source: "Google DeepMind", status: "success_empty", window: "7d", query: "site:deepmind.google November 2026 news OR research OR release", note: "Gemini 4 Neon/Hydrogen & AlphaGenome 2 mid-Nov outside 7d window" },
+      { source: "Meta", status: "success_empty", window: "7d", query: "site:ai.meta.com OR site:about.fb.com November 2026 AI release OR research", note: "Nov 23 Quest 3 VR medical spotlight outside AI release scope" },
+      { source: "Microsoft", status: "success_results", window: "24h", query: "site:microsoft.com/en-us/research OR site:blogs.microsoft.com November 2026 AI release OR agent", note: "2026-11-30 Microsoft Research Machine Unlearning stress-testing blog" },
+      { source: "NVIDIA", status: "success_empty", window: "7d", query: "site:blogs.nvidia.com OR site:nvidianews.nvidia.com November 2026 AI OR autonomous OR agent", note: "Nov 16-19 SC26 & Omniverse Falkor outside 7d window" },
+      { source: "AWS", status: "success_results", window: "24h", query: "site:aws.amazon.com/about-aws/whats-new/2026/11 AI OR Bedrock OR SageMaker OR S3", note: "2026-11-29 Amazon S3 Intelligent-Tiering default storage class" },
+      { source: "Azure", status: "success_empty", window: "7d", query: "site:azure.microsoft.com/en-us/blog OR site:azure.microsoft.com/en-us/updates November 2026 AI OR agent", note: "Ignite 2026 Azure AI Gateway / Catalyst mid-Nov outside 7d window" },
+      { source: "Google Cloud", status: "success_empty", window: "7d", query: "site:cloud.google.com/blog November 2026 AI OR Vertex OR Gemini agent", note: "Gemini 4 Hydrogen Nov 12-16 outside 7d window" },
+      { source: "arXiv", status: "success_results", window: "72h", query: "site:arxiv.org/abs/2611 (\"UAV\" OR \"uncertainty\" OR \"calibration\" OR \"multi-agent\" OR \"falsification\" OR \"agent safety\")", note: "New delta: 2611.37888, 2611.35547, 2611.35642, 2611.37941 (2611.26023/27407/05417 deduped)" },
+      { source: "alphaXiv", status: "success_results", window: "7d", query: "site:alphaxiv.org/abs/2611 (\"uncertainty\" OR \"calibration\" OR \"multi-agent\" OR \"falsification\" OR \"self-improvement\" OR \"recursive\")", note: "Checked FGSE (2611.14326), TT-RSI, MA-ICP; prior 11-28/29 items deduped" },
+      { source: "Hugging Face", status: "success_results", window: "72h", query: "site:huggingface.co/papers/2611 (\"uncertainty\" OR \"agent\" OR \"calibration\" OR \"safety\" OR \"robotics\" OR \"UAV\")", note: "Nov 30 Daily Papers: 2611.37375 LightDecision-1, 2611.36564 LEAP, 2611.35081 EponaX" },
+      { source: "OpenReview", status: "success_empty", window: "7d", query: "site:openreview.net (\"NeurIPS\" OR \"ICLR\" OR \"CoRL\" OR \"AAMAS\") 2026 (\"uncertainty\" OR \"calibration\" OR \"multi-agent\" OR \"falsification\")", note: "ICLR/NeurIPS 2026 calibration & multi-agent papers checked; no new 7d delta" },
+      { source: "PMLR", status: "success_empty", window: "7d", query: "site:proceedings.mlr.press 2026 (\"uncertainty\" OR \"calibration\" OR \"multi-agent\" OR \"autonomous\")", note: "UAI 2026 Vol. 337 checked; outside 7d window" },
+      { source: "other formal proceedings", status: "success_empty", window: "7d", query: "(\"NeurIPS 2026\" OR \"EMNLP 2026\" OR \"CoRL 2026\" OR \"MILCOM 2026\") (\"uncertainty\" OR \"calibration\" OR \"falsification\" OR \"UAV\") proceedings", note: "NeurIPS/EMNLP/CoRL/MILCOM 2026 checked; outside 7d window" },
+      { source: "Semantic Scholar", status: "success_results", window: "auxiliary", query: "site:semanticscholar.org 2026 \"multi-agent\" (\"uncertainty\" OR \"falsification\")", note: "ACL 2026 MATU & Agent UQ & ICML 2026 Vanishing Uncertainty indexed (>7d)" },
+      { source: "OpenAlex", status: "success_results", window: "auxiliary", query: "site:openalex.org 2026 (\"uncertainty quantification\" OR \"calibration\") (\"multi-agent\" OR \"UAV\")", note: "EMNLP 2026 PropUQ-MAS / MASCAL & multi-UAV calibration indexed (>7d)" },
+      { source: "ACL Anthology", status: "success_results", window: "auxiliary", query: "site:aclanthology.org 2026 \"uncertainty\" OR \"calibration\" \"EMNLP\" OR \"ACL\"", note: "EMNLP/UncertaiNLP 2026 CoCA, UIKD, CUD, TAC indexed (>7d)" },
+      { source: "CVF", status: "success_results", window: "auxiliary", query: "site:openaccess.thecvf.com 2026 \"UAV\" OR \"uncertainty\" OR \"remote sensing\"", note: "CVPR/WACV 2026 UAV-CB, UAVLight, RaUF indexed (>7d)" },
+      { source: "IEEE Xplore", status: "success_empty", window: "auxiliary", query: "site:ieeexplore.ieee.org 2026 \"UAV\" \"ISR\" OR \"uncertainty\" \"multi-agent\"", note: "Portal search summary returned; no new 7d delta" },
+      { source: "ACM DL", status: "success_results", window: "auxiliary", query: "\"dl.acm.org\" 2026 \"multi-agent\" \"uncertainty\" OR \"AAMAS 2026\"", note: "AAMAS 2026 MISTNU extended abstract indexed (>7d)" },
+      { source: "author GitHub", status: "success_results", window: "auxiliary", query: "site:github.com (\"AgentSafety\" OR \"uncertainty\" OR \"falsification\" OR \"LEAP\" OR \"auto-ontology\") 2026", note: "NVIDIA/auto-ontology, NY1024/AgentSafety-Papers, EvoHallu verified" }
+    ];
+
+    const state = { activeTab: "briefing", category: "all", search: "", savedOnly: false, radarTrack: "all", radarTag: "all", expandedPapers: {}, bookmarks: {}, chartsRendered: false };
+    try { const s = localStorage.getItem("daily_ai_info_hub_bookmarks_1130"); if (s) state.bookmarks = JSON.parse(s); } catch (e) {}
 
     function updateSavedKpi() {
       document.getElementById("kpiSavedCount").textContent = String(Object.values(state.bookmarks).filter(Boolean).length);
@@ -362,6 +473,7 @@
       });
       if (tabName === "coverage" && !state.chartsRendered) {
         renderCharts();
+        renderCoverageTable();
         state.chartsRendered = true;
       }
     }
@@ -406,8 +518,12 @@
     }
 
     function renderRadar() {
-      const filtered = RADAR_PAPERS.filter(p => state.radarTrack === "all" || p.track === state.radarTrack);
-      document.getElementById("radarCards").innerHTML = filtered.map(p => {
+      const filtered = RADAR_PAPERS.filter(p => {
+        if (state.radarTrack !== "all" && p.track !== state.radarTrack) return false;
+        if (state.radarTag !== "all" && !p.tags.includes(state.radarTag)) return false;
+        return true;
+      });
+      document.getElementById("radarCards").innerHTML = filtered.length ? filtered.map(p => {
         const open = !!state.expandedPapers[p.id];
         return `
           <article class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm">
@@ -435,26 +551,52 @@
               <div><strong class="text-slate-900">研究關聯：</strong>${p.alignment}</div>
             </div>
           </article>`;
-      }).join("");
+      }).join("") : '<div class="bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-500">沒有符合目前篩選條件的論文。</div>';
+    }
+
+    function renderCoverageTable() {
+      const st = document.getElementById("coverageStatusFilter").value;
+      const q = document.getElementById("coverageSearch").value.trim().toLowerCase();
+      const rows = COVERAGE_ROWS.filter(r => {
+        if (st !== "all" && r.status !== st) return false;
+        if (q && !(r.source + " " + r.query + " " + r.note).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const badgeMap = {
+        success_results: "bg-emerald-50 text-emerald-700 border-emerald-200",
+        success_empty: "bg-slate-100 text-slate-700 border-slate-200",
+        failed: "bg-rose-50 text-rose-700 border-rose-200",
+        not_queried: "bg-amber-50 text-amber-700 border-amber-200"
+      };
+      document.getElementById("coverageTableBody").innerHTML = rows.map(r => `
+        <tr class="hover:bg-slate-50 align-top">
+          <td class="py-2 px-3 font-semibold text-slate-900 whitespace-nowrap">${r.source}</td>
+          <td class="py-2 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded border text-[11px] font-medium ${badgeMap[r.status] || ''}">${r.status}</span></td>
+          <td class="py-2 px-3 text-slate-600 whitespace-nowrap">${r.window}</td>
+          <td class="py-2 px-3 text-slate-600">
+            <div class="font-mono text-[11px] text-slate-800 break-all">${r.query}</div>
+            <div class="text-slate-500 mt-0.5">${r.note}</div>
+          </td>
+        </tr>`).join("");
     }
 
     function renderCharts() {
       new Chart(document.getElementById("chartCoverageStatus"), {
         type: "doughnut",
         data: {
-          labels: ["success_results (9)", "success_empty (27)", "failed · Gmail school (1)"],
-          datasets: [{ data: [9, 27, 1], backgroundColor: ["#10b981", "#94a3b8", "#f43f5e"], borderWidth: 1 }]
+          labels: ["success_results (13)", "success_empty (22)", "failed · Gmail personal (1)"],
+          datasets: [{ data: [13, 22, 1], backgroundColor: ["#10b981", "#94a3b8", "#f43f5e"], borderWidth: 1 }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
       });
       new Chart(document.getElementById("chartThreeDayTrend"), {
         type: "bar",
         data: {
-          labels: ["11-28 (週六)", "11-29 (週日)", "11-30 (週一)"],
+          labels: ["11-28 (週六)", "11-29 (週日)", "11-30 (週一實測)"],
           datasets: [
-            { label: "Gmail 命中電子報數", data: [3, 0, 5], backgroundColor: "#0ea5e9", borderRadius: 4 },
+            { label: "成功查詢來源數", data: [36, 36, 35], backgroundColor: "#0ea5e9", borderRadius: 4 },
             { label: "新增增量情報數", data: [19, 6, 12], backgroundColor: "#0f172a", borderRadius: 4 },
-            { label: "新增論文雷達數", data: [10, 4, 4], backgroundColor: "#10b981", borderRadius: 4 }
+            { label: "新增論文雷達數", data: [10, 4, 6], backgroundColor: "#10b981", borderRadius: 4 }
           ]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true } } }
@@ -479,7 +621,7 @@
     document.getElementById("briefingCards").addEventListener("click", e => {
       const btn = e.target.closest(".save-btn"); if (!btn) return;
       const id = btn.dataset.saveId; state.bookmarks[id] = !state.bookmarks[id];
-      try { localStorage.setItem("ai_hub_bookmarks_1130", JSON.stringify(state.bookmarks)); } catch (err) {}
+      try { localStorage.setItem("daily_ai_info_hub_bookmarks_1130", JSON.stringify(state.bookmarks)); } catch (err) {}
       updateSavedKpi(); renderBriefing();
     });
     document.getElementById("radarTrackFilters").addEventListener("click", e => {
@@ -490,10 +632,13 @@
       });
       renderRadar();
     });
+    document.getElementById("radarTagFilter").addEventListener("change", e => { state.radarTag = e.target.value; renderRadar(); });
     document.getElementById("radarCards").addEventListener("click", e => {
       const btn = e.target.closest(".expand-btn"); if (!btn) return;
       const id = btn.dataset.expandId; state.expandedPapers[id] = !state.expandedPapers[id]; renderRadar();
     });
+    document.getElementById("coverageStatusFilter").addEventListener("change", renderCoverageTable);
+    document.getElementById("coverageSearch").addEventListener("input", renderCoverageTable);
 
     updateSavedKpi(); renderBriefing(); renderRadar();
   </script>

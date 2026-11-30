@@ -1,0 +1,37 @@
+source,status,query,window,note
+Gmail personal,failed,"newer_than:1d -in:spam -in:trash -from:linkedin.com {AI OpenAI Anthropic Google Meta cloud newsletter 財報狗 category:updates}",1d,google-workspace MCP OAuth client_secret.json not configured on local host
+Anduril,success_empty,"site:anduril.com November 2026 news OR press release",7d,Latest hits Nov 11-13 2026 (Voyager USMC / CAMP) outside 7d window
+Palantir,success_empty,"site:palantir.com November 2026 news OR press release",7d,Latest hits Nov 2-5 & mid-Nov whitepaper outside 7d window
+Shield AI,success_empty,"site:shield.ai November 2026 news OR press release",7d,Latest hits Nov 5-13 2026 (Hivemind CCA / Echodyne) outside 7d window
+Skydio,success_empty,"site:skydio.com November 2026 news OR blog",7d,Latest hits Nov 17-19 2026 (Toronto office / Earhart v47.70.15) outside 7d window
+AeroVironment,success_empty,"site:avinc.com November 2026 news OR press release",7d,Nov 24 Q2 FY27 earnings notice only (non-AI financial release filtered by gate)
+Lockheed Martin,success_empty,"site:lockheedmartin.com November 2026 AI OR autonomous OR UAV",7d,Latest AI/UAV hits Aug-Sep 2026 outside 7d window
+RTX,success_empty,"site:rtx.com November 2026 AI OR autonomous OR defense",7d,Late-Nov SLCM-N cruise missile OTA filtered out by kinetic-hardware Relevance Gate
+DARPA,success_empty,"site:darpa.mil November 2026 news OR AI OR autonomous",7d,Nov 13 Triage Finals outside 7d; FLASH RFI (posted Nov 3, due Nov 30) placed in Upcoming Deadlines
+DIU,success_empty,"site:diu.mil November 2026 news OR AI OR autonomous OR SWAP-USV",7d,SWAP-USV Sprint 2 (PROJ00721) posted >7d ago, due Nov 30 23:59 EST placed in Upcoming Deadlines
+DoD/CDAO,success_empty,"site:ai.mil OR site:defense.gov ""CDAO"" November 2026",7d,Mid-Nov SIO rebranding outside 7d window
+ARL,success_empty,"site:arl.army.mil OR site:army.mil ""ARL"" November 2026 AI OR autonomous",7d,ARL-TR-10488/10489/10491 outside verified 7d window
+AFRL,success_empty,"site:afrl.af.mil OR site:af.mil ""AFRL"" November 2026 AI OR autonomous",7d,Force Design 2026 & XQ-67A outside verified 7d window
+NIST,success_empty,"site:nist.gov November 2026 AI news OR release",7d,NIST AMS 100-88 verified 2026-11-10 outside 7d window
+OpenAI,success_results,"site:openai.com November 2026 news OR research OR release",24h,2026-11-30 People must remain in control of the future
+Anthropic,success_results,"site:anthropic.com November 2026 news OR research OR release",24h,2026-11-30 Frontier Red Team EDK II server firmware CVE-2026-97631
+Google DeepMind,success_empty,"site:deepmind.google November 2026 news OR research OR release",7d,Gemini 4 Neon/Hydrogen & AlphaGenome 2 mid-Nov outside 7d window
+Meta,success_empty,"site:ai.meta.com OR site:about.fb.com November 2026 AI release OR research",7d,Nov 23 Quest 3 VR medical spotlight outside AI release scope
+Microsoft,success_results,"site:microsoft.com/en-us/research OR site:blogs.microsoft.com November 2026 AI release OR agent",24h,2026-11-30 Microsoft Research Machine Unlearning stress-testing blog
+NVIDIA,success_empty,"site:blogs.nvidia.com OR site:nvidianews.nvidia.com November 2026 AI OR autonomous OR agent",7d,Nov 16-19 SC26 & Omniverse Falkor outside 7d window
+AWS,success_results,"site:aws.amazon.com/about-aws/whats-new/2026/11 AI OR Bedrock OR SageMaker OR S3",24h,2026-11-29 Amazon S3 Intelligent-Tiering default storage class
+Azure,success_empty,"site:azure.microsoft.com/en-us/blog OR site:azure.microsoft.com/en-us/updates November 2026 AI OR agent",7d,Ignite 2026 Azure AI Gateway / Catalyst mid-Nov outside 7d window
+Google Cloud,success_empty,"site:cloud.google.com/blog November 2026 AI OR Vertex OR Gemini agent",7d,Gemini 4 Hydrogen Nov 12-16 outside 7d window
+arXiv,success_results,"site:arxiv.org/abs/2611 (""UAV"" OR ""uncertainty"" OR ""calibration"" OR ""multi-agent"" OR ""falsification"" OR ""agent safety"")",72h,New delta: 2611.37888, 2611.35547, 2611.35642, 2611.37941 (2611.26023/27407/05417 deduped)
+alphaXiv,success_results,"site:alphaxiv.org/abs/2611 (""uncertainty"" OR ""calibration"" OR ""multi-agent"" OR ""falsification"" OR ""self-improvement"" OR ""recursive"")",7d,Checked FGSE (2611.14326), TT-RSI, MA-ICP; prior 11-28/29 items deduped
+Hugging Face,success_results,"site:huggingface.co/papers/2611 (""uncertainty"" OR ""agent"" OR ""calibration"" OR ""safety"" OR ""robotics"" OR ""UAV"")",72h,Nov 30 Daily Papers: 2611.37375 LightDecision-1, 2611.36564 LEAP, 2611.35081 EponaX
+OpenReview,success_empty,"site:openreview.net (""NeurIPS"" OR ""ICLR"" OR ""CoRL"" OR ""AAMAS"") 2026 (""uncertainty"" OR ""calibration"" OR ""multi-agent"" OR ""falsification"")",7d,ICLR/NeurIPS 2026 calibration & multi-agent papers checked; no new 7d delta
+PMLR,success_empty,"site:proceedings.mlr.press 2026 (""uncertainty"" OR ""calibration"" OR ""multi-agent"" OR ""autonomous"")",7d,UAI 2026 Vol. 337 checked; outside 7d window
+other formal proceedings,success_empty,"(""NeurIPS 2026"" OR ""EMNLP 2026"" OR ""CoRL 2026"" OR ""MILCOM 2026"") (""uncertainty"" OR ""calibration"" OR ""falsification"" OR ""UAV"") proceedings",7d,NeurIPS/EMNLP/CoRL/MILCOM 2026 checked; outside 7d window
+Semantic Scholar,success_results,"site:semanticscholar.org 2026 ""multi-agent"" (""uncertainty"" OR ""falsification"")",auxiliary,ACL 2026 MATU & Agent UQ & ICML 2026 Vanishing Uncertainty indexed (>7d)
+OpenAlex,success_results,"site:openalex.org 2026 (""uncertainty quantification"" OR ""calibration"") (""multi-agent"" OR ""UAV"")",auxiliary,EMNLP 2026 PropUQ-MAS / MASCAL & multi-UAV calibration indexed (>7d)
+ACL Anthology,success_results,"site:aclanthology.org 2026 ""uncertainty"" OR ""calibration"" ""EMNLP"" OR ""ACL""",auxiliary,EMNLP/UncertaiNLP 2026 CoCA, UIKD, CUD, TAC indexed (>7d)
+CVF,success_results,"site:openaccess.thecvf.com 2026 ""UAV"" OR ""uncertainty"" OR ""remote sensing""",auxiliary,CVPR/WACV 2026 UAV-CB, UAVLight, RaUF indexed (>7d)
+IEEE Xplore,success_empty,"site:ieeexplore.ieee.org 2026 ""UAV"" ""ISR"" OR ""uncertainty"" ""multi-agent""",auxiliary,Portal search summary returned; no new 7d delta
+ACM DL,success_results,"""dl.acm.org"" 2026 ""multi-agent"" ""uncertainty"" OR ""AAMAS 2026""",auxiliary,AAMAS 2026 MISTNU extended abstract indexed (>7d)
+author GitHub,success_results,"site:github.com (""AgentSafety"" OR ""uncertainty"" OR ""falsification"" OR ""LEAP"" OR ""auto-ontology"") 2026",auxiliary,NVIDIA/auto-ontology, NY1024/AgentSafety-Papers, EvoHallu verified
