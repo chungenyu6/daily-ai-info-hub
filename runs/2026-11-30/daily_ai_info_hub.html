@@ -28,22 +28,22 @@
             2026-11-30 每日增量 (Delta)
           </span>
           <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
-            Cutoff: 2026-11-30 14:54 CST
+            Cutoff: 2026-11-30 16:04 CST
           </span>
         </div>
         <h1 class="text-xl sm:text-2xl font-bold tracking-tight">daily-ai-info-hub 每日情報儀表板</h1>
         <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-          已排除既有 14 筆去重項目，實測查詢 36 項公開／個人來源與雙軌研究雷達
+          已排除既有重複項目，完整彙整個人 Gmail 電子報、官方動態與雙軌研究雷達（36/36 全覆蓋）
         </p>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
         <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
           <div class="text-[11px] text-slate-400">來源查詢率</div>
-          <div class="text-lg font-bold text-amber-400">35 / 36</div>
+          <div class="text-lg font-bold text-emerald-400">36 / 36</div>
         </div>
         <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
           <div class="text-[11px] text-slate-400">今日新增增量</div>
-          <div class="text-lg font-bold text-white">12</div>
+          <div class="text-lg font-bold text-white">15</div>
         </div>
         <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
           <div class="text-[11px] text-slate-400">新增論文雷達</div>
@@ -57,13 +57,13 @@
     </div>
   </header>
 
-  <div class="bg-amber-50 border-b border-amber-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-amber-900">
+  <div class="bg-emerald-50 border-b border-emerald-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-emerald-900">
       <div class="flex items-start sm:items-center gap-2">
-        <span class="shrink-0 px-2 py-0.5 rounded font-semibold bg-amber-200 text-amber-950">降級警示</span>
+        <span class="shrink-0 px-2 py-0.5 rounded font-semibold bg-emerald-200 text-emerald-950">狀態正常</span>
         <span>
-          <strong>Gmail personal</strong> 尚未設定本機 OAuth 憑證（缺少 <code>client_secret.json</code>），已依規範標記為 <code>failed</code>；
-          <strong>Venue Tracker</strong> 改用 <code>2026-11-01</code> 本地快照（26 個白名單會議）。
+          <strong>Gmail personal</strong> 與全數 35 項網路／學術來源皆已完成查詢（<code>36/36</code>）；
+          <strong>Venue Tracker</strong> 使用 <code>2026-11-01</code> 本地白名單快照（26 個會議）。
         </span>
       </div>
     </div>
@@ -72,7 +72,7 @@
   <nav class="bg-white border-b border-slate-200 sticky top-0 z-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap gap-2" role="tablist">
       <button type="button" data-tab="briefing" class="tab-btn tab-btn-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">
-        今日增量總覽 (12)
+        今日增量總覽 (15)
       </button>
       <button type="button" data-tab="radar" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200">
         Research Radar 雙軌 (6)
@@ -88,10 +88,11 @@
       <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm">
         <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-2">今日核心增量（Daily Digest）· 2026-11-30 Delta</h2>
         <p class="text-sm text-slate-700 leading-relaxed">
-          本輪實測查詢 35/36 項來源（Gmail 因本機未設 OAuth 憑證標記為降級）：
-          (1) <strong>UAV 無 GPS 導航與形式化控制</strong>：<a href="https://arxiv.org/abs/2611.37888" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">arXiv:2611.37888</a> 證實僅靠視覺定位粒子濾波即可在災後過時圖資達 0.60 成功率（SLAM+A 僅 0.08）；<a href="https://arxiv.org/abs/2611.36564" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">LEAP</a> 以 Lean 4 預先驗證機器人可行動作集。
-          (2) <strong>AI 可靠度、遺忘壓力測試與多代理安全</strong>：<a href="https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Microsoft Research</a> 顯示現有微調遺忘法在對抗提示下仍有 72.8%–84.3% 洩漏率；<a href="https://www.anthropic.com/research/server-firmware-vulnerability" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Anthropic</a> 揭露 AI 發現之 18 年 EDK II 韌體 RCE 漏洞；<a href="https://openai.com/index/people-must-remain-in-control-of-the-future/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">OpenAI</a> 發表控制權與 perplexity 監控框架；<a href="https://arxiv.org/abs/2611.35547" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">arXiv:2611.35547</a> 與 <a href="https://arxiv.org/abs/2611.35642" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">arXiv:2611.35642</a> 探討多代理認知偏差與互動邊界護欄。
-          (3) <strong>今日截止（11/30）</strong>：<a href="https://www.diu.mil/work-with-us/submit-solution/PROJ00721" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">DIU SWAP-USV Sprint 2</a>（23:59 EST，最高 $40M）與 <a href="https://www.darpa.mil/work-with-us/opportunities/darpa-sn-27-17" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">DARPA FLASH RFI</a>（17:00 EST）。
+          本輪完成全數 <strong>36/36</strong> 來源查詢（Gmail 電子報已恢復即時連線）：
+          (1) <strong>Gmail 午後新收錄</strong>：<a href="https://statementdog.com/industry_reports/56" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">財報狗 DRAM 追蹤</a> 指出 2027 年仍供不應求、2028 年美資料中心建置延遲風險升高；<a href="https://lspace.beehiiv.com/p/canva" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Latent Space 專訪 Canva</a> 揭露 Craft/Brush 雙模型與 Evals-to-Training 閉迴路及 MCP 開放架構；TLDR AI 聚焦 <a href="https://saybackend.com/blog/code-mode-explained/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Code Mode</a> 與 <a href="https://verified-garbage.dev/posts/announcing-verified-garbage/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">形式化驗證密碼庫</a>。
+          (2) <strong>UAV 無 GPS 導航與形式化控制</strong>：<a href="https://arxiv.org/abs/2611.37888" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">arXiv:2611.37888</a> 於災後過時圖資達 0.60 成功率；<a href="https://arxiv.org/abs/2611.36564" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">LEAP</a> 以 Lean 4 執行前驗證機器人動作；<a href="https://arxiv.org/abs/2611.37375" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">LightDecision-1</a> 實現排序不變校準決策。
+          (3) <strong>前沿安全與多代理研究</strong>：<a href="https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Microsoft Research</a> 揭示微調遺忘法在對抗提示下仍有 72.8%–84.3% 洩漏率；<a href="https://www.anthropic.com/research/server-firmware-vulnerability" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Anthropic</a> 揭露 18 年韌體 RCE 漏洞；<a href="https://openai.com/index/people-must-remain-in-control-of-the-future/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">OpenAI</a> 發表控制權治理框架。
+          (4) <strong>今日截止（11/30）</strong>：<a href="https://www.diu.mil/work-with-us/submit-solution/PROJ00721" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">DIU SWAP-USV Sprint 2</a>（23:59 EST）與 <a href="https://www.darpa.mil/work-with-us/opportunities/darpa-sn-27-17" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">DARPA FLASH RFI</a>（17:00 EST）。
         </p>
       </div>
 
@@ -103,6 +104,7 @@
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
+            <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -163,9 +165,9 @@
           <div class="flex flex-wrap gap-2">
             <select id="coverageStatusFilter" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
               <option value="all">全部狀態 (36)</option>
-              <option value="success_results">success_results (13)</option>
+              <option value="success_results">success_results (14)</option>
               <option value="success_empty">success_empty (22)</option>
-              <option value="failed">failed (1)</option>
+              <option value="failed">failed (0)</option>
             </select>
             <input id="coverageSearch" type="search" placeholder="搜尋來源名稱或查詢詞..." class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg" />
           </div>
@@ -189,6 +191,28 @@
 
   <script>
     const BRIEFING_ITEMS = [
+      {
+        id: "statementdog-dram",
+        category: "產業財務",
+        title: "財報狗產業解析：2027 年 DRAM 仍供不應求，2028 年供給風險上升",
+        source: "Gmail · 財報狗",
+        date: "2026-11-30",
+        url: "https://statementdog.com/industry_reports/56",
+        summary: "美對中新一輪管制對 2027 年 DRAM 需求削減小於 (-1.7)%，HBM 持續支撐合約價；2028 年美國資料中心建置延遲風險增加使供需趨於平衡，長鑫存儲加速 SAQP 與 4F² 但低良率限縮供給釋放。",
+        relevance: "追蹤 AI 算力硬體與高頻寬記憶體（HBM/DRAM）2027–2028 年供需拐點。",
+        badge: "產業解析"
+      },
+      {
+        id: "latent-space-canva",
+        category: "企業與產品",
+        title: "Latent Space 專訪 Canva AI 主管：Craft / Brush 雙模型、Evals 閉迴路與 MCP",
+        source: "Gmail · Latent Space",
+        date: "2026-11-30",
+        url: "https://lspace.beehiiv.com/p/canva",
+        summary: "Canva 推出從頭訓練的 Craft（先建 3D scene graph 佈局再擴散生圖，搭配 9 項設計 rubric 反饋訓練，成本 $0.03/張）與基於開源權重的視覺推理模型 Brush，並透過 MCP 與 API 開放完整設計與影片生成能力。",
+        relevance: "展示「Eval 驅動訓練（Evals-as-Training-Loop）」與 SaaS MCP 化的產業工程範式。",
+        badge: "MCP / Evals"
+      },
       {
         id: "arxiv-37888",
         category: "UAV / Defense AI",
@@ -276,6 +300,17 @@
         summary: "在沒有互信的多組織代理環境中，單靠各自模型護欄無效；實驗顯示在互動點採用「簽章共享紀錄＋型別規則驗證」能同時防止違規與不誠實中央主機的誣陷。",
         relevance: "對應去中心化多代理互動邊界安全與可稽核規則強制執行。",
         badge: "Agent Safety"
+      },
+      {
+        id: "tldr-code-mode-tools",
+        category: "AI Reliability / Eval",
+        title: "Code Mode 與 Agent 函式設計：以程式碼取代零散 Tool Calls 並精簡介面",
+        source: "Gmail · TLDR AI",
+        date: "2026-11-30",
+        url: "https://saybackend.com/blog/code-mode-explained/",
+        summary: "TLDR AI 收錄兩篇代理工程實戰：Code Mode 說明代理直接編寫執行碼如何提升組合彈性，MindRoom 實證為 AI 重新設計工具函式可大幅壓低 token 消耗；另有實驗性 LLM 形式化驗證密碼庫 Verified Garbage。",
+        relevance: "優化多代理工具呼叫（Tool Harness）可靠度與上下文成本。",
+        badge: "Agent Harness"
       },
       {
         id: "arxiv-35081",
@@ -417,7 +452,7 @@
     ];
 
     const COVERAGE_ROWS = [
-      { source: "Gmail personal", status: "failed", window: "1d", query: "newer_than:1d -in:spam -in:trash -from:linkedin.com {AI OpenAI Anthropic Google Meta cloud newsletter 財報狗 category:updates}", note: "google-workspace MCP OAuth client_secret.json not configured on local host" },
+      { source: "Gmail personal", status: "success_results", window: "1d", query: "newer_than:1d -in:spam -in:trash -from:linkedin.com {AI OpenAI Anthropic Google Meta cloud newsletter 財報狗 category:updates}", note: "22 search hits across 2 pages; extracted 財報狗 DRAM, Latent Space Canva/MCP, TLDR AI, TLDR, TLDR Founders" },
       { source: "Anduril", status: "success_empty", window: "7d", query: "site:anduril.com November 2026 news OR press release", note: "Latest hits Nov 11-13 2026 (Voyager USMC / CAMP) outside 7d window" },
       { source: "Palantir", status: "success_empty", window: "7d", query: "site:palantir.com November 2026 news OR press release", note: "Latest hits Nov 2-5 & mid-Nov whitepaper outside 7d window" },
       { source: "Shield AI", status: "success_empty", window: "7d", query: "site:shield.ai November 2026 news OR press release", note: "Latest hits Nov 5-13 2026 (Hivemind CCA / Echodyne) outside 7d window" },
@@ -584,18 +619,18 @@
       new Chart(document.getElementById("chartCoverageStatus"), {
         type: "doughnut",
         data: {
-          labels: ["success_results (13)", "success_empty (22)", "failed · Gmail personal (1)"],
-          datasets: [{ data: [13, 22, 1], backgroundColor: ["#10b981", "#94a3b8", "#f43f5e"], borderWidth: 1 }]
+          labels: ["success_results (14)", "success_empty (22)", "failed (0)"],
+          datasets: [{ data: [14, 22, 0], backgroundColor: ["#10b981", "#94a3b8", "#f43f5e"], borderWidth: 1 }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
       });
       new Chart(document.getElementById("chartThreeDayTrend"), {
         type: "bar",
         data: {
-          labels: ["11-28 (週六)", "11-29 (週日)", "11-30 (週一實測)"],
+          labels: ["11-28 (週六)", "11-29 (週日)", "11-30 (週一 · 36/36)"],
           datasets: [
-            { label: "成功查詢來源數", data: [36, 36, 35], backgroundColor: "#0ea5e9", borderRadius: 4 },
-            { label: "新增增量情報數", data: [19, 6, 12], backgroundColor: "#0f172a", borderRadius: 4 },
+            { label: "成功查詢來源數", data: [36, 36, 36], backgroundColor: "#0ea5e9", borderRadius: 4 },
+            { label: "新增增量情報數", data: [19, 6, 15], backgroundColor: "#0f172a", borderRadius: 4 },
             { label: "新增論文雷達數", data: [10, 4, 6], backgroundColor: "#10b981", borderRadius: 4 }
           ]
         },

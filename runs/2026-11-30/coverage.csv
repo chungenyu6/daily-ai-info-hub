@@ -1,5 +1,5 @@
 source,status,query,window,note
-Gmail personal,failed,"newer_than:1d -in:spam -in:trash -from:linkedin.com {AI OpenAI Anthropic Google Meta cloud newsletter 財報狗 category:updates}",1d,google-workspace MCP OAuth client_secret.json not configured on local host
+Gmail personal,success_results,"newer_than:1d -in:spam -in:trash -from:linkedin.com {AI OpenAI Anthropic Google Meta cloud newsletter 財報狗 category:updates}",1d,22 search hits across 2 pages; extracted tech/finance newsletters (財報狗 DRAM 產業追蹤, Latent Space Canva Craft/Brush/MCP, TLDR AI, TLDR, TLDR Founders) while filtering personal/legal/travel emails
 Anduril,success_empty,"site:anduril.com November 2026 news OR press release",7d,Latest hits Nov 11-13 2026 (Voyager USMC / CAMP) outside 7d window
 Palantir,success_empty,"site:palantir.com November 2026 news OR press release",7d,Latest hits Nov 2-5 & mid-Nov whitepaper outside 7d window
 Shield AI,success_empty,"site:shield.ai November 2026 news OR press release",7d,Latest hits Nov 5-13 2026 (Hivemind CCA / Echodyne) outside 7d window
