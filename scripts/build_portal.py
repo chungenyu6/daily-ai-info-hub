@@ -1,0 +1,765 @@
+"""Build the root index.html portal from all runs/YYYY-MM-DD/daily_ai_info_hub.html outputs."""
+from datetime import datetime
+from pathlib import Path
+import csv
+import json
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parent.parent
+
+WEEKDAYS_ZH = ["週一", "週二", "週三", "週四", "週五", "週六", "週日"]
+
+
+def extract_js_array(html_text: str, var_name: str) -> list[dict]:
+    match = re.search(rf"const\s+{re.escape(var_name)}\s*=\s*(\[[\s\S]*?\]);", html_text)
+    if not match:
+        return []
+    js_expr = match.group(1)
+    script = "const data = " + js_expr + "; process.stdout.write(JSON.stringify(data));"
+    out = subprocess.check_output(["node", "-e", script], text=True)
+    return json.loads(out)
+
+
+def extract_bookmark_key(html_text: str, date_str: str) -> str:
+    m = re.search(r'localStorage\.getItem\("([^"]+)"\)', html_text)
+    if m:
+        return m.group(1)
+    return f"daily_ai_info_hub_bookmarks_{date_str.replace('-', '')}"
+
+
+def extract_coverage_summary(run_dir: Path, html_text: str) -> tuple[str, int, int, int]:
+    cov_path = run_dir / "coverage.csv"
+    if cov_path.is_file():
+        rows = list(csv.DictReader(cov_path.open(encoding="utf-8")))
+        total = len(rows)
+        ok_res = sum(1 for r in rows if r["status"] == "success_results")
+        ok_emp = sum(1 for r in rows if r["status"] == "success_empty")
+        failed = sum(1 for r in rows if r["status"] == "failed")
+        queried = ok_res + ok_emp
+        return f"{queried} / {total}", ok_res, ok_emp, failed
+    m = re.search(r"來源查詢率</div>\s*<div[^>]*>([^<]+)</div>", html_text)
+    rate = m.group(1).strip() if m else "36 / 36"
+    parts = re.findall(r"\d+", rate)
+    queried = int(parts[0]) if len(parts) >= 1 else 36
+    total = int(parts[1]) if len(parts) >= 2 else 36
+    return rate, 0, queried, max(0, total - queried)
+
+
+def extract_summary_snippet(run_dir: Path, html_text: str) -> str:
+    m = re.search(
+        r'<div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm">[\s\S]*?<p[^>]*>([\s\S]*?)</p>',
+        html_text,
+    )
+    if m:
+        plain = re.sub(r"<[^>]+>", "", m.group(1))
+        plain = " ".join(plain.split())
+        return plain[:220] + ("…" if len(plain) > 220 else "")
+    brief = run_dir / "briefing.md"
+    if brief.is_file():
+        lines = [ln.strip() for ln in brief.read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.startswith("#")]
+        return " ".join(lines[:3])[:220]
+    return ""
+
+
+def collect_runs() -> list[dict]:
+    runs = []
+    for html_path in sorted(ROOT.glob("runs/????-??-??/daily_ai_info_hub.html"), reverse=True):
+        run_dir = html_path.parent
+        date_str = run_dir.name
+        try:
+            weekday = WEEKDAYS_ZH[datetime.strptime(date_str, "%Y-%m-%d").weekday()]
+        except ValueError:
+            weekday = ""
+        html_text = html_path.read_text(encoding="utf-8")
+        briefing_items = extract_js_array(html_text, "BRIEFING_ITEMS")
+        radar_papers = extract_js_array(html_text, "RADAR_PAPERS")
+        bookmark_key = extract_bookmark_key(html_text, date_str)
+        coverage_rate, ok_res, ok_emp, failed = extract_coverage_summary(run_dir, html_text)
+        summary_snippet = extract_summary_snippet(run_dir, html_text)
+
+        runs.append(
+            {
+                "date": date_str,
+                "weekday": weekday,
+                "path": f"runs/{date_str}/daily_ai_info_hub.html",
+                "briefing_md": f"runs/{date_str}/briefing.md" if (run_dir / "briefing.md").is_file() else None,
+                "bookmark_key": bookmark_key,
+                "coverage_rate": coverage_rate,
+                "success_results": ok_res,
+                "success_empty": ok_emp,
+                "failed": failed,
+                "briefing_count": len(briefing_items),
+                "radar_count": len(radar_papers),
+                "summary_snippet": summary_snippet,
+                "briefing_items": briefing_items,
+                "radar_papers": radar_papers,
+            }
+        )
+    return runs
+
+
+def collect_monthly_audits() -> list[dict]:
+    audits = []
+    for mdir in sorted(ROOT.glob("runs/monthly-*"), reverse=True):
+        if mdir.is_dir():
+            files = [f"runs/{mdir.name}/{p.name}" for p in sorted(mdir.iterdir()) if p.is_file()]
+            audits.append({"name": mdir.name, "files": files})
+    return audits
+
+
+HTML_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>daily-ai-info-hub · AI 情報與研究雷達總覽首頁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans TC', sans-serif; background: #f8fafc; color: #0f172a; }
+    .tab-btn-active { background: #0f172a; color: #ffffff; }
+    .tab-btn-idle { background: #ffffff; color: #475569; }
+    .tab-btn-idle:hover { background: #f1f5f9; color: #0f172a; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+            daily-ai-info-hub · Portal
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-500/20 text-sky-300 border border-sky-500/30" id="badgeLatestDate">
+            最新更新：__LATEST_DATE__
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
+            36 項公開／個人來源自動彙整
+          </span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">daily-ai-info-hub 情報與研究總覽中心</h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+          一站式回顧每日互動儀表板、跨日收藏庫、雙軌 Research Radar 全文檢索與長期趨勢稽核
+        </p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
+          <div class="text-[11px] text-slate-400">已歸檔天數</div>
+          <div class="text-lg font-bold text-white" id="kpiTotalDays">0</div>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
+          <div class="text-[11px] text-slate-400">累積情報增量</div>
+          <div class="text-lg font-bold text-emerald-400" id="kpiTotalBriefing">0</div>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
+          <div class="text-[11px] text-slate-400">累積論文雷達</div>
+          <div class="text-lg font-bold text-sky-400" id="kpiTotalRadar">0</div>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
+          <div class="text-[11px] text-slate-400">跨日已收藏</div>
+          <div class="text-lg font-bold text-amber-400" id="kpiTotalSaved">0</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap gap-2" role="tablist">
+        <button type="button" data-tab="archive" class="tab-btn tab-btn-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">
+          📅 每日儀表板回顧
+        </button>
+        <button type="button" data-tab="saved" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200">
+          ★ 跨日收藏庫 (<span id="tabSavedCount">0</span>)
+        </button>
+        <button type="button" data-tab="search" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200">
+          🔍 跨日檢索與論文庫
+        </button>
+        <button type="button" data-tab="trends" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200">
+          📊 長期趨勢與月度稽核
+        </button>
+      </div>
+      <a id="btnOpenLatestTab" href="__LATEST_PATH__" target="_blank" rel="noopener noreferrer"
+         class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-200 transition">
+        獨立分頁開啟最新日報 ↗
+      </a>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+    <!-- TAB 1: DAILY ARCHIVE + LIVE VIEWER -->
+    <section id="tab-archive" class="space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <aside class="lg:col-span-4 space-y-3">
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-sm font-bold text-slate-900">歷史執行日期列表</h2>
+              <span class="text-[11px] text-slate-500">點選切換預覽</span>
+            </div>
+            <input id="archiveDateSearch" type="search" placeholder="篩選日期或摘要關鍵字..." class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg mb-3 focus:outline-none focus:ring-2 focus:ring-slate-900" />
+            <div id="archiveDateList" class="space-y-2.5 max-h-[72vh] overflow-y-auto pr-1"></div>
+          </div>
+        </aside>
+
+        <div class="lg:col-span-8 space-y-3">
+          <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs text-slate-500">目前預覽日報</div>
+              <div class="text-sm font-bold text-slate-900" id="viewerTitle">—</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btnSyncBookmarks" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+                ↻ 同步收藏狀態
+              </button>
+              <a id="btnViewerExternal" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800">
+                全螢幕／新分頁開啟 ↗
+              </a>
+            </div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+            <iframe id="dailyViewerFrame" title="每日儀表板預覽" class="w-full h-[78vh] border-0 bg-slate-50"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SAVED BOOKMARKS HUB -->
+    <section id="tab-saved" class="hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">跨日收藏庫（Saved Hub）</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            自動彙整您在各個每日儀表板或跨日檢索中標記的 ★ 收藏項目（儲存於本瀏覽器 localStorage，支援匯出備份跨裝置使用）。
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnExportSavedMd" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+            匯出 Markdown
+          </button>
+          <button type="button" id="btnExportSavedJson" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+            匯出 JSON 備份
+          </button>
+          <label class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">
+            匯入 JSON
+            <input type="file" id="inputImportSavedJson" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <select id="savedCategoryFilter" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
+            <option value="all">全部類別</option>
+          </select>
+          <input id="savedSearchInput" type="search" placeholder="搜尋收藏標題、來源或筆記..." class="w-full sm:w-64 px-3 py-1.5 text-xs border border-slate-300 rounded-lg" />
+        </div>
+        <div class="text-xs text-slate-500">共 <span id="savedMatchCount" class="font-semibold text-slate-800">0</span> 筆已收藏</div>
+      </div>
+
+      <div id="savedCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 3: CROSS-DAY SEARCH & RADAR -->
+    <section id="tab-search" class="hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">跨日全文檢索與 Research Radar 總庫</h2>
+            <p class="text-xs text-slate-500">一次搜尋所有歷史情報卡片與雙軌研究論文，並可直接加入或取消收藏。</p>
+          </div>
+          <div class="text-xs text-slate-500">符合結果：<span id="globalSearchCount" class="font-semibold text-slate-900">0</span> 筆</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <input id="globalSearchInput" type="search" placeholder="搜尋關鍵字 (UAV, UQ, Lean, DRAM...)" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900" />
+          <select id="globalTypeFilter" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
+            <option value="all">全部類型 (情報 + 論文)</option>
+            <option value="briefing">僅看每日情報卡片</option>
+            <option value="radar">僅看 Research Radar 論文</option>
+          </select>
+          <select id="globalTrackFilter" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
+            <option value="all">全部類別 / 軌道</option>
+            <option value="core">Track A｜個人研究相關</option>
+            <option value="trend">Track B｜整體 AI 趨勢</option>
+            <option value="UAV / Defense AI">UAV / Defense AI</option>
+            <option value="AI Reliability / Eval">AI Reliability / Eval</option>
+            <option value="企業與產品">企業與產品</option>
+            <option value="Cloud / 基礎設施">Cloud / 基礎設施</option>
+            <option value="產業財務">產業財務</option>
+            <option value="即將截止提醒">即將截止提醒</option>
+          </select>
+          <select id="globalDateFilter" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
+            <option value="all">全部日期</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="globalSearchCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 4: TRENDS & MONTHLY AUDITS -->
+    <section id="tab-trends" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">跨日情報與論文雷達增量趨勢</h3>
+          <div class="relative h-72"><canvas id="chartPortalDaily"></canvas></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">累積情報主題分布</h3>
+          <div class="relative h-72"><canvas id="chartPortalTopics"></canvas></div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">每月 28 號覆蓋率稽核報告 (Monthly Audits)</h3>
+            <p class="text-xs text-slate-500">依據《MONTHLY_REVIEW.md》，每月 28 號 08:15 CST 自動彙整覆蓋率、主題分布與規則封存。</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">下次自動稽核：每月 28 號</span>
+        </div>
+        <div id="monthlyAuditList" class="text-xs text-slate-600"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500">
+      <span>daily-ai-info-hub · 自動化公開 AI 情報與研究雷達入口</span>
+      <span>已通過隱私脫敏檢查（不含個人信箱、私人郵件連結或敏感紀錄）</span>
+    </div>
+  </footer>
+
+  <script>
+    const PORTAL_RUNS = __PORTAL_RUNS_JSON__;
+    const MONTHLY_AUDITS = __MONTHLY_AUDITS_JSON__;
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    // Build unified catalog of all briefing items & radar papers across runs
+    const ALL_ITEMS = [];
+    const ITEM_BY_STORAGE_ID = {};
+    for (const run of PORTAL_RUNS) {
+      for (const b of run.briefing_items) {
+        const entry = {
+          kind: "briefing",
+          runDate: run.date,
+          bookmarkKey: run.bookmark_key,
+          id: b.id,
+          title: b.title,
+          category: b.category || "其他",
+          badge: b.badge || "",
+          source: b.source || "",
+          date: b.date || run.date,
+          url: b.url || "#",
+          summary: b.summary || "",
+          relevance: b.relevance || "",
+          track: ""
+        };
+        ALL_ITEMS.push(entry);
+        ITEM_BY_STORAGE_ID[`${run.bookmark_key}::${b.id}`] = entry;
+      }
+      for (const r of run.radar_papers) {
+        const entry = {
+          kind: "radar",
+          runDate: run.date,
+          bookmarkKey: run.bookmark_key,
+          id: r.id,
+          title: r.title,
+          category: r.track === "core" ? "Track A · 個人研究相關" : "Track B · 整體 AI 趨勢",
+          badge: r.status || "Preprint",
+          source: r.venue || "",
+          date: r.date || run.date,
+          url: r.url || "#",
+          summary: r.problem || "",
+          relevance: r.alignment || "",
+          method: r.method || "",
+          results: r.results || "",
+          limits: r.limits || "",
+          tags: Array.isArray(r.tags) ? r.tags : [],
+          track: r.track || "core"
+        };
+        ALL_ITEMS.push(entry);
+        ITEM_BY_STORAGE_ID[`${run.bookmark_key}::${r.id}`] = entry;
+      }
+    }
+
+    function readBookmarksForKey(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function isItemSaved(item) {
+      const map = readBookmarksForKey(item.bookmarkKey);
+      if (map[item.id]) return true;
+      // Fallback check across any known bookmark key for items with matching id
+      for (const run of PORTAL_RUNS) {
+        const m = readBookmarksForKey(run.bookmark_key);
+        if (m[item.id]) return true;
+      }
+      return false;
+    }
+
+    function toggleSaveItem(item) {
+      const map = readBookmarksForKey(item.bookmarkKey);
+      const next = !isItemSaved(item);
+      if (next) {
+        map[item.id] = true;
+      } else {
+        delete map[item.id];
+        for (const run of PORTAL_RUNS) {
+          const m = readBookmarksForKey(run.bookmark_key);
+          if (m[item.id]) {
+            delete m[item.id];
+            try { localStorage.setItem(run.bookmark_key, JSON.stringify(m)); } catch (e) {}
+          }
+        }
+      }
+      try { localStorage.setItem(item.bookmarkKey, JSON.stringify(map)); } catch (e) {}
+      refreshBookmarkCounts();
+      renderSavedHub();
+      renderGlobalSearch();
+    }
+
+    function getSavedItems() {
+      const seen = new Set();
+      const saved = [];
+      for (const item of ALL_ITEMS) {
+        const dedupKey = `${item.runDate}::${item.kind}::${item.id}`;
+        if (seen.has(dedupKey)) continue;
+        if (isItemSaved(item)) {
+          seen.add(dedupKey);
+          saved.push(item);
+        }
+      }
+      return saved;
+    }
+
+    const portalState = {
+      activeTab: "archive",
+      selectedDate: PORTAL_RUNS.length ? PORTAL_RUNS[0].date : "",
+      chartsRendered: false
+    };
+
+    function refreshBookmarkCounts() {
+      const count = getSavedItems().length;
+      document.getElementById("kpiTotalSaved").textContent = String(count);
+      document.getElementById("tabSavedCount").textContent = String(count);
+    }
+
+    function switchTab(tabName) {
+      portalState.activeTab = tabName;
+      document.querySelectorAll("main > section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.className = btn.dataset.tab === tabName
+          ? "tab-btn tab-btn-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition"
+          : "tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200";
+      });
+      if (tabName === "saved") renderSavedHub();
+      if (tabName === "search") renderGlobalSearch();
+      if (tabName === "trends" && !portalState.chartsRendered) {
+        renderPortalCharts();
+        portalState.chartsRendered = true;
+      }
+    }
+
+    function selectArchiveDate(dateStr) {
+      portalState.selectedDate = dateStr;
+      const run = PORTAL_RUNS.find(r => r.date === dateStr);
+      if (!run) return;
+      document.getElementById("viewerTitle").textContent = `${run.date} (${run.weekday}) · 覆蓋率 ${run.coverage_rate} · ${run.briefing_count} 則情報 / ${run.radar_count} 篇論文`;
+      document.getElementById("btnViewerExternal").href = run.path;
+      const frame = document.getElementById("dailyViewerFrame");
+      if (frame.getAttribute("src") !== run.path) {
+        frame.setAttribute("src", run.path);
+      }
+      renderArchiveList();
+    }
+
+    function renderArchiveList() {
+      const q = document.getElementById("archiveDateSearch").value.trim().toLowerCase();
+      const filtered = PORTAL_RUNS.filter(r => !q || (r.date + " " + r.weekday + " " + r.summary_snippet).toLowerCase().includes(q));
+      document.getElementById("archiveDateList").innerHTML = filtered.length ? filtered.map(r => {
+        const active = r.date === portalState.selectedDate;
+        const okRate = r.failed === 0;
+        return `
+          <button type="button" data-run-date="${escapeHtml(r.date)}"
+            class="run-select-btn w-full text-left p-3 rounded-xl border transition ${active ? "bg-slate-900 text-white border-slate-900 shadow-sm" : "bg-slate-50 hover:bg-slate-100 text-slate-900 border-slate-200"}">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-sm">${escapeHtml(r.date)} <span class="text-xs font-normal opacity-75">${escapeHtml(r.weekday)}</span></span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${active ? "bg-white/15 text-white" : (okRate ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-amber-50 text-amber-800 border border-amber-200")}">
+                ${escapeHtml(r.coverage_rate)}
+              </span>
+            </div>
+            <div class="text-[11px] ${active ? "text-slate-300" : "text-slate-500"} mb-1">
+              情報 ${r.briefing_count} 筆 · 論文雷達 ${r.radar_count} 篇
+            </div>
+            <p class="text-[11px] line-clamp-2 ${active ? "text-slate-300" : "text-slate-600"}">${escapeHtml(r.summary_snippet)}</p>
+          </button>`;
+      }).join("") : '<div class="text-xs text-slate-500 text-center py-6">找不到符合的日期紀錄。</div>';
+    }
+
+    function renderItemCard(item, idxKey) {
+      const saved = isItemSaved(item);
+      const isRadar = item.kind === "radar";
+      return `
+        <article class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${isRadar ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-slate-100 text-slate-800"}">${escapeHtml(item.category)}</span>
+                ${item.badge ? `<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-sky-50 text-sky-700 border border-sky-100">${escapeHtml(item.badge)}</span>` : ""}
+                <span class="px-2 py-0.5 rounded text-[11px] bg-slate-50 text-slate-600 border border-slate-200">${escapeHtml(item.runDate)}</span>
+              </div>
+              <button type="button" data-item-idx="${idxKey}" class="portal-save-btn shrink-0 text-xs px-2 py-1 rounded border ${saved ? "bg-amber-50 border-amber-300 text-amber-800 font-semibold" : "bg-white border-slate-200 text-slate-500 hover:bg-slate-50"}">
+                ${saved ? "★ 已收藏" : "☆ 收藏"}
+              </button>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 leading-snug mb-1.5">
+              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="hover:text-sky-700 hover:underline">${escapeHtml(item.title)}</a>
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-2">${escapeHtml(item.summary)}</p>
+            ${isRadar && item.method ? `<p class="text-xs text-slate-600 leading-relaxed mb-2"><strong class="text-slate-800">方法：</strong>${escapeHtml(item.method)}</p>` : ""}
+            ${item.relevance ? `<div class="text-xs text-slate-700 bg-slate-50 border border-slate-100 rounded-lg p-2"><span class="font-semibold text-slate-900">研究關聯：</span>${escapeHtml(item.relevance)}</div>` : ""}
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+            <span>${escapeHtml(item.source)} · ${escapeHtml(item.date)}</span>
+            <div class="flex items-center gap-3">
+              <a href="runs/${escapeHtml(item.runDate)}/daily_ai_info_hub.html" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:underline">當日儀表板</a>
+              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-700 hover:underline">原始連結 ↗</a>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderSavedHub() {
+      const saved = getSavedItems();
+      const catSel = document.getElementById("savedCategoryFilter");
+      const currentCat = catSel.value;
+      const cats = Array.from(new Set(saved.map(i => i.category)));
+      catSel.innerHTML = `<option value="all">全部類別 (${saved.length})</option>` +
+        cats.map(c => `<option value="${escapeHtml(c)}" ${c === currentCat ? "selected" : ""}>${escapeHtml(c)}</option>`).join("");
+
+      const q = document.getElementById("savedSearchInput").value.trim().toLowerCase();
+      const catFilter = catSel.value;
+      const filtered = saved.filter(item => {
+        if (catFilter !== "all" && item.category !== catFilter) return false;
+        if (q && !(item.title + " " + item.summary + " " + item.source + " " + item.relevance).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById("savedMatchCount").textContent = String(filtered.length);
+      document.getElementById("savedCards").innerHTML = filtered.length
+        ? filtered.map(item => renderItemCard(item, ALL_ITEMS.indexOf(item))).join("")
+        : '<div class="col-span-full bg-white border border-slate-200 rounded-xl p-10 text-center text-sm text-slate-500">目前尚未收藏任何項目。您可以切換到「每日儀表板回顧」或「跨日檢索與論文庫」點擊 ☆ 收藏！</div>';
+    }
+
+    function renderGlobalSearch() {
+      const q = document.getElementById("globalSearchInput").value.trim().toLowerCase();
+      const typeF = document.getElementById("globalTypeFilter").value;
+      const trackF = document.getElementById("globalTrackFilter").value;
+      const dateF = document.getElementById("globalDateFilter").value;
+      const filtered = ALL_ITEMS.filter(item => {
+        if (typeF !== "all" && item.kind !== typeF) return false;
+        if (dateF !== "all" && item.runDate !== dateF) return false;
+        if (trackF !== "all") {
+          if (trackF === "core" || trackF === "trend") {
+            if (item.track !== trackF) return false;
+          } else if (item.category !== trackF) {
+            return false;
+          }
+        }
+        if (q && !(item.title + " " + item.summary + " " + item.source + " " + item.relevance + " " + (item.tags || []).join(" ")).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById("globalSearchCount").textContent = String(filtered.length);
+      document.getElementById("globalSearchCards").innerHTML = filtered.length
+        ? filtered.map(item => renderItemCard(item, ALL_ITEMS.indexOf(item))).join("")
+        : '<div class="col-span-full bg-white border border-slate-200 rounded-xl p-10 text-center text-sm text-slate-500">沒有符合條件的歷史情報或論文。</div>';
+    }
+
+    function renderPortalCharts() {
+      const asc = [...PORTAL_RUNS].reverse();
+      new Chart(document.getElementById("chartPortalDaily"), {
+        type: "bar",
+        data: {
+          labels: asc.map(r => `${r.date.slice(5)} (${r.weekday})`),
+          datasets: [
+            { label: "每日情報增量", data: asc.map(r => r.briefing_count), backgroundColor: "#0f172a", borderRadius: 4 },
+            { label: "Research Radar 論文", data: asc.map(r => r.radar_count), backgroundColor: "#10b981", borderRadius: 4 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true } } }
+      });
+
+      const catCounts = {};
+      for (const item of ALL_ITEMS) {
+        if (item.kind === "briefing") {
+          catCounts[item.category] = (catCounts[item.category] || 0) + 1;
+        }
+      }
+      const labels = Object.keys(catCounts);
+      new Chart(document.getElementById("chartPortalTopics"), {
+        type: "doughnut",
+        data: {
+          labels: labels.map(l => `${l} (${catCounts[l]})`),
+          datasets: [{
+            data: labels.map(l => catCounts[l]),
+            backgroundColor: ["#0f172a", "#0ea5e9", "#10b981", "#6366f1", "#f59e0b", "#f43f5e", "#64748b"],
+            borderWidth: 1
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
+      });
+    }
+
+    function renderMonthlyAudits() {
+      const container = document.getElementById("monthlyAuditList");
+      if (!MONTHLY_AUDITS.length) {
+        container.innerHTML = '<div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-slate-600">尚未產生月度稽核報告；每月 28 號自動排程執行後，報告將會自動列於此處。</div>';
+        return;
+      }
+      container.innerHTML = MONTHLY_AUDITS.map(a => `
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-semibold text-slate-900">${escapeHtml(a.name)}</span>
+          <div class="flex flex-wrap gap-2">
+            ${a.files.map(f => `<a href="${escapeHtml(f)}" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">${escapeHtml(f.split("/").pop())}</a>`).join("")}
+          </div>
+        </div>`).join("");
+    }
+
+    function downloadTextFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+    }
+
+    // Initialize KPIs & filters
+    document.getElementById("kpiTotalDays").textContent = String(PORTAL_RUNS.length);
+    document.getElementById("kpiTotalBriefing").textContent = String(PORTAL_RUNS.reduce((s, r) => s + r.briefing_count, 0));
+    document.getElementById("kpiTotalRadar").textContent = String(PORTAL_RUNS.reduce((s, r) => s + r.radar_count, 0));
+    const dateSel = document.getElementById("globalDateFilter");
+    for (const r of PORTAL_RUNS) {
+      const opt = document.createElement("option");
+      opt.value = r.date;
+      opt.textContent = `${r.date} (${r.weekday})`;
+      dateSel.appendChild(opt);
+    }
+
+    // Event bindings
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    document.getElementById("archiveDateSearch").addEventListener("input", renderArchiveList);
+    document.getElementById("archiveDateList").addEventListener("click", e => {
+      const btn = e.target.closest(".run-select-btn");
+      if (btn) selectArchiveDate(btn.dataset.runDate);
+    });
+    document.getElementById("btnSyncBookmarks").addEventListener("click", () => {
+      refreshBookmarkCounts();
+      if (portalState.activeTab === "saved") renderSavedHub();
+    });
+    window.addEventListener("storage", () => {
+      refreshBookmarkCounts();
+      if (portalState.activeTab === "saved") renderSavedHub();
+    });
+
+    document.addEventListener("click", e => {
+      const btn = e.target.closest(".portal-save-btn");
+      if (!btn) return;
+      const item = ALL_ITEMS[Number(btn.dataset.itemIdx)];
+      if (item) toggleSaveItem(item);
+    });
+
+    document.getElementById("savedCategoryFilter").addEventListener("change", renderSavedHub);
+    document.getElementById("savedSearchInput").addEventListener("input", renderSavedHub);
+    document.getElementById("globalSearchInput").addEventListener("input", renderGlobalSearch);
+    document.getElementById("globalTypeFilter").addEventListener("change", renderGlobalSearch);
+    document.getElementById("globalTrackFilter").addEventListener("change", renderGlobalSearch);
+    document.getElementById("globalDateFilter").addEventListener("change", renderGlobalSearch);
+
+    document.getElementById("btnExportSavedJson").addEventListener("click", () => {
+      const payload = {
+        exported_at: new Date().toISOString(),
+        items: getSavedItems().map(i => ({ runDate: i.runDate, kind: i.kind, id: i.id, bookmarkKey: i.bookmarkKey, title: i.title, url: i.url }))
+      };
+      downloadTextFile(`daily-ai-info-hub-bookmarks-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(payload, null, 2), "application/json");
+    });
+
+    document.getElementById("btnExportSavedMd").addEventListener("click", () => {
+      const saved = getSavedItems();
+      const lines = ["# daily-ai-info-hub 收藏彙整", ""];
+      for (const i of saved) {
+        lines.push(`- **[${i.title}](${i.url})** (${i.runDate} · ${i.category})`);
+        if (i.summary) lines.push(`  - 摘要：${i.summary}`);
+        if (i.relevance) lines.push(`  - 研究關聯：${i.relevance}`);
+      }
+      downloadTextFile(`daily-ai-info-hub-bookmarks-${new Date().toISOString().slice(0, 10)}.md`, lines.join("\n"), "text/markdown");
+    });
+
+    document.getElementById("inputImportSavedJson").addEventListener("change", async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const items = Array.isArray(parsed.items) ? parsed.items : [];
+        for (const it of items) {
+          if (it.bookmarkKey && it.id) {
+            const m = readBookmarksForKey(it.bookmarkKey);
+            m[it.id] = true;
+            localStorage.setItem(it.bookmarkKey, JSON.stringify(m));
+          }
+        }
+        refreshBookmarkCounts();
+        renderSavedHub();
+      } catch (err) {
+        alert("JSON 格式無效，匯入失敗。");
+      }
+      e.target.value = "";
+    });
+
+    refreshBookmarkCounts();
+    renderMonthlyAudits();
+    if (PORTAL_RUNS.length) selectArchiveDate(PORTAL_RUNS[0].date);
+  </script>
+</body>
+</html>
+"""
+
+
+def main() -> None:
+    runs = collect_runs()
+    audits = collect_monthly_audits()
+    latest_date = runs[0]["date"] if runs else "N/A"
+    latest_path = runs[0]["path"] if runs else "#"
+
+    runs_json = json.dumps(runs, ensure_ascii=False).replace("</", "<\\/")
+    audits_json = json.dumps(audits, ensure_ascii=False).replace("</", "<\\/")
+
+    html = (
+        HTML_TEMPLATE.replace("__LATEST_DATE__", latest_date)
+        .replace("__LATEST_PATH__", latest_path)
+        .replace("__PORTAL_RUNS_JSON__", runs_json)
+        .replace("__MONTHLY_AUDITS_JSON__", audits_json)
+    )
+    out = ROOT / "index.html"
+    out.write_text(html, encoding="utf-8")
+    print(f"Generated {out} ({len(runs)} runs, {sum(r['briefing_count'] for r in runs)} briefings, {sum(r['radar_count'] for r in runs)} radar papers)")
+
+
+if __name__ == "__main__":
+    main()

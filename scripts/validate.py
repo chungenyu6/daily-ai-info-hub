@@ -40,11 +40,21 @@ for cov in sorted(root.glob("runs/*/coverage.csv")):
     assert all(r["status"] in {"success_results", "success_empty", "failed", "not_queried"} for r in rows), f"Invalid status in {cov}"
     assert all(r["query"] for r in rows if r["status"].startswith("success")), f"Missing query on success row in {cov}"
 
-pii_pattern = re.compile(r"[A-Za-z0-9._%+-]+@gmail\.com|mail\.google\.com|authuser=", re.IGNORECASE)
-for run_file in sorted(root.glob("runs/**/*")):
-    if run_file.is_file():
-        text = run_file.read_text(encoding="utf-8", errors="ignore")
-        match = pii_pattern.search(text)
-        assert not match, f"Unsanitized PII/private link found in {run_file}: {match.group(0)}"
+pii_pattern = re.compile(
+    r"[A-Za-z0-9._%+-]+@gmail\.com|mail\.google\.com|authuser=|"
+    r"tldrnewsletter\.com/unsubscribe|refer\.tldr\.tech|beehiiv\.com/unsubscribe|"
+    r"statementdog\.com/ahoy/messages|wegreened|wenzo\.com|"
+    r"hertzgoldoffers|marriottbonvoy|southwestairlines|client_secret|GOCSPX-",
+    re.IGNORECASE,
+)
 
-print(f"daily-ai-info-hub validation PASS ({len(dedup_lines)} dedup records verified, runs/ sanitized)")
+public_files = [p for p in sorted(root.glob("runs/**/*")) if p.is_file()]
+if (root / "index.html").is_file():
+    public_files.append(root / "index.html")
+
+for pub_file in public_files:
+    text = pub_file.read_text(encoding="utf-8", errors="ignore")
+    match = pii_pattern.search(text)
+    assert not match, f"Unsanitized PII/private link found in {pub_file}: {match.group(0)}"
+
+print(f"daily-ai-info-hub validation PASS ({len(dedup_lines)} dedup records verified, {len(public_files)} public files sanitized)")

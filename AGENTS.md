@@ -23,6 +23,7 @@
 6. **Output Split (Dashboard vs. Chat)**:
    - **HTML Dashboard (`runs/YYYY-MM-DD/daily_ai_info_hub.html`)**: Self-contained single-file HTML/CSS/JS (Tailwind + Chart.js) containing the **今日核心增量 (Daily Digest)** at the top, interactive category/search/bookmark filters, Two-Track Research Radar, and 36-row Coverage Audit + multi-day trend charts.
    - **Lightweight Text Archive (`runs/YYYY-MM-DD/briefing.md`, `coverage.csv`, `audit.md`)**: Kept for fast full-text search, `state/dedup_index.jsonl` updates, and the Monthly 28th Coverage Review Audit.
+   - **Portal Homepage (`index.html`)**: After generating a daily or monthly run, execute `python3 scripts/build_portal.py` to rebuild the cross-day archive, bookmark hub, global search, and trend portal.
    - **Chat Response**: Keep chat focused on **execution status (X/36 queried, failures, connector issues) and dev/ops notes**—do not dump long article lists in chat once the dashboard is presented.
 7. **Privacy & Sanitization (Before Git Commit / GitHub Pages Deployment)**:
    - Never expose personal email addresses (`@gmail.com`), `mail.google.com` links with `authuser`, private non-AI emails (legal/banking/travel), or internal/unreleased project codenames in `runs/` HTML, Markdown, CSV, or JSON outputs. Replace Gmail links with public web-version URLs when publishing publicly.

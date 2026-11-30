@@ -7,6 +7,7 @@ A vendor-neutral, self-contained intelligence collection and visualization pipel
 - `config/` — `AOS.md`, `SOURCES.yaml`, `RESEARCH_PROFILE.md`, `BRIEFING_TEMPLATE.md`, `COVERAGE_LOG.md`, `MONTHLY_REVIEW.md`, `venues.json`, `CHANGELOG.md`.
 - `state/dedup_index.jsonl` — Append-only deduplication index across daily runs.
 - `runs/` — Daily outputs (`daily_ai_info_hub.html`, `briefing.md`, `coverage.csv`, `audit.md`), sanitized for GitHub Pages.
+- `scripts/build_portal.py` — Generates root `index.html` (cross-day archive viewer, saved bookmarks hub, global search, and trend charts).
 - `scripts/validate.py` — Structural, symlink, coverage schema, and privacy sanitization validator.
 - `scripts/package_monthly.py` — Monthly post-audit bundler (creates `archive/daily-ai-info-hub-YYYY-MM.zip`).
 - `.github/workflows/deploy-pages.yml` — Ready-to-use GitHub Pages deployment workflow.
