@@ -1,0 +1,50 @@
+{
+  "version": "1.2-local-github",
+  "runtime": "universal-agent",
+  "storage": {
+    "primary": "Local Git Repo / GitHub Pages",
+    "dedup_index": "state/dedup_index.jsonl",
+    "venue_registry": "config/venues.json",
+    "monthly_archive_dir": "archive"
+  },
+  "gmail": {
+    "accounts": [
+      {
+        "name": "Gmail personal",
+        "address": "chungenyu6@gmail.com",
+        "required": true,
+        "window_hours": 24,
+        "exclude": ["LinkedIn"],
+        "extract_mode": "all_matching_items"
+      }
+    ]
+  },
+  "official": {
+    "sources": [
+      "Anduril", "Palantir", "Shield AI", "Skydio", "AeroVironment",
+      "Lockheed Martin", "RTX", "DARPA", "DIU", "DoD/CDAO", "ARL", "AFRL", "NIST",
+      "OpenAI", "Anthropic", "Google DeepMind", "Meta", "Microsoft", "NVIDIA",
+      "AWS", "Azure", "Google Cloud"
+    ],
+    "primary_hours": 24,
+    "backfill_days": 7,
+    "active_deadline_window_days": 7
+  },
+  "academic": {
+    "arXiv_hours": 72,
+    "alphaXiv_days": 7,
+    "Hugging_Face_hours": 72,
+    "core": ["arXiv", "alphaXiv", "Hugging Face", "OpenReview", "PMLR", "other formal proceedings"],
+    "auxiliary": ["Semantic Scholar", "OpenAlex", "ACL Anthology", "CVF", "IEEE Xplore", "ACM DL", "author GitHub"],
+    "formal_venues_only": true
+  },
+  "venue_tracker": {
+    "local_file": "config/venues.json",
+    "snapshot_date": "2026-11-01",
+    "venues": [
+      "NeurIPS", "ICML", "ICLR", "AAAI", "IJCAI", "UAI", "AISTATS", "AAMAS",
+      "CVPR", "ICCV", "ECCV", "WACV", "BMVC", "ACL", "EMNLP", "NAACL", "EACL",
+      "COLM", "RSS", "CoRL", "ICRA", "IROS", "MLSys", "KDD", "ECML-PKDD", "MILCOM"
+    ]
+  }
+}

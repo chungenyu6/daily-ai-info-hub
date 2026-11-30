@@ -1,0 +1,10 @@
+{
+  "url": "https://github.com/chungenyu6/venue-tracker/blob/main/conference_tracker.md",
+  "blob_sha": "d845d8000025e2e03d1e02b66b0bdf529c4a9000",
+  "snapshot_date": "2026-11-01",
+  "venues": [
+    "NeurIPS", "ICML", "ICLR", "AAAI", "IJCAI", "UAI", "AISTATS", "AAMAS",
+    "CVPR", "ICCV", "ECCV", "WACV", "BMVC", "ACL", "EMNLP", "NAACL", "EACL",
+    "COLM", "RSS", "CoRL", "ICRA", "IROS", "MLSys", "KDD", "ECML-PKDD", "MILCOM"
+  ]
+}

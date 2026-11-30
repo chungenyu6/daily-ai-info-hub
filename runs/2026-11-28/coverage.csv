@@ -1,0 +1,38 @@
+source,status,query,window,note
+Gmail personal,success_results,"newer_than:1d -in:spam -in:trash -from:linkedin.com {AI OpenAI Anthropic Google Meta cloud newsletter 財報狗 category:updates}",1d,11 search hits on [personal-gmail]; 3 relevant newsletters read in full (1a2222b136b87921 Marktechpost AI, 1a2204359009b56f Latent Space AINews, 1a21f1f0378f54e1 財報狗)
+Gmail school,failed,"not_executable (no school Gmail OAuth connector)",1d,Unavailable connector: runtime only authenticated for [personal-gmail]
+Anduril,success_empty,"site:anduril.com/news November 2026 OR ""Nov 2"" 2026",7d,Latest hits Nov 12-13 2026 (outside 7d window)
+Palantir,success_empty,"site:palantir.com November 2026 news OR press release",7d,Latest hits Nov 2-5 2026 (outside 7d window)
+Shield AI,success_empty,"site:shield.ai November 2026 news OR press release",7d,Latest hits Nov 13 2026 (outside 7d window)
+Skydio,success_empty,"site:skydio.com November 2026 news OR blog",7d,Latest hits Nov 17-18 2026 Earhart v47.70.15 (outside 7d window)
+AeroVironment,success_results,"site:avinc.com November 2026 news OR press release",7d,1 hit in window: Nov 24 2026 Q2 FY27 earnings call notice
+Lockheed Martin,success_results,"site:lockheedmartin.com November 2026 AI OR autonomous OR defense",7d,1 hit in window: Nov 23 2026 C2 story (Indago 4 Nov 20 outside 7d)
+RTX,success_results,"site:rtx.com November 2026 AI OR autonomous OR defense",7d,1 hit in window: Nov 24 2026 Raytheon submarine-launched missile release
+DARPA,success_empty,"site:darpa.mil November 2026 news OR AI OR autonomous",7d,Latest hits Nov 16 2026 Triage Finals; FLASH RFI posted Nov 3-4 (24d old, Nov 30 deadline)
+DIU,success_empty,"site:diu.mil November 2026 news OR AI OR autonomous",7d,Active Nov 30 2026 deadline for SWAP-USV Sprint 2 (posted earlier than 7d)
+DoD/CDAO,success_empty,"site:ai.mil OR site:defense.gov ""CDAO"" November 2026",7d,Latest hit Nov 13 2026 CDAO redesignation on war.gov (outside 7d)
+ARL,success_results,"site:arl.army.mil OR site:army.mil ""ARL"" November 2026 AI OR autonomous",7d,Nov 23 2026 Army-industry collab + Nov 2026 ARL reports (ModelScope, Cyber-Agent-Flow)
+AFRL,success_empty,"site:afrl.af.mil OR site:af.mil ""AFRL"" November 2026 AI OR autonomous",7d,Latest hits Nov 2-9 2026 (outside 7d window)
+NIST,success_empty,"site:nist.gov November 2026 AI OR ""AI"" news",7d,Latest hits Nov 2-9 2026 SP 2400-102 / IR 8621 (outside 7d window)
+OpenAI,success_empty,"site:openai.com November 2026 news OR research OR release",7d,Latest hits Nov 16-18 2026 (outside 7d window; Nov 22 snippet undated/unverified)
+Anthropic,success_results,"site:anthropic.com November 2026 news OR research OR claude",7d,1 hit in window: Nov 24 2026 Claude Apps release notes (Claude Meetings)
+Google DeepMind,success_empty,"site:deepmind.google November 2026 news OR research OR gemini",7d,Latest hits Nov 10-18 2026 Gemini 4 Neon/Carbon/Hydrogen (outside 7d)
+Meta,success_results,"site:ai.meta.com OR site:about.fb.com November 2026 AI OR research",7d,1 hit in window: Nov 23 2026 open-weight models in medicine (Muse Glimmer, SAM 3)
+Microsoft,success_empty,"site:microsoft.com/en-us/research OR site:blogs.microsoft.com November 2026 AI",7d,Latest hits Nov 17 2026 Ignite 2026 (outside 7d window)
+NVIDIA,success_results,"site:nvidianews.nvidia.com OR site:blogs.nvidia.com November 2026 AI OR robotics OR agent",7d,1 hit in window: Nov 23 2026 Holiday AI blog; SC26/Omniverse Nov 17-19 outside 7d
+AWS,success_results,"site:aws.amazon.com/blogs/aws OR site:aws.amazon.com/about-aws/whats-new November 2026 AI OR agent",7d,2 hits in window: Nov 23 2026 WAF AI endpoint protection & Connect AI agents
+Azure,success_empty,"site:azure.microsoft.com/en-us/blog OR site:azure.microsoft.com/en-us/updates November 2026 AI",7d,Latest hits Nov 17 2026 Ignite 2026 (outside 7d window)
+Google Cloud,success_results,"site:cloud.google.com/blog November 2026 AI OR agent OR gemini",7d,2 hits in window: Nov 24-25 2026 enterprise agent safety & Nov 23 SIEM MQ
+arXiv,success_results,"site:arxiv.org/abs/2611 (""uncertainty"" OR ""calibration"" OR ""falsification"" OR ""multi-agent"" OR ""UAV"" OR ""ISR"") November 2026",72h,arXiv:2611.34112 (Nov 25-26) included; 2611.31228 (Nov 23) & 2611.29284 (Nov 22) excluded as >72h
+alphaXiv,success_results,"site:alphaxiv.org/abs/2611 (""uncertainty"" OR ""calibration"" OR ""agent"" OR ""multi-agent"" OR ""safety"") November 2026",7d,3 eligible hits in 7d: 2611.29037 (Nov 21), 2611.30583 (Nov 23), 2611.30188 (Nov 23)
+Hugging Face,success_results,"site:huggingface.co/papers/2611 (""uncertainty"" OR ""agent"" OR ""calibration"" OR ""safety"" OR ""robotics"")",72h,Included: 2611.32238 (Nov 26), 2611.30483 (Nov 26), 2611.33148/32918 (Nov 28 via Marktechpost), 2611.29150 (Nov 24, near 96h boundary)
+OpenReview,success_results,"site:openreview.net (""NeurIPS"" OR ""ICLR"" OR ""CoRL"" OR ""AAMAS"") 2026 (""uncertainty"" OR ""calibration"" OR ""multi-agent"" OR ""falsification"")",7d,Whitelisted venues checked; NeurIPS 2026 Workshop (Nov 28 Sydney & Nov 26 Atlanta) included
+PMLR,success_empty,"site:proceedings.mlr.press 2026 (""uncertainty"" OR ""calibration"" OR ""multi-agent"" OR ""autonomous"")",7d,Latest 2026 volumes (v337 Aug, v306 Oct) outside 7d window
+other formal proceedings,success_results,"(""NeurIPS 2026"" OR ""EMNLP 2026"" OR ""CoRL 2026"" OR ""MILCOM 2026"") (""uncertainty"" OR ""calibration"" OR ""falsification"" OR ""UAV"") proceedings",7d,NeurIPS 2026 Verification Workshop (Nov 28 2026) verified on neurips.cc; EMNLP/UncertaiNLP Oct 2026 outside 7d
+Semantic Scholar,success_results,"site:semanticscholar.org 2026 ""multi-agent"" ""uncertainty"" OR ""falsification""",auxiliary,Returned 2026 papers (e.g. UMAS Oct 2026); older than 7d window
+OpenAlex,success_results,"site:openalex.org 2026 ""uncertainty quantification"" ""multi-agent"" OR ""UAV""",auxiliary,Returned Nov 25 2026 journal index; no relevant AI/UQ paper in window
+ACL Anthology,success_results,"site:aclanthology.org 2026 ""uncertainty"" OR ""calibration"" ""EMNLP"" OR ""ACL""",auxiliary,Returned EMNLP/UncertaiNLP 2026 & ACL 2026 proceedings (older than 7d)
+CVF,success_results,"site:openaccess.thecvf.com 2026 ""UAV"" OR ""uncertainty"" OR ""remote sensing""",auxiliary,Returned CVPR/WACV 2026 UAV & uncertainty papers (older than 7d)
+IEEE Xplore,success_results,"site:ieeexplore.ieee.org 2026 ""UAV"" ""ISR"" OR ""uncertainty"" ""multi-agent""",auxiliary,Returned 2026 UAV tracking survey & ResearchGate mirrors (older than 7d)
+ACM DL,success_results,"site:dl.acm.org 2026 ""multi-agent"" ""uncertainty"" OR ""falsification""",auxiliary,Returned AAMAS 2026 MISTNU & BEACOF papers (older than 7d)
+author GitHub,success_results,"site:github.com ""2611.32918"" OR ""2611.31228"" OR ""2611.34112"" OR ""InstructReplay""",auxiliary,Returned NY1024/AgentSafety-Papers daily tracker (updated Nov 25 2026)

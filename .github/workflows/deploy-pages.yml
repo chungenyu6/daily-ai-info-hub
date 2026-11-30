@@ -1,0 +1,32 @@
+name: Deploy daily-ai-info-hub to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths: ["runs/**", "index.html"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare static site
+        run: |
+          mkdir -p _site
+          LATEST_HTML=$(ls -1 runs/*/daily_ai_info_hub.html | sort | tail -n 1)
+          cp "$LATEST_HTML" _site/index.html
+          cp -r runs _site/runs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
