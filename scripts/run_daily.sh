@@ -8,6 +8,9 @@ TODAY="$(date +%F)"
 LOG_FILE="$LOG_DIR/daily-$TODAY.log"
 
 export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
+# Force agy CLI to use file-based OAuth token storage (~/.gemini/antigravity-cli/antigravity-oauth-token)
+# instead of GNOME Keyring, preventing token store conflicts with agy remote-control serve.
+export SSH_CONNECTION="${SSH_CONNECTION:-127.0.0.1 0 127.0.0.1 22}"
 AGY_MODEL="$(python3 "$REPO_DIR/scripts/resolve_model.py" --role coordinator --prefer "${AGY_MODEL:-}")"
 MODEL_ARGS=()
 if [[ -n "$AGY_MODEL" ]]; then

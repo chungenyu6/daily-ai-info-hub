@@ -14,6 +14,9 @@
    - `resolve_model.py` 會即時查詢 `agy models`：Coordinator 角色固定優先選用 `gemini-4-hydrogen-high`（其次 `xhigh` / `medium`）；Worker 角色固定優先選用輕量模型（`gemini-3.8-flash-*` 優先，過渡期自動選用 `gemini-4-hydrogen-low`），確保 Antigravity 模型清單變動時排程穩定執行。
 3. **不殘留 CLI Session 垃圾（自動清理機制）**：
    - `scripts/run_worker.sh` 預設以 `--output-format json` 執行並在取回結果後自動執行 `agy conversations clean -y <conversation_id>`，避免大量一次性的抓取任務殘留在 CLI Project 對話清單中或膨脹歷史摘要庫。
+4. **OAuth Token 儲存一致性規範（防止 Remote Control 斷線）**：
+   - `agy remote-control serve` 與 SSH 互動階段皆使用檔案型 OAuth 憑證（`~/.gemini/antigravity-cli/antigravity-oauth-token`），而本機 / `systemd` 直接呼叫 `agy -p` 預設會改用 GNOME Keyring，兩套儲存同時刷新會導致彼此 refresh token 衝突而使 Remote Control 斷線。
+   - **強制規定**：所有排程與背景腳本（`run_daily.sh`、`run_weekly_digest.sh`、`run_monthly_audit.sh`、`run_worker.sh`）呼叫 `agy` 前**必須**設定 `export SSH_CONNECTION="${SSH_CONNECTION:-127.0.0.1 0 127.0.0.1 22}"`，強制 `agy` 統一走檔案型 token 儲存，禁止無保護地混用 Keyring。
 
 ## 2. 來源、Top Venue 與視覺化規則
 1. **36 項來源**：依 `SOURCES.yaml` 逐一查詢，不可用者一律標為 `failed`。
