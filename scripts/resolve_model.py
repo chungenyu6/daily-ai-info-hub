@@ -4,20 +4,17 @@ import re
 import subprocess
 
 COORDINATOR_PREFERENCE = [
-    "claude-opus-4-6-thinking",
     "gemini-4-hydrogen-high",
     "gemini-4-hydrogen-xhigh",
     "gemini-4-hydrogen-medium",
-    "claude-sonnet-4-6",
 ]
 
 WORKER_PREFERENCE = [
     "gemini-3.8-flash-high",
     "gemini-3.8-flash-medium",
+    "gemini-3.8-flash-low",
     "gemini-4-hydrogen-low",
-    "claude-sonnet-4-6",
     "gemini-4-hydrogen-medium",
-    "gemini-4-hydrogen-high",
 ]
 
 
@@ -33,7 +30,8 @@ def get_available_models() -> list[str]:
         return []
     models = []
     for line in out.splitlines():
-        m = re.match(r"^\s*([a-z0-9][a-z0-9._-]+)\s{2,}", line.strip())
+        clean = line.strip()
+        m = re.match(r"^([a-z0-9][a-z0-9._-]+)\s+\S", clean)
         if m:
             models.append(m.group(1))
     return models

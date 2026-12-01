@@ -11,7 +11,7 @@
      - **週報／月報前處理 Worker**：先並行壓縮過去 7 天或 4 週的 `briefing.md` 與 `coverage.csv`，再交由主協調者歸納總結。
 2. **多路並行與動態模型選取（`scripts/resolve_model.py`）**：
    - 可同時開 4–8 個並行 Worker（互動對話可用多個平行 `invoke_subagent`；排程或 CLI 可用 `scripts/run_workers_batch.py` 搭配 `scripts/run_worker.sh`）。
-   - `resolve_model.py` 會即時查詢 `agy models`：Coordinator 角色優先選用 `claude-opus-4-6-thinking`（若目前環境不提供則自動降落至 `gemini-4-hydrogen-high`）；Worker 角色優先選用輕量模型（`gemini-3.8-flash-high` / `gemini-4-hydrogen-low` / `claude-sonnet-4-6`），確保 Antigravity 模型清單更新時排程不會失敗。
+   - `resolve_model.py` 會即時查詢 `agy models`：Coordinator 角色固定優先選用 `gemini-4-hydrogen-high`（其次 `xhigh` / `medium`）；Worker 角色固定優先選用輕量模型（`gemini-3.8-flash-*` 優先，過渡期自動選用 `gemini-4-hydrogen-low`），確保 Antigravity 模型清單變動時排程穩定執行。
 3. **不殘留 CLI Session 垃圾（自動清理機制）**：
    - `scripts/run_worker.sh` 預設以 `--output-format json` 執行並在取回結果後自動執行 `agy conversations clean -y <conversation_id>`，避免大量一次性的抓取任務殘留在 CLI Project 對話清單中或膨脹歷史摘要庫。
 

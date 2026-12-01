@@ -1,6 +1,6 @@
 # CHANGELOG
 
-- **v1.5 (2026-11-30)**：新增通用並行 Worker 機制（`scripts/run_worker.sh`、`scripts/run_workers_batch.py`）支援官網部落格、Preprints、Top Venues 與週／月報前處理批量平行執行；加入 `scripts/resolve_model.py` 動態偵測可用模型避免服務端模型清單變動導致排程中斷；所有 CLI Worker 預設自動清理暫時 Session 以免污染 CLI Project 清單。
+- **v1.5 (2026-11-30)**：新增通用並行 Worker 機制（`scripts/run_worker.sh`、`scripts/run_workers_batch.py`）支援官網部落格、Preprints、Top Venues 與週／月報前處理批量平行執行；`scripts/resolve_model.py` 以 `gemini-4-hydrogen-high` 為主協調者、輕量 Gemini（`3.8-flash` / `4-hydrogen-low`）為 Worker 並動態偵測可用模型；所有 CLI Worker 預設自動清理暫時 Session 以免污染 CLI Project 清單。
 - **v1.4 (2026-11-30)**：納入 2026/2027 Top Venue 跨期選輯與來源組成統計。
 
 - **v1.3 (2026-11-30)**：新增跨日總覽首頁生成器 `scripts/build_portal.py`（`index.html` 含每日回顧內嵌預覽、跨日收藏庫匯出匯入、全域檢索與趨勢圖）；納入 `intel-worker`（`flash` 輕量模型）子代理分工規範；新增每週日精華摘要機制（`config/WEEKLY_REVIEW.md` + 週排程）；新增 `scripts/privacy_audit.py` 與 `scripts/check_health.py`（於 Hub 首頁顯示 OAuth 7 天到期提醒與月度隱私雙重稽核）。
