@@ -1,0 +1,18 @@
+# Live Execution Coverage Audit (`daily-ai-info-hub` v1.4 / AOS v1.5)
+- **Status**: `FULL_36_OF_36` (36/36 active registry units queried; `Gmail personal` OAuth live and verified; 5 parallel worker subagents executed).
+- **Execution Timestamp (Actual Cutoff)**: `2026-12-01T08:01:18-06:00` (`2026-12-01T14:01:18+00:00` UTC).
+- **Configuration Read**: `AGENTS.md` (`v1.4`), `config/AOS.md` (`v1.5`), `config/SOURCES.yaml`, `config/RESEARCH_PROFILE.md`, `config/venues.json`, `state/dedup_index.jsonl` (22 prior records).
+- **Venue Tracker Status**: Live web check of `https://github.com/chungenyu6/venue-tracker/blob/main/conference_tracker.md` returned no public access (private or non-indexed); explicitly fell back to `config/venues.json` (`2026-11-01` snapshot, 26 whitelisted venues).
+- **Gmail Personal Connector**:
+  - Authenticated via `google-workspace` MCP (`gmail.readonly` OAuth token stored locally outside repo).
+  - 31 messages matched (`newer_than:1d -in:spam -in:trash -from:linkedin.com`); non-AI personal/legal/travel/banking/job emails strictly filtered out; extracted 11 relevant tech/AI/finance newsletters (`NVIDIA GTC`, `TLDR Founders`, `TLDR Marketing`, `TLDR`, `Turing Post`, `財報狗新聞`, `Latent Space AINews`, `Glasp`, `TLDR AI`, etc.) and 22 embedded paper links using sanitized public web URLs only.
+- **Query Execution Breakdown (36 Registry Units)**:
+  - `success_results`: 26 (Gmail personal 1, Official Defense/Gov 5, Official Tech/Cloud 9, Academic Core 6, Auxiliary 5)
+  - `success_empty`: 10 (Official Defense/Gov 8, Auxiliary 2)
+  - `failed`: 0
+  - `not_queried`: 0
+  - **Query Execution Rate**: `36/36` (`100.0%`).
+- **Deduplication & Radar Accounting**:
+  - Prior records in `state/dedup_index.jsonl`: 22
+  - New papers added to `state/dedup_index.jsonl`: 8 (`CVPR2026:bearing-uav-2603.22153`, `EMNLP2026:2026.emnlp-main.76`, `arXiv:2611.37149`, `arXiv:2611.37158`, `arXiv:2611.37159`, `alphaXiv:2611.34764`, `HF:2611.34821`, `HF:2611.38006`), bringing total to 30 records.
+  - Cross-source & multi-day duplicates excluded: `2026-11-30` official posts (OpenAI control, Anthropic EDK II CVE, Microsoft unlearning, AWS S3 default) and prior `dedup_index.jsonl` papers (`EponaX`, `LightDecision-1`, `LEAP`, `MATU`, `kostka26a`, etc.).

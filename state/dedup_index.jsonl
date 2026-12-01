@@ -21,3 +21,12 @@
 {"id": "HF:2611.35081", "url": "https://arxiv.org/abs/2611.35081", "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World", "first_seen": "2026-11-30", "status": "preprint"}
 {"id": "ACL2026:2026.acl-long.737", "url": "https://aclanthology.org/2026.acl-long.737/", "title": "Every Response Counts: Quantifying Uncertainty of LLM-based Multi-Agent Systems through Tensor Decomposition", "first_seen": "2026-11-30", "status": "peer-reviewed"}
 {"id": "UAI2026:v337-kostka26a", "url": "https://proceedings.mlr.press/v337/kostka26a.html", "title": "Controlling Uncertainty and Hallucination Risk in Multi-Agent Fact Verification", "first_seen": "2026-11-30", "status": "peer-reviewed"}
+
+{"id": "CVPR2026:bearing-uav-2603.22153", "url": "https://arxiv.org/abs/2603.22153", "title": "Beyond Matching to Tiles: Bridging Unaligned Aerial and Satellite Views for Vision-Only UAV Navigation", "first_seen": "2026-12-01", "status": "peer-reviewed"}
+{"id": "EMNLP2026:2026.emnlp-main.76", "url": "https://aclanthology.org/2026.emnlp-main.76/", "title": "Efficient LLM Safety Evaluation through Multi-Agent Debate", "first_seen": "2026-12-01", "status": "peer-reviewed"}
+{"id": "arXiv:2611.37149", "url": "https://arxiv.org/abs/2611.37149", "title": "RELAY: Readout-Driven Early Stopping and Visual Relay for Multimodal Multi-Agent Reasoning", "first_seen": "2026-12-01", "status": "preprint"}
+{"id": "arXiv:2611.37158", "url": "https://arxiv.org/abs/2611.37158", "title": "Beyond Sharpening: Proper Scoring Policy Optimization for Online LLM Reasoning", "first_seen": "2026-12-01", "status": "preprint"}
+{"id": "arXiv:2611.37159", "url": "https://arxiv.org/abs/2611.37159", "title": "Proactive Monitoring and Mitigation of Reward Hacking in Recursively Improving AI via Representational Effective Theory", "first_seen": "2026-12-01", "status": "preprint"}
+{"id": "alphaXiv:2611.34764", "url": "https://arxiv.org/abs/2611.34764", "title": "Anytime-Valid Sequential Verification for Sensing-Efficient Robot Navigation under Perception Uncertainty", "first_seen": "2026-12-01", "status": "preprint"}
+{"id": "HF:2611.34821", "url": "https://arxiv.org/abs/2611.34821", "title": "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?", "first_seen": "2026-12-01", "status": "preprint"}
+{"id": "HF:2611.38006", "url": "https://arxiv.org/abs/2611.38006", "title": "MarrBench: Can Multimodal Agents Solve Classic Vision Tasks?", "first_seen": "2026-12-01", "status": "preprint"}
