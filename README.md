@@ -8,6 +8,8 @@ A vendor-neutral, self-contained intelligence collection and visualization pipel
 - `state/dedup_index.jsonl` — Append-only deduplication index across daily runs.
 - `runs/` — Daily outputs (`daily_ai_info_hub.html`, `briefing.md`, `coverage.csv`, `audit.md`), sanitized for GitHub Pages.
 - `scripts/build_portal.py` — Generates root `index.html` (cross-day archive viewer, saved bookmarks hub, global search, and trend charts).
+- `scripts/resolve_model.py` — Dynamically resolves available `agy` CLI models for coordinator and worker roles.
+- `scripts/run_worker.sh` / `scripts/run_workers_batch.py` — General parallel extraction workers with automatic ephemeral session cleanup.
 - `scripts/validate.py` — Structural, symlink, coverage schema, and privacy sanitization validator.
 - `scripts/package_monthly.py` — Monthly post-audit bundler (creates `archive/daily-ai-info-hub-YYYY-MM.zip`).
 - `.github/workflows/deploy-pages.yml` — Ready-to-use GitHub Pages deployment workflow.

@@ -10,7 +10,8 @@
      - **Worker 2 — Defense & Gov Official (13 sites)**: Query `Anduril` through `NIST`, apply the kinetic-hardware Relevance Gate and `active_deadline_window_days`.
      - **Worker 3 — Tech & Cloud Official (9 sites)**: Query `OpenAI` through `Google Cloud` within 24h/7d windows.
      - **Worker 4 — Academic Core, Preprints & Top Venues (13 sources)**: Query recent preprints (`arXiv`, `alphaXiv`, `Hugging Face`) and 2026/2027 Top Venues (`OpenReview`, `PMLR`, `ACL Anthology`, `CVF`, proceedings); return compact structured JSON.
-   - *Runtime note*: Claude Code and Codex use their native subagent mechanisms; Antigravity-specific CLI worker scripts (`scripts/run_opus_worker.sh`) and model flags are defined separately in `config/AOS.md`.
+   - **Coordinator Synthesis**: The main model performs cross-source deduplication against `state/dedup_index.jsonl`, Track A/B relevance judgment, dashboard/briefing generation, and final verification. Also fan out per-day summarization to parallel workers during Weekly Synthesis (`config/WEEKLY_REVIEW.md`) and per-week summarization during Monthly Audits (`config/MONTHLY_REVIEW.md`).
+   - *Runtime note*: Claude Code and Codex use their native subagent mechanisms; Antigravity-specific parallel CLI worker scripts (`scripts/run_worker.sh`, `scripts/run_workers_batch.py`, `scripts/resolve_model.py`) and session auto-cleanup rules are defined separately in `config/AOS.md`.
 3. **Check Connectors & Degraded Mode**:
    - Query every scheduled source in `config/SOURCES.yaml` (36 registry units: 1 Gmail, 22 Official, 6 Academic Core, 7 Auxiliary).
    - **Never treat an unavailable connector as `success_empty`**: if Gmail MCP or any connector lacks auth/access, mark it `failed` in `coverage.csv` and render a **Degraded Banner** at the top of the HTML dashboard.

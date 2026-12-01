@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-11-30T23:12:48.804291+00:00",
+  "checked_at": "2026-12-01T05:42:44.035220+00:00",
   "oauth": {
     "status": "ok",
-    "age_days": 0.0,
-    "testing_days_left": 7.0
+    "age_days": 0.3,
+    "testing_days_left": 6.7
   },
   "privacy_passed": true,
   "public_files_scanned": 11,

@@ -8,18 +8,22 @@ MONTH="$(date +%Y-%m)"
 LOG_FILE="$LOG_DIR/monthly-$MONTH.log"
 
 export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
-AGY_MODEL="${AGY_MODEL:-claude-opus-4-6-thinking}"
+AGY_MODEL="$(python3 "$REPO_DIR/scripts/resolve_model.py" --role coordinator --prefer "${AGY_MODEL:-}")"
+MODEL_ARGS=()
+if [[ -n "$AGY_MODEL" ]]; then
+  MODEL_ARGS=(--model "$AGY_MODEL")
+fi
 
 {
-  echo "[$(date -Iseconds)] Starting daily-ai-info-hub monthly 28th audit ($MONTH, model=$AGY_MODEL)..."
+  echo "[$(date -Iseconds)] Starting daily-ai-info-hub monthly 28th audit ($MONTH, model=${AGY_MODEL:-default})..."
   cd "$REPO_DIR"
 
   mkdir -p "$REPO_DIR/runs/monthly-$MONTH"
   python3 "$REPO_DIR/scripts/privacy_audit.py" --markdown --out "$REPO_DIR/runs/monthly-$MONTH/privacy_audit.md"
 
   "$HOME/.local/bin/agy" -p \
-    "Read AGENTS.md, config/MONTHLY_REVIEW.md, config/*, state/dedup_index.jsonl, runs/monthly-$MONTH/privacy_audit.md, and all runs/*/briefing.md and runs/*/coverage.csv from the past month. Generate the Traditional Chinese monthly review report under runs/monthly-$MONTH/ (including the privacy double-check summary) without modifying config/ files." \
-    --model "$AGY_MODEL" \
+    "Read AGENTS.md, config/AOS.md, config/MONTHLY_REVIEW.md, config/*, state/dedup_index.jsonl, runs/monthly-$MONTH/privacy_audit.md, and all runs/*/briefing.md and runs/*/coverage.csv from the past month. Fan out weekly log summarization across parallel workers (invoke_subagent or scripts/run_workers_batch.py), then generate the Traditional Chinese monthly review report under runs/monthly-$MONTH/ (including the privacy double-check summary) without modifying config/ files." \
+    "${MODEL_ARGS[@]}" \
     --dangerously-skip-permissions \
     --print-timeout 900s
 

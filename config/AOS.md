@@ -1,14 +1,19 @@
-# Agent Operating System (AOS) · Configuration v1.4 (Antigravity Runtime Rules)
+# Agent Operating System (AOS) · Configuration v1.5 (Antigravity Runtime Rules)
 
-**Configuration v1.4 · 2026-11-30 · Antigravity 執行與模型分工規範**。本檔專門規範 Antigravity 環境的排程與 CLI 子代理調度（Claude Code 與 Codex 可直接使用各自原生的 worker 機制，不需依賴本檔之 CLI 腳本）。
+**Configuration v1.5 · 2026-11-30 · Antigravity 全域並行 Worker 與自動清理規範**。本檔專門規範 Antigravity 環境的排程與 CLI 子代理調度（Claude Code 與 Codex 可直接使用各自原生的 worker 機制，不需依賴本檔之 CLI 腳本）。
 
-## 1. Antigravity 模型與 Worker 分工架構
-1. **排程主執行模型（Path A 自動化腳本）**：
-   - `scripts/run_daily.sh`、`scripts/run_weekly_digest.sh` 與 `scripts/run_monthly_audit.sh` 預設透過 `AGY_MODEL="claude-opus-4-6-thinking"` 呼叫 `agy -p` 執行深度分析與總覽合成。
-   - 如需切換主模型，只需覆寫環境變數 `AGY_MODEL`（可用值：`claude-opus-4-6-thinking`、`claude-sonnet-4-6`、`gemini-4-hydrogen-high`、`gpt-oss-120b-medium`）。
-2. **Antigravity 雙軌 Worker 調用**：
-   - **輕量資料初篩**：在互動式對話中可使用 `invoke_subagent(..., Model="flash")` 快速抓取 Gmail 電子報列表與大量網頁清單，保持主對話 Context 乾淨。
-   - **深度論文解析（Opus 4.6 Worker 腳本）**：針對指定論文網址或 PDF，透過 `scripts/run_opus_worker.sh "<url>"` 呼叫 `agy -p --model claude-opus-4-6-thinking` 產出嚴謹的結構化繁體中文 JSON（含 `source_origin`、`venue_name`、`problem`、`method`、`results`、`limits`、`alignment`）。
+## 1. Antigravity 並行 Worker 與動態模型架構
+1. **Workers 適用範圍（所有機械化／規則明確之任務）**：
+   - 凡屬「讀網頁、抓論文摘要、過濾官網公關稿、讀電子報、每日／每週／每月文字前處理摘要」之重複性與格式固定工作，皆應批量派發多個並行 Worker，保持主協調者 Context 乾淨：
+     - **Gmail 電子報 Worker**：過濾私人郵件並抽取科技／財經條目與公開 URL。
+     - **官網部落格 Worker**：對 22 個官網／部落格執行 Relevance Gate 與時間窗篩選並結構化抽取。
+     - **Preprint 與 Top Venue Worker**：批量抽取 `arXiv`、`Hugging Face`、`alphaXiv` 與 2026/2027 Top Venue 論文欄位。
+     - **週報／月報前處理 Worker**：先並行壓縮過去 7 天或 4 週的 `briefing.md` 與 `coverage.csv`，再交由主協調者歸納總結。
+2. **多路並行與動態模型選取（`scripts/resolve_model.py`）**：
+   - 可同時開 4–8 個並行 Worker（互動對話可用多個平行 `invoke_subagent`；排程或 CLI 可用 `scripts/run_workers_batch.py` 搭配 `scripts/run_worker.sh`）。
+   - `resolve_model.py` 會即時查詢 `agy models`：Coordinator 角色優先選用 `claude-opus-4-6-thinking`（若目前環境不提供則自動降落至 `gemini-4-hydrogen-high`）；Worker 角色優先選用輕量模型（`gemini-3.8-flash-high` / `gemini-4-hydrogen-low` / `claude-sonnet-4-6`），確保 Antigravity 模型清單更新時排程不會失敗。
+3. **不殘留 CLI Session 垃圾（自動清理機制）**：
+   - `scripts/run_worker.sh` 預設以 `--output-format json` 執行並在取回結果後自動執行 `agy conversations clean -y <conversation_id>`，避免大量一次性的抓取任務殘留在 CLI Project 對話清單中或膨脹歷史摘要庫。
 
 ## 2. 來源、Top Venue 與視覺化規則
 1. **36 項來源**：依 `SOURCES.yaml` 逐一查詢，不可用者一律標為 `failed`。
