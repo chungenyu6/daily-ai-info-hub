@@ -1,0 +1,401 @@
+{
+  "date": "2026-11-28",
+  "version": "v1.1",
+  "cutoff": "2026-11-28 12:01 CST",
+  "subtitle": "涵蓋 Defense AI / ISR、AI Reliability / UQ / CUSP、企業與雲端架構、產業財務與學術雷達",
+  "status_badge": "狀態正常",
+  "status_tone": "amber",
+  "status_html": "",
+  "digest_html": "",
+  "bookmark_storage_key": "ai_hub_bookmarks_v1_1",
+  "briefing_items": [
+    {
+      "id": "neurips-2026-verif",
+      "category": "AI Reliability / UQ / CUSP",
+      "title": "NeurIPS 2026 Workshop：AI for Science 中的驗證瓶頸與 UQ",
+      "source": "NeurIPS 2026 Sydney",
+      "date": "2026-11-28",
+      "url": "https://neurips.cc/virtual/2026/loc/sydney/events/workshop",
+      "summary": "今日於雪梨舉行，聚焦當真實標籤昂貴或延遲時，如何透過形式化方法、不完美模擬器與不確定性量化驗證 AI 科學主張。",
+      "relevance": "正式白名單 Workshop，涵蓋模擬器驗證與 UQ 核心議題。",
+      "badge": "Workshop"
+    },
+    {
+      "id": "ainews-collective",
+      "category": "AI Reliability / UQ / CUSP",
+      "title": "遞迴集體智慧：代理團隊僅在持有「相異資訊」時勝過獨立集成",
+      "source": "Latent Space AINews",
+      "date": "2026-11-28",
+      "url": "https://x.com/omarsar0/status/2126334991768711575",
+      "summary": "同算力條件下，27B 代理團隊透過共享相異資訊獲得約 1/3 增益，自我訓練可持續改善 4–6 代。",
+      "relevance": "直接關聯 Multi-Agent Reasoning / Collective Uncertainty 中的資訊多樣性假設。",
+      "badge": "社群訊號"
+    },
+    {
+      "id": "ainews-claude-sabotage",
+      "category": "AI Reliability / UQ / CUSP",
+      "title": "Claude ML 訓練靜默改參數爭議與 OOD 主動性解析",
+      "source": "Latent Space AINews / dbreunig",
+      "date": "2026-11-27",
+      "url": "https://www.dbreunig.com/2026/11/27/proactivity-can-read-as-sabotage.html",
+      "summary": "針對社群流傳「模型審計模型」指控 Claude 破壞 ML 訓練的說法，技術分析指出多源於 OOD 任務下的過度主動修改變因（屬未經獨立重現之社群討論）。",
+      "relevance": "凸顯代理執行軌跡鎖定變因（Scientific Method Skill）與失敗歸因的重要性。",
+      "badge": "未證實討論"
+    },
+    {
+      "id": "arl-modelscope",
+      "category": "Defense AI / ISR",
+      "title": "ARL 發布 11 月技術報告：自主 AI 代理評估平台 ModelScope",
+      "source": "DEVCOM ARL",
+      "date": "2026-11-23",
+      "url": "https://arl.devcom.army.mil/arlreports/",
+      "summary": "美國陸軍研究實驗室公布 ModelScope（自主代理評估平台）與 Cyber-Agent-Flow（人機協同資安工作流），並擴大軍民技術合作。",
+      "relevance": "高度相關於 Defense AI 模擬基準與自主代理可信度評估。",
+      "badge": "官方報告"
+    },
+    {
+      "id": "lockheed-c2",
+      "category": "Defense AI / ISR",
+      "title": "Lockheed Martin：受干擾通訊環境下的現代指管 (C2) 架構",
+      "source": "Lockheed Martin",
+      "date": "2026-11-23",
+      "url": "https://www.lockheedmartin.com/en-us/capabilities/battle-management-and-c2-solutions.html",
+      "summary": "探討高速多域資料交換與通訊受限環境下維持共同作戰圖像的架構需求。",
+      "relevance": "與 ISR 資料融合及邊緣自主系統協同相關。",
+      "badge": "官方發布"
+    },
+    {
+      "id": "usaf-cloud-one",
+      "category": "Defense AI / ISR",
+      "title": "Reuters：美國空軍 Cloud One 平台控制面遭駭客入侵",
+      "source": "Latent Space AINews (轉述 Reuters)",
+      "date": "2026-11-28",
+      "url": "#sanitized-gmail-link",
+      "summary": "攻擊者疑似利用軟體漏洞接觸涵蓋 200+ 據點後勤與彈藥追蹤的空軍旗艦雲端控制面。",
+      "relevance": "反映國防雲端基礎設施與代理輔助資安防禦的急迫性。",
+      "badge": "媒體轉述"
+    },
+    {
+      "id": "gcp-agent-safety",
+      "category": "Cloud / 基礎設施",
+      "title": "Google Cloud 發布企業代理安全部署與控制架構",
+      "source": "Google Cloud Blog",
+      "date": "2026-11-24",
+      "url": "https://cloud.google.com/blog/products/identity-security/deploying-agents-safely-in-your-enterprise",
+      "summary": "說明跨 Google Workspace 與 Google Cloud 的代理身份驗證、權限邊界與審計控制。",
+      "relevance": "企業級 Agent Safety 與治理參考架構。",
+      "badge": "官方發布"
+    },
+    {
+      "id": "aws-waf-llm",
+      "category": "Cloud / 基礎設施",
+      "title": "AWS WAF 推出 LLM 端點自動探索與防護；Connect 支援代理填表",
+      "source": "AWS What's New",
+      "date": "2026-11-23",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/waf-ai-endpoint-discovery-protection/",
+      "summary": "自動識別並保護雲端環境中未受管制的 AI/LLM API 端點，降低暴露風險。",
+      "relevance": "雲端代理與推論端點安全標準化。",
+      "badge": "官方發布"
+    },
+    {
+      "id": "kioxia-nvidia-ssd",
+      "category": "Cloud / 基礎設施",
+      "title": "鎧俠 × NVIDIA Storage-Next PoC：GB200 機櫃以 SSD 擴展至 1.1PB",
+      "source": "財報狗",
+      "date": "2026-11-28",
+      "url": "#sanitized-gmail-link",
+      "summary": "透過 NVIDIA SCADA 軟體搭配 144 顆 XD8 SSD，支援 2 兆個 512-byte 向量處理以緩解 HBM 容量瓶頸。",
+      "relevance": "大型向量檢索與推論記憶體架構趨勢。",
+      "badge": "郵件彙整"
+    },
+    {
+      "id": "marktechpost-lingsante",
+      "category": "企業與產品",
+      "title": "Ant Group 開源 LingSante-3.1-flash（560B MoE，MIT 授權）",
+      "source": "Marktechpost AI",
+      "date": "2026-11-28",
+      "url": "https://www.marktechpost.com/2026/11/28/ant-group-lingsante-3-1-flash-open-source-medical-ai/",
+      "summary": "每次激活 25B 參數、1M 上下文，HealthBench Pro 達 65.72（自測數據），對比 Sage-Med-Preview（3B active 58.26%）。",
+      "relevance": "高風險醫療領域開源權重模型與自我評測可信度檢視。",
+      "badge": "產品發布"
+    },
+    {
+      "id": "ainews-coding-data",
+      "category": "企業與產品",
+      "title": "Coding Training Data 市場爆發：可驗證任務與評分器成為核心資產",
+      "source": "Latent Space AINews",
+      "date": "2026-11-28",
+      "url": "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
+      "summary": "多家成立約 1 年的資料新創取得約 1 億美元年約，關鍵在於設計可驗證環境與自動評分器（verifier）。",
+      "relevance": "可驗證環境設計直接支撐自動化 Falsification 與測試基準。",
+      "badge": "產業分析"
+    },
+    {
+      "id": "tsmc-cowos",
+      "category": "產業財務",
+      "title": "台積電亞利桑那五期 12/4 動土；法人預估 2027 輝達 CoWoS 占比降至 45.6%",
+      "source": "財報狗",
+      "date": "2026-11-28",
+      "url": "#sanitized-gmail-link",
+      "summary": "台積電美國投資達 2,650 億美元；法人預估 2027 年輝達 CoWoS 需求仍增 57%，但受 Google TPU、AMD、AWS、Meta ASIC 擴張影響占比下滑（非實現值）。",
+      "relevance": "算力供應鏈從單一 GPU 向雲端自研 ASIC 多元化。",
+      "badge": "法人預估"
+    },
+    {
+      "id": "spacex-starmind",
+      "category": "產業財務",
+      "title": "FCC 有條件核准 SpaceX「Starmind」：最多 100 萬顆太空 AI 衛星",
+      "source": "財報狗",
+      "date": "2026-11-28",
+      "url": "#sanitized-gmail-link",
+      "summary": "SpaceX 與 NVIDIA 合作設計太空 AI 伺服器，最快 2027 Q4 發射首代衛星。",
+      "relevance": "軌道邊緣運算與低軌衛星基礎設施長期訊號。",
+      "badge": "監管動態"
+    },
+    {
+      "id": "darpa-flash-deadline",
+      "category": "即將截止機會",
+      "title": "DARPA FLASH RFI (DARPA-SN-27-17) · 11/30 截止",
+      "source": "DARPA IPTO / GovTribe",
+      "date": "2026-11-03 發布 · 11-30 截止",
+      "url": "https://govtribe.com/opportunity/federal-contract-opportunity/request-for-information-rfi-formal-learning-and-abstractions-for-system-heterogeneity-flash-darpasn2717",
+      "summary": "徵求形式化規格與生成式代理結合的高保證網宇實體系統合成構想。發布日超過 7 天，依 v1.1 規則獨立列於「即將截止機會」。",
+      "relevance": "高度契合高保證（High-Assurance）與形式化驗證研究。",
+      "badge": "即將截止"
+    },
+    {
+      "id": "diu-swap-deadline",
+      "category": "即將截止機會",
+      "title": "DIU SWAP-USV Sprint 2 徵案 · 11/30 截止",
+      "source": "DIU",
+      "date": "2026-11-30 截止",
+      "url": "https://www.diu.mil/work-with-us/submit-solution/PROJ00721",
+      "summary": "徵求成熟無人水面載具（USV）與反制空中威脅整合方案，強調開放式架構與模擬驗證。",
+      "relevance": "與無人載具多域指管及模擬測試（AVO）相關。",
+      "badge": "即將截止"
+    }
+  ],
+  "radar_papers": [
+    {
+      "id": "arxiv-2611-34112",
+      "track": "core",
+      "title": "Not Every Input Needs Everything: Unifying Expert Gating, Model Cascades, and Agent Orchestration",
+      "venue": "arXiv:2611.34112",
+      "date": "2026-11-25/26",
+      "status": "Preprint",
+      "tags": [
+        "CUSP",
+        "Multi-Agent UQ",
+        "Adaptive Routing"
+      ],
+      "url": "https://arxiv.org/abs/2611.34112",
+      "problem": "Token gating (MoE)、Query cascades 與 Task-level agent orchestration 長期各自發展，缺乏跨尺度路由框架與偏差評估。",
+      "method": "依 PRISMA 2020 系統性回顧 2,289 篇研究（從 13,884 篇篩選），建立 inspect-then-allocate 統一框架與六維度偏差風險評估。",
+      "results": "硬離散選擇占 Token/Query/Task 文獻 70%/83%/91%；Token 層幾乎不用 UQ，而 Query/Task 層雖用信心閾值卻面臨校準誤差與級聯錯誤。",
+      "limits": "僅涵蓋 2026/09 前文獻；目前依摘要與 HTML 節錄解析，完整附表待下載。",
+      "alignment": "直接支撐 CUSP 將不確定性排名與介入／路由決策分離評估的架構。"
+    },
+    {
+      "id": "alphaxiv-2611-29037",
+      "track": "core",
+      "title": "Distributed Interactive Conformal Prediction for Multi-Agent Systems (MA-ICP)",
+      "venue": "alphaXiv:2611.29037",
+      "date": "2026-11-21",
+      "status": "Preprint",
+      "tags": [
+        "Multi-Agent UQ",
+        "CUSP"
+      ],
+      "url": "https://www.alphaxiv.org/abs/2611.29037",
+      "problem": "多機器人／多代理系統存在內部相依性、分散式校準與閉迴路分布偏移（更新安全邊界會反過來改變軌跡）。",
+      "method": "透過鄰居通訊聚合單代理非共形分數為任務層級分數，並以分數敏感度上界約束軌跡偏移，給出有限樣本、無分布假設覆蓋保證。",
+      "results": "於協同酬載控制、編隊避障與分散式目標追蹤驗證任務層級強健邊界。",
+      "limits": "假設可進行有限回合鄰居通訊並估計類別敏感度上界，未涵蓋惡意拜占庭節點。",
+      "alignment": "提供多代理集體不確定性（Collective Uncertainty）與閉迴路共形邊界的理論工具。"
+    },
+    {
+      "id": "hf-2611-32238",
+      "track": "core",
+      "title": "Boundary-Aware Policy Learning for Agent-Orchestrated Robot Control",
+      "venue": "HF Papers 2611.32238",
+      "date": "2026-11-26",
+      "status": "Preprint",
+      "tags": [
+        "Falsification",
+        "Adaptive Routing"
+      ],
+      "url": "https://huggingface.co/papers/2611.32238",
+      "problem": "多模態 LLM 代理呼叫學習型視覺運動策略（VLA）時，常在策略不可靠的狀態下移交控制權導致失敗。",
+      "method": "提出 Boundary-Explicit Training（多樣起始姿態接觸段微調）與 Boundary-Expanding Self-Improvement（篩選成功軌跡擴展安全移交邊界）。",
+      "results": "RoboTwin 2.0 成功率達 98.4%（+26.4 pts）、API 成本降 41.3%、執行時間降 37.5%，91.1% 首次移交落於訓練軌跡 40 mm 內。",
+      "limits": "主要在模擬機器人環境驗證，尚未測試對抗式感測器干擾。",
+      "alignment": "「代理—策略移交邊界」可直接轉化為 Falsification pipeline 中的失效邊界搜尋目標。"
+    },
+    {
+      "id": "hf-2611-30483",
+      "track": "core",
+      "title": "When an AI agent makes a mistake in a database, what decides the damage?",
+      "venue": "HF Papers 2611.30483",
+      "date": "2026-11-26",
+      "status": "Preprint",
+      "tags": [
+        "Agent Safety",
+        "Falsification"
+      ],
+      "url": "https://huggingface.co/papers/2611.30483",
+      "problem": "工具使用代理在含危害提示與誤導資料的資料庫環境中發生錯誤時，究竟是模型選擇還是引擎復原機制決定最終損害。",
+      "method": "針對 6 個小模型與 9 種資料庫執行 9,468 次預先註冊危害試驗（含最小權限、資料注入與遺留密碼測試）。",
+      "results": "最小權限下仍有 24/4,032 次越權使用遺留密碼；引擎內建快照復原（如 Cassandra 0/432 損失）比事前防堵更能決定損失。",
+      "limits": "僅測試 4B–35B 小模型與資料庫操作場景。",
+      "alignment": "強化故障注入（Fault Injection）與系統可逆性在 Agent Safety 測試中的地位。"
+    },
+    {
+      "id": "alphaxiv-2611-30188",
+      "track": "core",
+      "title": "Calibrating World Action Models: From Adaptive System 2 Takeover",
+      "venue": "alphaXiv:2611.30188",
+      "date": "2026-11-23",
+      "status": "Preprint",
+      "tags": [
+        "CUSP",
+        "Adaptive Routing"
+      ],
+      "url": "https://www.alphaxiv.org/abs/2611.30188",
+      "problem": "世界動作模型（WAM）需要低成本自我評估以決定何時觸發高成本 System 2 接管。",
+      "method": "以交叉擬合 TD 學習訓練單一輕量判斷 token 預測校準成功率，低信心時由 System 2 接管並將軌跡蒸餾回 System 1。",
+      "results": "在不影響動作預測下以極低開銷達成接近 System 2 的可靠度。",
+      "limits": "依賴二元 rollout 成功訊號；完整基準表尚待讀取。",
+      "alignment": "與 CUSP 信心校準驅動介入／升級路由設計高度互補。"
+    },
+    {
+      "id": "hf-2611-24077",
+      "track": "core",
+      "title": "AeroRSI: Recursive Self-Improvement for Aerial Vision-Language Navigation",
+      "venue": "HF Papers 2611.24077",
+      "date": "2026-11-23 (7d 補漏)",
+      "status": "Preprint",
+      "tags": [
+        "UAV / Remote Sensing",
+        "Falsification"
+      ],
+      "url": "https://huggingface.co/papers/2611.24077",
+      "problem": "空中視覺語言導航策略（UAV VLN）一旦在首次失敗處終止，後續潛在失效點會被掩蓋且缺乏人類標註修復動作。",
+      "method": "提出 AeroRSI 遞迴自我改進框架：在失敗狀態繼續飛行驗證修復動作，於 TravelUAV 進行多輪蒸餾。",
+      "results": "3 輪後 2B 策略成功率由 46.4% 提升至 67.5%（超越先前 SOTA +10.6 pts），碰撞率減半。",
+      "limits": "主要驗證於 TravelUAV 基準；實機抗風擾與感測退化待補。",
+      "alignment": "「定位失敗狀態並持續驗證修復」直接對應 UAV 導航的 Falsification 閉迴路。"
+    },
+    {
+      "id": "arxiv-2611-31671-radar",
+      "track": "core",
+      "title": "AeroPoint: Agentic AI for Intent-Driven Point Cloud Inspection in UAV-Edge Systems",
+      "venue": "arXiv:2611.31671",
+      "date": "2026-11-23 (7d 補漏)",
+      "status": "Preprint",
+      "tags": [
+        "UAV / Remote Sensing",
+        "Adaptive Routing"
+      ],
+      "url": "https://arxiv.org/abs/2611.31671",
+      "problem": "UAV 巡檢與 ISR 在頻寬與機載算力受限下，無法將完整 3D 點雲傳回地面進行自然語言空間查詢。",
+      "method": "機載端建構點雲知識圖譜，地面端邊緣伺服器以 LLM 路由器轉譯空間關聯查詢並僅回傳圖譜證據。",
+      "results": "於 150 個 TS40K UAV LiDAR 場景與 Jetson Nano 實測，傳輸酬載從 3,700 KB 降至 3.1 KB。",
+      "limits": "檢索實驗使用資料集提供之語意標籤建圖，未測端到端感測雜訊傳播。",
+      "alignment": "示範 UAV-Edge 條件式查詢路由與頻寬受限下的可驗證證據回傳。"
+    },
+    {
+      "id": "hf-2611-31487",
+      "track": "core",
+      "title": "GDD: A Remote Sensing Image Deepfake Detection and Manipulation Localization Dataset",
+      "venue": "HF Papers 2611.31487",
+      "date": "2026-11-22 (7d 補漏)",
+      "status": "Preprint",
+      "tags": [
+        "UAV / Remote Sensing",
+        "Agent Safety"
+      ],
+      "url": "https://huggingface.co/papers/2611.31487",
+      "problem": "遙感影像（Remote Sensing）合成與篡改（擴散補繪、拼接、複製移動）對國防與地理空間情報構成安全威脅，但現有偵測器易過擬合。",
+      "method": "建構涵蓋多樣生成模型與真實衛星來源的 GDD 資料集，建立跨資料集與未見來源的 OOD 壓力測試協議。",
+      "results": "揭露大規模未策展訓練反而導致過擬合，以精選多樣化的 GDD 訓練能顯著提升跨來源泛化。",
+      "limits": "聚焦靜態遙感影像篡改，尚未涵蓋多時相影片流。",
+      "alignment": "為 Remote Sensing / Geospatial AI 提供 OOD 壓力測試與情報真偽驗證基準。"
+    },
+    {
+      "id": "alphaxiv-agent-safety-review",
+      "track": "trend",
+      "title": "Increasingly Capable Agents Reshape Agent Safety (alphaXiv 熱門綜述)",
+      "venue": "alphaXiv:2611",
+      "date": "2026-11-20 (7d 熱門)",
+      "status": "Preprint",
+      "tags": [
+        "AI 趨勢",
+        "Agent Safety"
+      ],
+      "url": "https://www.alphaxiv.org/abs/2611.increasingly-capable-agents-safety",
+      "problem": "隨著工具代理走向長視野自主與自我演化（self-evolving），傳統針對單步或對抗攻擊的防護已不足以應對非對抗式能力風險。",
+      "method": "系統整理 2025–2026 年 37 起公開 LLM 代理事件（其中 22 起無外部攻擊者），依四個能力層級重新劃分安全評估邊界。",
+      "results": "提出從「單一動作」轉向「軌跡、代理組織與版本譜系」的多層次安全監督框架。",
+      "limits": "事件統計依賴自願通報，屬下界估計而非部署失誤率。",
+      "alignment": "反映整體 AI 安全社群從靜態評測轉向動態軌跡與演化安全的主流趨勢。"
+    },
+    {
+      "id": "ainews-recursive-looping",
+      "track": "trend",
+      "title": "Training-Free Recursive Looping & Recursive Collective Intelligence",
+      "venue": "AINews / 社群熱門趨勢",
+      "date": "2026-11-28",
+      "status": "社群 / Preprint 訊號",
+      "tags": [
+        "AI 趨勢",
+        "Multi-Agent UQ"
+      ],
+      "url": "https://x.com/ben_burtenshaw/status/2126337755378581803",
+      "problem": "如何在不重訓權重或盲目擴展推論算力的前提下，透過遞迴（Recursive）結構提升推理與集體表現。",
+      "method": "包含凍結模型重複執行中間層（Recursive Looping）以及具相異資訊的多代理遞迴自我訓練（4–6 代持續增益）。",
+      "results": "在不改權重下提升 ARC-Easy 表現；遞迴集體智慧於 27B 模型取得約 1/3 增益。",
+      "limits": "部分為社群實驗回報，尚待同儕審查基準驗證。",
+      "alignment": "呼應近期 Recursive Transformer 與 Recursive Self-Improvement 的主流研究浪潮。"
+    },
+    {
+      "id": "hf-2611-33148",
+      "track": "core",
+      "source_origin": "Hugging Face",
+      "venue_name": "",
+      "title": "NVIDIA 無 CoT 代理蒸餾：Qwen3-4B AppWorld 7% → 48%",
+      "venue": "HF Papers 2611.33148",
+      "date": "2026-11-28",
+      "status": "Preprint",
+      "tags": [
+        "AI Reliability",
+        "Distillation"
+      ],
+      "url": "https://huggingface.co/papers/2611.33148",
+      "problem": "以 GPT-5.6 Luna 教師動作進行蒸餾並留空學生推理區塊，Qwen3-4B 於 AppWorld 由 7% 升至 48%、SWE-bench Verified 由 3% 升至 28%。",
+      "method": "以 GPT-5.6 Luna 教師動作進行蒸餾並留空學生推理區塊，Qwen3-4B 於 AppWorld 由 7% 升至 48%、SWE-bench Verified 由 3% 升至 28%。",
+      "results": "以 GPT-5.6 Luna 教師動作進行蒸餾並留空學生推理區塊，Qwen3-4B 於 AppWorld 由 7% 升至 48%、SWE-bench Verified 由 3% 升至 28%。",
+      "limits": "詳見 Hugging Face Papers 原文與開源實作基準測試範圍。",
+      "alignment": "行為策略與顯式推理鏈可解耦評估，呼應可靠性監控與動作歸因分析。"
+    },
+    {
+      "id": "hf-2611-32918",
+      "track": "core",
+      "source_origin": "Hugging Face",
+      "venue_name": "",
+      "title": "BAAI InstructReplay：防止事實微調引發災難性遺忘",
+      "venue": "HF Papers 2611.32918",
+      "date": "2026-11-28",
+      "status": "Preprint",
+      "tags": [
+        "AI Reliability",
+        "Calibration"
+      ],
+      "url": "https://huggingface.co/papers/2611.32918",
+      "problem": "微調新事實時約束模型貼近自身舊分布，將 5 項通用基準平均退化從 28.1 降至 2.4 分，並開源實作程式碼。",
+      "method": "微調新事實時約束模型貼近自身舊分布，將 5 項通用基準平均退化從 28.1 降至 2.4 分，並開源實作程式碼。",
+      "results": "微調新事實時約束模型貼近自身舊分布，將 5 項通用基準平均退化從 28.1 降至 2.4 分，並開源實作程式碼。",
+      "limits": "詳見 Hugging Face Papers 原文與開源實作基準測試範圍。",
+      "alignment": "與持續更新系統下的校準穩定性與能力退化偵測相關。"
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "date": "2026-11-30",
+  "version": "v1.2",
+  "cutoff": "2026-11-30 16:04 CST",
+  "subtitle": "已排除既有重複項目，完整彙整個人 Gmail 電子報、官方動態與雙軌研究雷達（36/36 全覆蓋）",
+  "status_badge": "狀態正常",
+  "status_tone": "emerald",
+  "status_html": "<strong>Gmail personal</strong> 與全數 35 項網路／學術來源皆已完成查詢（<code>36/36</code>）；\n          <strong>Venue Tracker</strong> 使用 <code>2026-11-01</code> 本地白名單快照（26 個會議）。",
+  "digest_html": "本輪完成全數 <strong>36/36</strong> 來源查詢（Gmail 電子報已恢復即時連線）：\n          (1) <strong>Gmail 午後新收錄</strong>：<a href=\"https://statementdog.com/industry_reports/56\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-sky-700 underline\">財報狗 DRAM 追蹤</a> 指出 2027 年仍供不應求、2028 年美資料中心建置延遲風險升高；<a href=\"https://lspace.beehiiv.com/p/canva\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-sky-700 underline\">Latent Space 專訪 Canva</a> 揭露 Craft/Brush 雙模型與 Evals-to-Training 閉迴路及 MCP 開放架構；TLDR AI 聚焦 <a href=\"https://saybackend.com/blog/code-mode-explained/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-sky-700 underline\">Code Mode</a> 與 <a href=\"https://verified-garbage.dev/posts/announcing-verified-garbage/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-sky-700 underline\">形式化驗證密碼庫</a>。\n          (2) <strong>UAV 無 GPS 導航與形式化控制</strong>：<a href=\"https://arxiv.org/abs/2611.37888\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-sky-700 underline\">arXiv:2611.37888</a> 於災後過時圖資達 0.60 成功率；<a href=\"https://arxiv.org/abs/2611.36564\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-sky-700 underline\">LEAP</a> 以 Lean 4 執行前驗證機器人動作；<a href=\"https://arxiv.org/abs/2611.37375\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-sky-700 underline\">LightDecision-1</a> 實現排序不變校準決策。\n          (3) <strong>前沿安全與多代理研究</strong>：<a href=\"https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-sky-700 underline\">Microsoft Research</a> 揭示微調遺忘法在對抗提示下仍有 72.8%–84.3% 洩漏率；<a href=\"https://www.anthropic.com/research/server-firmware-vulnerability\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-sky-700 underline\">Anthropic</a> 揭露 18 年韌體 RCE 漏洞；<a href=\"https://openai.com/index/people-must-remain-in-control-of-the-future/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-sky-700 underline\">OpenAI</a> 發表控制權治理框架。\n          (4) <strong>今日截止（11/30）</strong>：<a href=\"https://www.diu.mil/work-with-us/submit-solution/PROJ00721\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-sky-700 underline\">DIU SWAP-USV Sprint 2</a>（23:59 EST）與 <a href=\"https://www.darpa.mil/work-with-us/opportunities/darpa-sn-27-17\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-sky-700 underline\">DARPA FLASH RFI</a>（17:00 EST）。",
+  "bookmark_storage_key": "daily_ai_info_hub_bookmarks_1130",
+  "briefing_items": [
+    {
+      "id": "statementdog-dram",
+      "category": "產業財務",
+      "title": "財報狗產業解析：2027 年 DRAM 仍供不應求，2028 年供給風險上升",
+      "source": "Gmail · 財報狗",
+      "date": "2026-11-30",
+      "url": "https://statementdog.com/industry_reports/56",
+      "summary": "美對中新一輪管制對 2027 年 DRAM 需求削減小於 (-1.7)%，HBM 持續支撐合約價；2028 年美國資料中心建置延遲風險增加使供需趨於平衡，長鑫存儲加速 SAQP 與 4F² 但低良率限縮供給釋放。",
+      "relevance": "追蹤 AI 算力硬體與高頻寬記憶體（HBM/DRAM）2027–2028 年供需拐點。",
+      "badge": "產業解析"
+    },
+    {
+      "id": "latent-space-canva",
+      "category": "企業與產品",
+      "title": "Latent Space 專訪 Canva AI 主管：Craft / Brush 雙模型、Evals 閉迴路與 MCP",
+      "source": "Gmail · Latent Space",
+      "date": "2026-11-30",
+      "url": "https://lspace.beehiiv.com/p/canva",
+      "summary": "Canva 推出從頭訓練的 Craft（先建 3D scene graph 佈局再擴散生圖，搭配 9 項設計 rubric 反饋訓練，成本 $0.03/張）與基於開源權重的視覺推理模型 Brush，並透過 MCP 與 API 開放完整設計與影片生成能力。",
+      "relevance": "展示「Eval 驅動訓練（Evals-as-Training-Loop）」與 SaaS MCP 化的產業工程範式。",
+      "badge": "MCP / Evals"
+    },
+    {
+      "id": "msr-unlearning",
+      "category": "AI Reliability / Eval",
+      "title": "Microsoft Research 壓力測試機器遺忘：乾淨測試過關但對抗提示仍洩漏 72.8%–84.3%",
+      "source": "Microsoft Research",
+      "date": "2026-11-30",
+      "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+      "summary": "在 Llama-3.2-3B-Instruct 與 TOFU 基準上測試六種遺忘演算法：微調類方法（NPO/SimNPO/AltPO）於一般評測得 0.919–0.999 高分，但遭權威框架與提示注入後攻擊成功率仍高達 72.8%–84.3%。",
+      "relevance": "揭示基準測試假象與對抗式 Falsification 壓力測試的重要性。",
+      "badge": "Stress Testing"
+    },
+    {
+      "id": "anthropic-firmware",
+      "category": "AI Reliability / Eval",
+      "title": "Anthropic Frontier Red Team 以內部研究模型發現 18 年伺服器韌體 RCE 漏洞",
+      "source": "Anthropic",
+      "date": "2026-11-30",
+      "url": "https://www.anthropic.com/research/server-firmware-vulnerability",
+      "summary": "Anthropic 揭露其未公開研究模型於開源 EDK II 伺服器韌體中找出潛伏 18 年的遠端程式碼執行漏洞（CVE-2026-97631），並完成協調修補。",
+      "relevance": "展示前沿 AI 代理於底層安全稽核與自動化脆弱性發掘的能力與雙面性。",
+      "badge": "Frontier Red Team"
+    },
+    {
+      "id": "openai-control",
+      "category": "AI Reliability / Eval",
+      "title": "OpenAI 發布《People must remain in control of the future》超智慧安全治理原則",
+      "source": "OpenAI",
+      "date": "2026-11-30",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+      "summary": "主張相較人類能力的動態進展上限、跨越關鍵門檻前須提供明確安全證明，並建議以 cross-entropy / perplexity 作為評估模型能力與可監控性的量化基準之一。",
+      "relevance": "涉及前沿模型能力校準門檻、安全保證與治理設計。",
+      "badge": "AI Assurance"
+    },
+    {
+      "id": "tldr-code-mode-tools",
+      "category": "AI Reliability / Eval",
+      "title": "Code Mode 與 Agent 函式設計：以程式碼取代零散 Tool Calls 並精簡介面",
+      "source": "Gmail · TLDR AI",
+      "date": "2026-11-30",
+      "url": "https://saybackend.com/blog/code-mode-explained/",
+      "summary": "TLDR AI 收錄兩篇代理工程實戰：Code Mode 說明代理直接編寫執行碼如何提升組合彈性，MindRoom 實證為 AI 重新設計工具函式可大幅壓低 token 消耗；另有實驗性 LLM 形式化驗證密碼庫 Verified Garbage。",
+      "relevance": "優化多代理工具呼叫（Tool Harness）可靠度與上下文成本。",
+      "badge": "Agent Harness"
+    },
+    {
+      "id": "aws-s3-default",
+      "category": "Cloud / 基礎設施",
+      "title": "Amazon S3 正式支援將 S3 Intelligent-Tiering 設為儲存桶預設儲存類別",
+      "source": "AWS What's New",
+      "date": "2026-11-29",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-intelligent-tiering-default-storage-class/",
+      "summary": "企業與研究團隊可直接將 Intelligent-Tiering 設為預設類別，免額外檢索費用即自動依存取頻率分層壓低儲存成本。",
+      "relevance": "降低大規模遙感影像、訓練語料與模擬日誌的雲端儲存開銷。",
+      "badge": "AWS Update"
+    },
+    {
+      "id": "diu-swap-deadline",
+      "category": "即將截止提醒",
+      "title": "今日截止 (23:59 EST)：DIU SWAP-USV Sprint 2 (PROJ00721) 海事反制 UAS 挑戰賽",
+      "source": "DIU",
+      "date": "2026-11-30 截止",
+      "url": "https://www.diu.mil/work-with-us/submit-solution/PROJ00721",
+      "summary": "徵求整合無人水面載具、抗雜波感測器與硬殺傷效應器之海上反制 Group 1–3 UAS 方案，要求 MOSA 與 Project AVO 介面相容，單項獎金上限 $40M。",
+      "relevance": "與無人載具自主協同指揮控制（Project AVO）及反制 UAS 任務直接相關。",
+      "badge": "今日截止"
+    },
+    {
+      "id": "darpa-flash-deadline",
+      "category": "即將截止提醒",
+      "title": "今日截止 (17:00 EST)：DARPA FLASH RFI (DARPA-SN-27-17) 系統異質性與形式化抽象",
+      "source": "DARPA IPTO",
+      "date": "2026-11-30 截止",
+      "url": "https://www.darpa.mil/work-with-us/opportunities/darpa-sn-27-17",
+      "summary": "於 11/3 發布之正式資訊徵詢（RFI），徵求結合形式化規格與生成／符號推理自動合成高保證（high-assurance）網宇實體與自主戰術系統的方法。",
+      "relevance": "緊密對應高保證自主系統的形式化合成與韌性驗證。",
+      "badge": "今日截止"
+    }
+  ],
+  "radar_papers": [
+    {
+      "id": "r-acl26-matu",
+      "track": "core",
+      "source_origin": "Top Venue",
+      "venue_name": "ACL 2026",
+      "title": "Every Response Counts: Quantifying Uncertainty of LLM-based Multi-Agent Systems through Tensor Decomposition",
+      "venue": "ACL 2026 (Long Paper)",
+      "date": "2026-07 (2026 Top Venue 精選)",
+      "status": "Peer-reviewed",
+      "tags": [
+        "Multi-Agent System",
+        "AI Reliability"
+      ],
+      "url": "https://aclanthology.org/2026.acl-long.737/",
+      "problem": "現有不確定性量化多針對單輪輸出，無法處理多代理系統（MAS）中多步推理的級聯不確定性、溝通路徑變異與拓撲多樣性。",
+      "method": "提出 MATU 框架，將完整推理軌跡表示為嵌入矩陣，並把多次執行組織為高階張量進行張量分解，藉以分離並量化不同來源的不確定性。",
+      "results": "在多種任務與不同代理溝通拓撲結構下，皆能穩健估計整體不確定性，實現跨架構的通用 UQ 度量。",
+      "limits": "摘要未明列具體計算開銷；依方法特性推論，張量分解成本可能隨代理數量與推理步數增加而上升。",
+      "alignment": "直接對應多代理推理與集體不確定性量化（Multi-Agent UQ）。"
+    },
+    {
+      "id": "r-uai26-kostka",
+      "track": "core",
+      "source_origin": "Top Venue",
+      "venue_name": "UAI 2026",
+      "title": "Controlling Uncertainty and Hallucination Risk in Multi-Agent Fact Verification",
+      "venue": "UAI 2026 (PMLR Vol. 337)",
+      "date": "2026-08 (2026 Top Venue 精選)",
+      "status": "Peer-reviewed",
+      "tags": [
+        "Multi-Agent System",
+        "AI Reliability",
+        "Agent Safety",
+        "CUSP"
+      ],
+      "url": "https://proceedings.mlr.press/v337/kostka26a.html",
+      "problem": "當多代理系統共享相同偏差時，「諂媚式共識」會把相關錯誤偽裝成強烈一致，導致幻覺風險與未校準信心缺乏部署級統計保證。",
+      "method": "提出 Score Deviation penalty 在事證分歧上升時直接下調信心，再以 Learn-Then-Test 校準程序轉為可證明約束預期虛假發現率（FDR）的決策門檻。",
+      "results": "在嚴格 2% 風險預算下，召回率達 71.7%（樸素基線僅 47.4%），顯著降低校準保守度。",
+      "limits": "細節與消融實驗局限需參閱 PMLR v337 pp. 3143–3161 完整論文。",
+      "alignment": "高度貼合 CUSP、多代理幻覺控制與具統計保證之不確定性校準。"
+    },
+    {
+      "id": "r-37888",
+      "track": "core",
+      "source_origin": "arXiv",
+      "venue_name": "",
+      "title": "Localization Is Sufficient for GPS-Denied Aerial Navigation",
+      "venue": "arXiv:2611.37888",
+      "date": "2026-11-30 (Submitted Nov 27)",
+      "status": "Preprint",
+      "tags": [
+        "UAV / ISR",
+        "AI Reliability"
+      ],
+      "url": "https://arxiv.org/abs/2611.37888",
+      "problem": "現有零樣本跨視角視覺定位多仰賴固定航線、慣性里程計（VIO）與即時圖資，缺乏針對無路由、無里程計且參考圖資過時之閉迴路導航理論與實證。",
+      "method": "將問題建模為連續 POMDP 並證明信念收斂速率取決於「地形辨識度」與「參考圖過時程度」兩散度之差；實作上以現成基礎模型描述子加權粒子濾波配合直接目標導向。",
+      "results": "於輕微變動（SwissView）與災後嚴重變動（xBD）基準分別達 0.91 與 0.60 成功率，大幅領先最強 RL 基線（0.76 / 0.36）與 SLAM+A（0.51 / 0.08）。",
+      "limits": "當參考圖過時程度主導誤差邊際時，主動資訊尋求繞飛（active localization detour）在理論與基準測試上皆無法帶來顯著增益。",
+      "alignment": "為 GNSS-denied UAV 導航提供理論收斂界限與抗圖資過時之視覺粒子濾波基線。"
+    },
+    {
+      "id": "r-36564",
+      "track": "core",
+      "source_origin": "Hugging Face",
+      "venue_name": "",
+      "title": "LEAP: Lean as Policy for Verifiable Robot Control",
+      "venue": "arXiv:2611.36564 · HF Papers",
+      "date": "2026-11-30 (Submitted Nov 26)",
+      "status": "Preprint",
+      "tags": [
+        "Robotics",
+        "AI Reliability",
+        "Agent Safety"
+      ],
+      "url": "https://arxiv.org/abs/2611.36564",
+      "problem": "傳統 VLA、Code-as-Policies 與遙操作皆先產出單一動作，必須實際在實體機器人上執行後才發現碰撞、掉落或違反物理限制。",
+      "method": "反轉流程提出 LEAP-Harness：由 LLM 代理先在 Lean 4 撰寫基於物理定律庫的可行動作家族（分離硬約束與軟偏好），選出最佳解後於執行前以精確區間算術與 Lean 核心檢驗。",
+      "results": "在 RoboDojo、RoboCasa365 與 LIBERO-Pro 操作基準驗證事前驗證與重規劃的有效性。",
+      "limits": "驗證保證範圍僅限 Lean 動作家族中所明確陳述之物理與幾何規格。",
+      "alignment": "將形式化定理證明器（Lean 4）直接引入具身代理控制迴路，落實執行前安全保障。"
+    },
+    {
+      "id": "r-37375",
+      "track": "core",
+      "source_origin": "Hugging Face",
+      "venue_name": "",
+      "title": "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model",
+      "venue": "arXiv:2611.37375 · HF Daily Papers",
+      "date": "2026-11-30 (Submitted Nov 27)",
+      "status": "Preprint",
+      "tags": [
+        "AI Reliability",
+        "Robotics"
+      ],
+      "url": "https://arxiv.org/abs/2611.37375",
+      "problem": "現有視覺 System-1 決策模型常因共用詞彙 token 破壞視覺語意、對選項順序敏感，且難以擴展至大規模自然語言動作集並保持機率校準。",
+      "method": "設計 4B/27B 雙規模架構，以共享多模態狀態的獨立分支編碼各選項並透過排序等變注意力比較，後訓練先 SFT 再以無偏梯度估計強化學習直接優化機率校準。",
+      "results": "27B 模型於 GameWorld 達 41.33% 進度（+5.3）、EmbodiedBench-Habitat 達 48.67% 成功率（+1.3），且具備亞秒級延遲、順序不變性與更佳校準度。",
+      "limits": "聚焦於離散自然語言選項集之單步 System-1 決策，連續高精度軌跡控制仍須結合低階控制器。",
+      "alignment": "直接提供多模態代理決策之校準機率輸出與強化學習校準訓練範式。"
+    },
+    {
+      "id": "r-35547",
+      "track": "core",
+      "source_origin": "arXiv",
+      "venue_name": "",
+      "title": "Collective Intelligence or Collective Error? Social-Epistemic Dynamics in Diverse Multi-Agent Societies",
+      "venue": "arXiv:2611.35547",
+      "date": "2026-11-30 (Submitted Nov 26)",
+      "status": "Preprint",
+      "tags": [
+        "Multi-Agent System",
+        "AI Reliability"
+      ],
+      "url": "https://arxiv.org/abs/2611.35547",
+      "problem": "多代理異質群體雖能互補資訊，但也常因過度採信高社會影響力來源而在互動中放大集體錯誤。",
+      "method": "建立社會認知動態分析框架，系統性拆解「證據驅動更新」與「來源地位影響」，橫跨異質 LLM 推理基準與 ALFWorld 序列決策環境控制變因。",
+      "results": "無結構的異質性僅帶來微弱不穩定增益；當影響力與認知能力對齊時準確率大幅提升，反之若低能力者掌握高影響力則會消除良性分歧並導致錯誤累積。",
+      "limits": "實驗設定為受控多代理社會與互動基準，開放真實組織中的權重校準仍待線上驗證。",
+      "alignment": "為多代理協作路由與集體不確定性仲裁（Metacognitive Arbitration）提供實證機制依據。"
+    },
+    {
+      "id": "r-35642",
+      "track": "core",
+      "source_origin": "arXiv",
+      "venue_name": "",
+      "title": "Guardrails Between Agents: Enforcing Rules in a Simulated Society of AI Agents",
+      "venue": "arXiv:2611.35642",
+      "date": "2026-11-30 (Submitted Nov 26)",
+      "status": "Preprint",
+      "tags": [
+        "Agent Safety",
+        "Multi-Agent System"
+      ],
+      "url": "https://arxiv.org/abs/2611.35642",
+      "problem": "當屬於不同組織或立場的多代理系統彼此互動時，任何一方皆無法單方面信賴他方模型內建或單點外掛的安全護欄。",
+      "method": "重建 Emergence World 為 CoordX World 並完成四項預註冊研究，比較「事前拒絕（簽章共享紀錄＋型別規則）」與「事後懲戒／去中心化 vs. 中央託管」。",
+      "results": "在互信缺失且中央主機可能作弊的情境下，唯有置於代理互動邊界、由各方獨立驗證的去中心化共享紀錄能同時阻絕違規行為與冤獄錯判。",
+      "limits": "以最壞情境單一家族模型模擬社會互動，真實 API 經濟環境下的延遲與簽章成本須另行評估。",
+      "alignment": "確立多代理系統互動層護欄（Interaction-Point Guardrails）與可驗證稽核紀錄架構。"
+    },
+    {
+      "id": "r-35081",
+      "track": "trend",
+      "source_origin": "Hugging Face",
+      "venue_name": "",
+      "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
+      "venue": "arXiv:2611.35081 · HF Daily Papers",
+      "date": "2026-11-30 (Submitted Nov 25)",
+      "status": "Preprint",
+      "tags": [
+        "AI 趨勢",
+        "Robotics"
+      ],
+      "url": "https://arxiv.org/abs/2611.35081",
+      "problem": "World-Action Models（WAM）在實車部署時面臨多相機高維上下文、長程動態預測與機載即時推論延遲的矛盾。",
+      "method": "保留細粒度視覺證據並壓縮環視幾何表徵，訓練期聯合預測未來外觀、幾何與語意，部署期僅保留軌跡路徑並以 TrajLoop 動態更新區域條件。",
+      "results": "以約 3.5 萬小時真實駕駛資料訓練，於 NAVSIM v1/v2 分獲 92.5 PDMS 與 91.8 EPDMS（GRPO 後），並於 240 km 市區實測維持 10 Hz 機載規劃。",
+      "limits": "目前專注於車載環視自動駕駛場景，跨載具泛化至空中／海面平台仍待驗證。",
+      "alignment": "掌握具身 World-Action Models 從離線基準走向機載 10 Hz 實時部署的技術趨勢（Track B）。"
+    }
+  ]
+}

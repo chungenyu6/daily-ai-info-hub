@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-29",
+  "version": "v1.1",
+  "cutoff": "2026-11-29 08:58 CST",
+  "subtitle": "已排除 2026-11-28 重複項目（dedup_index.jsonl），僅呈現今日新增增量與明日截止提醒",
+  "status_badge": "降級警示",
+  "status_tone": "amber",
+  "status_html": "<strong>Gmail school</strong> 尚未授權，已標記為 <code>failed</code>；\n          <strong>Gmail personal</strong> 過去 24 小時（週日）無新增 AI 電子報；\n          <strong>Venue Tracker</strong> 使用 <code>2026-11-01</code> 快照（26 個白名單會議）。",
+  "digest_html": "",
+  "bookmark_storage_key": "ai_hub_bookmarks_1129",
+  "briefing_items": [
+    {
+      "id": "oai-comm-1128",
+      "category": "開發者與平台",
+      "title": "OpenAI Community：規格先行的代理確定性執行與認知頻寬落差",
+      "source": "OpenAI Developer Community",
+      "date": "2026-11-28",
+      "url": "https://community.openai.com/t/beyond-task-completion-why-chat-reasoning-depth-and-agentic-execution-are-complementary-not-interchangeable/1422168",
+      "summary": "探討先在對話釐清不確定性並輸出確定性規格，再交由代理實作以保留可追蹤性與失敗復原力。",
+      "relevance": "人機協作與工程規格驗證實務觀察。",
+      "badge": "社群討論"
+    },
+    {
+      "id": "deadline-1130",
+      "category": "明日截止提醒",
+      "title": "明日截止 (11/30)：DARPA FLASH RFI 與 DIU SWAP-USV Sprint 2",
+      "source": "DARPA / DIU",
+      "date": "2026-11-30 截止",
+      "url": "https://govtribe.com/opportunity/federal-contract-opportunity/request-for-information-rfi-formal-learning-and-abstractions-for-system-heterogeneity-flash-darpasn2717",
+      "summary": "高保證網宇實體系統形式化合成（DARPA-SN-27-17）與無人水面載具反制空中威脅徵案（DIU PROJ00721）皆於明日截止。",
+      "relevance": "兩項國防自主系統／高保證徵案最後 24 小時提醒。",
+      "badge": "明日截止"
+    }
+  ],
+  "radar_papers": [
+    {
+      "id": "r-31554",
+      "track": "core",
+      "title": "Agent Recovery Gone Wrong: Measuring Harm Beyond Duplicate Calls",
+      "venue": "alphaXiv:2611.31554v1",
+      "date": "2026-11-23",
+      "status": "Preprint",
+      "tags": [
+        "Agent Safety",
+        "Falsification"
+      ],
+      "url": "https://www.alphaxiv.org/abs/2611.31554v1",
+      "problem": "工具代理於部分執行失敗後進行重試或復原時，往往引發比單純重複呼叫更嚴重的資料刪除與錯寫。",
+      "method": "針對 10 個模型抽樣 200 個候選事件，對比重複呼叫偵測與基於呼叫內容之冪等性（Idempotency）識別。",
+      "results": "加權有害復原率達 24.6%；重複偵測僅覆蓋 41% 總傷害，內容導向識別可攔截半數以上有害寫入。",
+      "limits": "模型自給 ID 在 17 次先導測試中無效，因模型會為同操作換新 ID。",
+      "alignment": "直接強化 Falsification 測試中的失敗復原安全護欄設計。"
+    },
+    {
+      "id": "r-29807",
+      "track": "core",
+      "title": "Blind to What They Can Fix: A Detection Gap in Self-Improving Agents",
+      "venue": "alphaXiv:2611.29807",
+      "date": "2026-11-22",
+      "status": "Preprint",
+      "tags": [
+        "AI Reliability",
+        "Falsification"
+      ],
+      "url": "https://www.alphaxiv.org/abs/2611.29807",
+      "problem": "自我改進代理撰寫的自動化程式在環境變動（OOD）時，究竟是「不會修」還是「根本沒發現自己壞掉」。",
+      "method": "在 5 個任務領域、最多 7 個作者模型下，對比程式內建檢查、受命編寫的檢查與常態軌跡監控器。",
+      "results": "程式內建檢查在 4 個領域對 50%+ 的環境變動故障保持沉默；但只要被強制呼叫，同一代理通常能順利修復。",
+      "limits": "聚焦無語言模型逐步介入的自動化程式與遊戲環境。",
+      "alignment": "點出自我修復代理必須獨立評估「異常偵測率」而非僅看任務分數。"
+    },
+    {
+      "id": "r-34675",
+      "track": "core",
+      "title": "RoboEvo²: Recursive Robot Self-Improvement via Harness-Policy Co-Evolution",
+      "venue": "alphaXiv:2611.34675",
+      "date": "2026-11-25",
+      "status": "Preprint",
+      "tags": [
+        "Robotics / Control",
+        "Adaptive Routing"
+      ],
+      "url": "https://www.alphaxiv.org/abs/2611.34675",
+      "problem": "具身控制策略在場景變動時易失效，僅靠外部推理代理修復會帶來高昂 API 延遲與成本。",
+      "method": "結合 Policy-to-Harness（Code / Code+ICL / Code+Policy 三路修復）與 Harness-to-Policy（反事實偏好蒸餾 + EWC）。",
+      "results": "LIBERO-PRO 混合成功率 30.4% → 90.5%、API 成本降 77%（$430.63 → $98.92），並於 Unitree G1-D 達 95.0%。",
+      "limits": "起始仍依賴示範微調策略，非完全零示範啟動。",
+      "alignment": "示範如何透過失敗反事實配對實現低成本控制路由演化。"
+    },
+    {
+      "id": "r-32606",
+      "track": "trend",
+      "title": "Emergence on an Equal-Budget Ladder in Multi-Agent LLM Systems",
+      "venue": "alphaXiv:2611.32606",
+      "date": "2026-11-25",
+      "status": "Preprint",
+      "tags": [
+        "AI 趨勢",
+        "Multi-Agent System"
+      ],
+      "url": "https://www.alphaxiv.org/abs/2611.32606",
+      "problem": "多代理系統能否在無教師模型與人類標籤下，以等算力約束實現跨世代遞迴自我改進。",
+      "method": "提出 Recursive Collective Intelligence (RCI) 階梯，以模擬器／協定自動閘門篩選世代釋出。",
+      "results": "於 PlanBench、HiddenBench 與 Hanabi 連續 4–6 代擊敗前代，並降低 HiddenBench 所需代理預算（13.9 → 7.9）。",
+      "limits": "部分訓練選集重用帶來樂觀估計，已於論文附註揭露。",
+      "alignment": "代表 Recursive Self-Improvement 與多代理集體演化之主流前沿趨勢。"
+    }
+  ],
+  "coverage_summary_override": {
+    "total": 36,
+    "success_results": 4,
+    "success_empty": 32,
+    "failed": 1,
+    "failed_label": "failed · Gmail school (1)"
+  }
+}

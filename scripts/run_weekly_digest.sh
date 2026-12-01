@@ -21,11 +21,10 @@ fi
   echo "[$(date -Iseconds)] Starting daily-ai-info-hub weekly synthesis ($WEEK_ID, model=${AGY_MODEL:-default})..."
   cd "$REPO_DIR"
 
-  "$HOME/.local/bin/agy" -p \
-    "Read AGENTS.md, config/AOS.md, config/WEEKLY_REVIEW.md, config/RESEARCH_PROFILE.md, and the past 7 days of runs/*/briefing.md and runs/*/daily_ai_info_hub.html. Fan out per-day summarization across parallel workers (invoke_subagent or scripts/run_workers_batch.py), then synthesize this week's highlights per config/WEEKLY_REVIEW.md (including source_breakdown and venue_breakdown) and write runs/weekly-$WEEK_ID/weekly_digest.md and runs/weekly-$WEEK_ID/weekly_digest.json (strictly sanitized, Traditional Chinese)." \
+  python3 "$REPO_DIR/scripts/run_scheduled_agy.py" \
     "${MODEL_ARGS[@]}" \
-    --dangerously-skip-permissions \
-    --print-timeout 900s
+    --timeout 900s \
+    --prompt "Read AGENTS.md, config/AOS.md, config/WEEKLY_REVIEW.md, config/RESEARCH_PROFILE.md, and the past 7 days of runs/*/briefing.md and runs/*/daily_ai_info_hub.html. Fan out per-day summarization across parallel workers (invoke_subagent or scripts/run_workers_batch.py), then synthesize this week's highlights per config/WEEKLY_REVIEW.md (including source_breakdown and venue_breakdown) and write runs/weekly-$WEEK_ID/weekly_digest.md and runs/weekly-$WEEK_ID/weekly_digest.json (strictly sanitized, Traditional Chinese)."
 
   python3 "$REPO_DIR/scripts/check_health.py"
   python3 "$REPO_DIR/scripts/build_portal.py"

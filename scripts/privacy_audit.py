@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PUBLIC_PII_PATTERNS = {
     "personal_email": re.compile(r"[A-Za-z0-9._%+-]+@gmail\.com", re.I),
-    "gmail_private_url": re.compile(r"mail\.google\.com|authuser=", re.I),
+    "gmail_private_url": re.compile(r"mail\.google\.com/(?!mail/u/0/?(?:[\"'<\s]|$))|authuser=", re.I),
     "newsletter_tracking_token": re.compile(
         r"tldrnewsletter\.com/unsubscribe|refer\.tldr\.tech|beehiiv\.com/unsubscribe|"
         r"statementdog\.com/ahoy/messages|hub\.sparklp\.co",

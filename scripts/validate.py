@@ -5,6 +5,7 @@ import os
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_daily_dashboard import validate_no_paper_in_briefing  # noqa: E402
 from privacy_audit import run_audit  # noqa: E402
 
 root = Path(__file__).resolve().parent.parent
@@ -43,6 +44,21 @@ for cov in sorted(root.glob("runs/*/coverage.csv")):
     assert len({r["source"] for r in rows}) == len(rows), f"Duplicate source in {cov}"
     assert all(r["status"] in {"success_results", "success_empty", "failed", "not_queried"} for r in rows), f"Invalid status in {cov}"
     assert all(r["query"] for r in rows if r["status"].startswith("success")), f"Missing query on success row in {cov}"
+
+sources_cfg = json.loads((root / "config/SOURCES.yaml").read_text(encoding="utf-8"))
+expected_sources = (
+    [a["name"] for a in sources_cfg.get("gmail", {}).get("accounts", []) if a.get("name")]
+    + sources_cfg.get("official", {}).get("sources", [])
+    + sources_cfg.get("academic", {}).get("core", [])
+    + sources_cfg.get("academic", {}).get("auxiliary", [])
+)
+source_urls = sources_cfg.get("source_urls", {})
+missing_urls = [s for s in expected_sources if not str(source_urls.get(s, "")).startswith("https://")]
+assert not missing_urls, f"Missing canonical https source_urls in config/SOURCES.yaml: {missing_urls}"
+
+for rd_path in sorted(root.glob("runs/????-??-??/run_data.json")):
+    rd_obj = json.loads(rd_path.read_text(encoding="utf-8"))
+    validate_no_paper_in_briefing(rd_obj.get("briefing_items", []), rd_path.parent.name)
 
 alerts_path = root / "state/system_alerts.json"
 if alerts_path.is_file():

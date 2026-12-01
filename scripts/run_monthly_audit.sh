@@ -24,11 +24,10 @@ fi
   mkdir -p "$REPO_DIR/runs/monthly-$MONTH"
   python3 "$REPO_DIR/scripts/privacy_audit.py" --markdown --out "$REPO_DIR/runs/monthly-$MONTH/privacy_audit.md"
 
-  "$HOME/.local/bin/agy" -p \
-    "Read AGENTS.md, config/AOS.md, config/MONTHLY_REVIEW.md, config/*, state/dedup_index.jsonl, runs/monthly-$MONTH/privacy_audit.md, and all runs/*/briefing.md and runs/*/coverage.csv from the past month. Fan out weekly log summarization across parallel workers (invoke_subagent or scripts/run_workers_batch.py), then generate the Traditional Chinese monthly review report under runs/monthly-$MONTH/ (including the privacy double-check summary) without modifying config/ files." \
+  python3 "$REPO_DIR/scripts/run_scheduled_agy.py" \
     "${MODEL_ARGS[@]}" \
-    --dangerously-skip-permissions \
-    --print-timeout 900s
+    --timeout 900s \
+    --prompt "Read AGENTS.md, config/AOS.md, config/MONTHLY_REVIEW.md, config/*, state/dedup_index.jsonl, runs/monthly-$MONTH/privacy_audit.md, and all runs/*/briefing.md and runs/*/coverage.csv from the past month. Fan out weekly log summarization across parallel workers (invoke_subagent or scripts/run_workers_batch.py), then generate the Traditional Chinese monthly review report under runs/monthly-$MONTH/ (including the privacy double-check summary) without modifying config/ files."
 
   python3 "$REPO_DIR/scripts/check_health.py"
   python3 "$REPO_DIR/scripts/build_portal.py"

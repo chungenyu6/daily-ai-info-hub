@@ -21,11 +21,14 @@ fi
   echo "[$(date -Iseconds)] Starting daily-ai-info-hub daily run (model=${AGY_MODEL:-default})..."
   cd "$REPO_DIR"
 
-  "$HOME/.local/bin/agy" -p \
-    "Read AGENTS.md, config/AOS.md, config/*, and state/dedup_index.jsonl. Follow AGENTS.md + config/AOS.md: fan out ALL mechanical reading/extraction tasks (Gmail newsletters, 22 official blogs/sites, preprints, and 1-2 relevant 2026/2027 Top Venue papers) across 4+ parallel workers (using invoke_subagent or scripts/run_workers_batch.py which auto-cleans ephemeral sessions), record source_origin + venue_name on every paper, and produce runs/$TODAY/{daily_ai_info_hub.html,briefing.md,coverage.csv,audit.md} plus update state/dedup_index.jsonl." \
+  python3 "$REPO_DIR/scripts/run_scheduled_agy.py" \
     "${MODEL_ARGS[@]}" \
-    --dangerously-skip-permissions \
-    --print-timeout 900s
+    --timeout 900s \
+    --prompt "Read AGENTS.md, config/AOS.md, config/*, and state/dedup_index.jsonl. Follow AGENTS.md + config/AOS.md: fan out ALL mechanical reading/extraction tasks (Gmail newsletters, 22 official blogs/sites, preprints, and 1-2 relevant 2026/2027 Top Venue papers) across 4+ parallel workers (using invoke_subagent or scripts/run_workers_batch.py), keep papers ONLY in radar_papers (NEVER in briefing_items), record source_origin + venue_name on every paper, write runs/$TODAY/{run_data.json,briefing.md,coverage.csv,audit.md} plus update state/dedup_index.jsonl, and run python3 scripts/build_daily_dashboard.py --date $TODAY to generate runs/$TODAY/daily_ai_info_hub.html."
+
+  if [[ -f "$REPO_DIR/runs/$TODAY/run_data.json" ]]; then
+    python3 "$REPO_DIR/scripts/build_daily_dashboard.py" --date "$TODAY"
+  fi
 
   python3 "$REPO_DIR/scripts/check_health.py"
   python3 "$REPO_DIR/scripts/build_portal.py"

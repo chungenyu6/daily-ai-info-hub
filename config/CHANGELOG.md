@@ -1,5 +1,6 @@
 # CHANGELOG
 
+- **v1.6 (2026-12-01)**：新增 `scripts/build_daily_dashboard.py` 程式化日報 HTML 生成器（讀取 `runs/YYYY-MM-DD/run_data.json` 與 `coverage.csv`，固定版型以免缺表）、嚴格消除 `今日增量總覽` 與 `Research Radar` 論文重疊、為 `Research Radar` 卡片加入雙向同步 `☆ 收藏` 按鈕、在 `config/SOURCES.yaml` (`source_urls`) 固定全 36 項來源超連結並顯示於覆蓋稽核明細表；新增 `scripts/run_scheduled_agy.py` 自動清理每日／每週／每月排程產生的 Orchestrator 與子代理 Session。
 - **v1.5 (2026-11-30)**：新增通用並行 Worker 機制（`scripts/run_worker.sh`、`scripts/run_workers_batch.py`）支援官網部落格、Preprints、Top Venues 與週／月報前處理批量平行執行；`scripts/resolve_model.py` 以 `gemini-4-hydrogen-high` 為主協調者、輕量 Gemini（`3.8-flash` / `4-hydrogen-low`）為 Worker 並動態偵測可用模型；所有 CLI Worker 預設自動清理暫時 Session 以免污染 CLI Project 清單。
 - **v1.4 (2026-11-30)**：納入 2026/2027 Top Venue 跨期選輯與來源組成統計。
 
