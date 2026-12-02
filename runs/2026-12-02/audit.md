@@ -1,0 +1,18 @@
+# Live Execution Coverage Audit (`daily-ai-info-hub` v1.4 / AOS v1.5)
+- **Status**: `DEGRADED_34_OF_36` (34/36 active registry units queried successfully; `IEEE Xplore` and `ACM DL` auxiliary portals marked `failed` due to anti-bot/403 blocking; `Gmail personal` OAuth live and verified; 5 parallel worker subagents executed).
+- **Execution Timestamp (Actual Cutoff)**: `2026-12-02T08:00:06-06:00` (`2026-12-02T14:00:06+00:00` UTC).
+- **Configuration Read**: `AGENTS.md` (`v1.4`), `config/AOS.md` (`v1.5`), `config/SOURCES.yaml`, `config/RESEARCH_PROFILE.md`, `config/venues.json`, `state/dedup_index.jsonl` (30 prior records).
+- **Venue Tracker Status**: Live check of `https://github.com/chungenyu6/venue-tracker/blob/main/conference_tracker.md` succeeded (`HTTP 200` on retry and raw endpoint), confirming `Last updated: 2026-11-01` matches local `config/venues.json` (26 whitelisted venues).
+- **Gmail Personal Connector**:
+  - Authenticated via `google-workspace` MCP (`gmail.readonly` OAuth token stored locally outside repo).
+  - 31 messages matched (`newer_than:1d -in:spam -in:trash -from:linkedin.com`); 22 non-AI personal/legal/travel/job/survey emails strictly filtered out; extracted 9 relevant tech/AI/finance newsletters (`TLDR Founders`, `TLDR Marketing`, `TLDR`, `Latent Space AINews`, `財報狗`, `Turing Post`, `Kaggle`, `Marktechpost AI`, `TLDR AI`) and 10 embedded paper/model links using sanitized public web URLs only.
+- **Query Execution Breakdown (36 Registry Units)**:
+  - `success_results`: 25 (Gmail personal 1, Official Defense/Gov 6, Official Tech/Cloud 7, Academic Core 6, Auxiliary 5)
+  - `success_empty`: 9 (Official Defense/Gov 7, Official Tech/Cloud 2)
+  - `failed`: 2 (`IEEE Xplore` HTTP 418 anti-bot block; `ACM DL` HTTP 403 Forbidden with no verifiable `dl.acm.org` paper pages returned via search)
+  - `not_queried`: 0
+  - **Query Execution Rate**: `34/36` (`94.4%`).
+- **Deduplication & Radar Accounting**:
+  - Prior records in `state/dedup_index.jsonl`: 30
+  - New papers added to `state/dedup_index.jsonl`: 8 (`ICML2026:v306-yan26u`, `EMNLP2026:2026.emnlp-main.830`, `arXiv:2612.01021`, `arXiv:2612.02047`, `alphaXiv:2612.01473`, `arXiv:2612.01881`, `HF:2612.02442`, `alphaXiv:2611.41862`), bringing total to 38 records.
+  - Cross-source & multi-day duplicates excluded: `2026-12-01` items re-circulated in newsletters (`Dario Amodei` pacing part 2, `OpenAI` People Control, `AWS Project C2`, `NVIDIA Kyber Galaxy / GeoNeMo / OpenShell`, `Ai2 Olmicro`, `Mistral Multimodal Embed`, `廣達法說`, `Anthropic formal-math / CIRG`, `DARPA Albatross`, `ARL-TR-10499`, `NIST SP 2400-801`) and all 30 prior `dedup_index.jsonl` papers (`CVPR2026:bearing-uav-2603.22153`, `EMNLP2026:2026.emnlp-main.76`, `ACL2026:2026.acl-long.737`, `UAI2026:v337-kostka26a`, etc.).

@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>daily-ai-info-hub v1.4 (AOS v1.5) · 2026-12-02 每日增量儀表板</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans TC', sans-serif; background: #f8fafc; color: #0f172a; }
+    .tab-btn-active { background: #0f172a; color: #ffffff; }
+    .tab-btn-idle { background: #ffffff; color: #475569; }
+    .tab-btn-idle:hover { background: #f1f5f9; color: #0f172a; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <a href="../../index.html" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+            ← 返回總覽主頁
+          </a>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+            v1.4 (AOS v1.5) · Local &amp; GitHub Pages
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-500/20 text-sky-300 border border-sky-500/30">
+            2026-12-02 每日增量 (Delta)
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
+            Cutoff: 2026-12-02 08:00 CST
+          </span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">daily-ai-info-hub 每日情報儀表板</h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">已排除既有重複項目，彙整個人 Gmail 電子報、re:Invent / GTC D.C. 次波增量、防務自主系統與雙軌研究雷達（34/36 成功；2 項輔助學術庫受阻）</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
+          <div class="text-[11px] text-slate-400">來源查詢率</div>
+          <div class="text-lg font-bold text-emerald-400">34 / 36</div>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
+          <div class="text-[11px] text-slate-400">今日非論文增量</div>
+          <div class="text-lg font-bold text-white">23</div>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
+          <div class="text-[11px] text-slate-400">新增論文雷達</div>
+          <div class="text-lg font-bold text-sky-400">8</div>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
+          <div class="text-[11px] text-slate-400">已收藏</div>
+          <div class="text-lg font-bold text-amber-400" id="kpiSavedCount">0</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-amber-50 border-b border-amber-200 text-amber-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+      <div class="flex items-start sm:items-center gap-2">
+        <span class="shrink-0 px-2 py-0.5 rounded font-semibold bg-amber-200 text-amber-950">部分降級</span>
+        <span><strong>Gmail personal</strong>、22 項官網與 6 項核心學術來源皆已完成查詢（<code>34/36</code> 正常）；輔助資料庫 <strong>IEEE Xplore</strong>（HTTP 418 反爬蟲）與 <strong>ACM DL</strong>（HTTP 403 封鎖）無法取得可驗證論文頁面，已如實標記為 <code>failed</code>；<strong>Venue Tracker</strong> 已即時驗證 <code>conference_tracker.md</code>（<code>2026-11-01</code> 版本，與本地 <code>config/venues.json</code> 26 個頂會完全一致）。</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap gap-2" role="tablist">
+      <button type="button" data-tab="briefing" class="tab-btn tab-btn-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">
+        今日增量總覽 (23)
+      </button>
+      <button type="button" data-tab="radar" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200">
+        Research Radar 雙軌 (8)
+      </button>
+      <button type="button" data-tab="coverage" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200">
+        來源覆蓋與跨日趨勢 (36)
+      </button>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+    <section id="tab-briefing" class="space-y-5">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm">
+        <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-2">今日核心增量（Daily Digest）· 2026-12-02 Delta</h2>
+        <p class="text-sm text-slate-700 leading-relaxed">本輪透過 5 路並行 Worker 完成 <strong>36</strong> 項來源稽核（<code>34/36</code> 查詢成功、<code>2</code> 項輔助資料庫受反爬蟲阻擋）：(1) <strong>防務與實體 AI 安全</strong>：<a href="https://arl.devcom.army.mil/news/army-research-helps-enable-scalable-lower-cost-drone-production/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">ARL 低成本 UAS 航電套件</a>使成本減半；<a href="https://www.baseoperations.com/article/afwerx-tacfi-counter-suas-analytics" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">AFRL/AFWERX</a> 核定 200 萬美元 TACFI 反小型無人機多源融合 AI 計畫；<a href="https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">NVIDIA IGX Thor</a> 取得 TÜV IEC 61508 安全認證並推出 <a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">GR00T 2 / Alpamayo 2 Edge</a>。(2) <strong>可靠度與代理安全防護</strong>：<a href="https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Google Antigravity</a> 推出防幻覺 Citation Checker；<a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">AWS Greenlight</a> 以確定性自動推理實作外部護欄，結合 <a href="https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">AWS Continuum / WAF MCP-A2A 防護</a>與 <a href="https://openai.com/index/openai-aws-reinvent-2026" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">OpenAI Daybreak Cyber</a> 進駐 Bedrock。(3) <strong>開放模型與雲端基建</strong>：Amazon 發表開放權重 <a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Ergo 1.1T-A55B</a> 與 Trainium3SR；NVIDIA 推出 <a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Nemotron 4</a> 家族且 <a href="https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">EC2 P7-VeraRubin</a> 正式 GA；Google DeepMind 釋出單卡生物模型 <a href="https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">CellGemma</a>。(4) <strong>雙軌研究雷達與截止提醒</strong>：Top Venue 納入 <a href="https://proceedings.mlr.press/v306/yan26u.html" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">ICML 2026 SPUR</a>（UAV 尺度分區不確定性校正）與 <a href="https://aclanthology.org/2026.emnlp-main.830/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">EMNLP 2026 Conformal Social Choice</a>（多代理辯論共識風險閘門），搭配 6 篇 Preprints；7 日內截止持續鎖定 12/07 <a href="https://www.diu.mil/work-with-us/submit-solution/PROJ00725" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">DIU Gauntlet II</a> 與 <a href="https://www.darpa.mil/work-with-us/opportunities/darpa-ps-26-138" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">DARPA IMR</a>。</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5" id="categoryFilters">
+            <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
+            <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
+            <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
+            <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
+            <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
+            <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="briefingSearch" type="search" placeholder="搜尋關鍵字..." class="w-full md:w-56 px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900" />
+            <button id="btnToggleSavedOnly" type="button" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">僅看已收藏</button>
+          </div>
+        </div>
+        <div class="text-xs text-slate-500">顯示 <span id="briefingMatchCount" class="font-semibold text-slate-800">0</span> 筆非論文情報增量（學術論文請見 Research Radar 分頁）</div>
+      </div>
+
+      <div id="briefingCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <section id="tab-radar" class="hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Research Radar · 2026-12-02 雙軌新增論文</h2>
+          <p class="text-xs text-slate-500">集中呈現 Preprints 與 2026/2027 Top Venue 論文，支援雙軌篩選、領域標籤與個人收藏同步。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-lg border border-slate-300 bg-slate-50 p-0.5" id="radarTrackFilters">
+            <button type="button" data-rtrack="all" class="rtrack-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white">雙軌全部</button>
+            <button type="button" data-rtrack="core" class="rtrack-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-white">個人研究相關</button>
+            <button type="button" data-rtrack="trend" class="rtrack-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-white">整體 AI 趨勢</button>
+          </div>
+          <select id="radarTagFilter" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-700">
+            <option value="all">全部領域標籤</option>
+            <option value="UAV / ISR">UAV / ISR</option>
+            <option value="Edge AI">Edge AI</option>
+            <option value="AI Reliability">AI Reliability</option>
+            <option value="Multi-Agent System">Multi-Agent System</option>
+            <option value="Agent Safety">Agent Safety</option>
+            <option value="Robotics">Robotics</option>
+            <option value="Simulation Eval">Simulation Eval</option>
+            <option value="Remote Sensing">Remote Sensing</option>
+            <option value="Uncertainty">Uncertainty</option>
+            <option value="Adaptive Routing">Adaptive Routing</option>
+            <option value="Metacognition">Metacognition</option>
+            <option value="Falsification">Falsification</option>
+            <option value="AI 趨勢">AI 趨勢</option>
+          </select>
+          <button id="btnToggleRadarSavedOnly" type="button" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">僅看已收藏</button>
+        </div>
+      </div>
+      <div id="radarOriginStats" class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm flex flex-wrap items-center gap-2 text-xs"></div>
+      <div id="radarCards" class="space-y-4"></div>
+    </section>
+
+    <section id="tab-coverage" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">2026-12-02 來源查詢狀態 (36 項)</h3>
+          <div class="relative h-72"><canvas id="chartCoverageStatus"></canvas></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">跨日情報與論文趨勢 (5 日)</h3>
+          <div class="relative h-72"><canvas id="chartMultiDayTrend"></canvas></div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">完整來源覆蓋與超連結明細表 (36 項)</h3>
+            <p class="text-xs text-slate-500">所有來源皆附帶 <code>config/SOURCES.yaml</code> 固定官方網址超連結，點擊即可開啟實際檢索頁面查核。</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="coverageStatusFilter" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
+              <option value="all">全部狀態 (36)</option>
+              <option value="success_results">success_results (25)</option>
+              <option value="success_empty">success_empty (9)</option>
+              <option value="failed">failed (2)</option>
+              
+            </select>
+            <input id="coverageSearch" type="search" placeholder="搜尋來源名稱或查詢詞..." class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg" />
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 bg-slate-50">
+                <th class="py-2 px-3 font-semibold">來源 (Source)</th>
+                <th class="py-2 px-3 font-semibold">狀態</th>
+                <th class="py-2 px-3 font-semibold">時間窗</th>
+                <th class="py-2 px-3 font-semibold">查詢式 / 備註</th>
+              </tr>
+            </thead>
+            <tbody id="coverageTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const BRIEFING_ITEMS = [
+  {
+    "id": "arl-scalable-drone-avionics",
+    "category": "UAV / Defense AI",
+    "title": "DEVCOM ARL 研發低成本可擴展無人機航電套件，將航電成本減半並轉入量產基線",
+    "source": "ARL",
+    "date": "2026-12-01",
+    "url": "https://arl.devcom.army.mil/news/army-research-helps-enable-scalable-lower-cost-drone-production/",
+    "summary": "美國陸軍研究實驗室（ARL）於 AVAV 計畫攜手 Griffon Aerospace 開發低成本適航航電套件，降低 50% 成本同時強化飛控、導航、通訊與酬載管理，已於 MQM-170C Outlaw 驗證並轉入量產基線。",
+    "relevance": "強化可消耗型自主 UAS 的機載飛控與導航任務管理硬體擴展性。",
+    "badge": "UAS Avionics"
+  },
+  {
+    "id": "afwerx-tacfi-csuas",
+    "category": "UAV / Defense AI",
+    "title": "AFRL / AFWERX 核定最高 200 萬美元 TACFI 合約推動反小型無人機（C-sUAS）AI 多源融合分析",
+    "source": "AFRL / AFWERX",
+    "date": "2026-12-01",
+    "url": "https://www.baseoperations.com/article/afwerx-tacfi-counter-suas-analytics",
+    "summary": "Base Operations 獲 AFWERX TACFI 支持，融合政府感測器目擊情資與 OSINT 建構亞英里級風險評分、異常偵測與基地活動模式（pattern-of-life）平台，將於選定空軍基地展開實測。",
+    "relevance": "直接對應多源感測器與開源情資融合（Sensor Fusion）、異常偵測及 C-sUAS ISR/C2 分析。",
+    "badge": "C-sUAS / Sensor Fusion"
+  },
+  {
+    "id": "shieldai-xbat-naval",
+    "category": "UAV / Defense AI",
+    "title": "Shield AI 闡述分散式海上自主空中戰力：以 X-BAT 等 VTOL 無人機紓解航艦部署壓力",
+    "source": "Shield AI",
+    "date": "2026-11-30",
+    "url": "https://www.realcleardefense.com/us-navy/articles/fewer-aircraft-carrier-extensions-starts-with-more-airpower-options-2026-11-30",
+    "summary": "Shield AI 海軍任務主管撰文指出美軍航艦部署延長損耗戰備，主張於兩棲突擊艦等替代甲板部署不依賴跑道的 X-BAT AI 駕駛垂直起降（VTOL）自主無人作戰系統。",
+    "relevance": "追蹤無跑道限制之艦載 AI 自主 VTOL 無人戰機於分散式作戰之運用構想。",
+    "badge": "Autonomy / UAS"
+  },
+  {
+    "id": "nvidia-igx-thor-physical-ai",
+    "category": "UAV / Defense AI",
+    "title": "NVIDIA IGX Thor 取得 TÜV IEC 61508 安全認證，同步推出 GR00T 2 與 Alpamayo 2 Edge",
+    "source": "NVIDIA GTC D.C.",
+    "date": "2026-12-02",
+    "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+    "summary": "NVIDIA 宣布工業邊緣 SoC IGX Thor 通過 TÜV Rheinland IEC 61508 功能安全認證並整合 Halos 安全平台，同時發表人形機器人開放模型、世界動作模型 GR00T 2 與工業自駕模型 Alpamayo 2 Edge。",
+    "relevance": "切合邊緣實體 AI 硬體功能安全認證（AI Assurance）與機器人世界動作模型部署。",
+    "badge": "Edge Safety / Physical AI"
+  },
+  {
+    "id": "deepmind-antigravity-citation-checker",
+    "category": "AI Reliability / Eval",
+    "title": "Google Antigravity 推出科學文獻 Dataset Curator 與 Citation Checker 強化溯源防幻覺",
+    "source": "Google DeepMind",
+    "date": "2026-12-01",
+    "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+    "summary": "Google Antigravity 科學文獻外掛新增 Dataset Curator（跨 PDF／圖表自動萃取可溯源數據）與 Citation Checker（比對資料庫並查核引用內文是否邏輯支持論點），主動揪出幻覺引用與不實歸因。",
+    "relevance": "直接對應研究代理人的實證歸因（Groundedness）與幻覺引用自動化稽核。",
+    "badge": "Anti-Hallucination"
+  },
+  {
+    "id": "aws-greenlight-cloudwatch-omni",
+    "category": "AI Reliability / Eval",
+    "title": "AWS 發表確定性自動推理護欄 AWS Greenlight 與代理回歸測試 CloudWatch Omni",
+    "source": "AWS re:Invent",
+    "date": "2026-12-01",
+    "url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/",
+    "summary": "AWS Greenlight（Preview）將企業安全政策編譯為獨立於模型之外的確定性數學規則以阻斷越權；同步推出 CloudWatch Omni 自動化代理回歸測試與 Bedrock 智慧路由（支援 Shadow mode）。",
+    "relevance": "以形式化／確定性外部驗證取代單靠提示詞的安全護欄，提升多步代理執行保證。",
+    "badge": "Formal Guardrails"
+  },
+  {
+    "id": "openai-aws-daybreak-continuum",
+    "category": "AI Reliability / Eval",
+    "title": "OpenAI Daybreak Cyber 進駐 Bedrock；AWS 擴展 Continuum 跨雲代理盤點與 WAF MCP 防護",
+    "source": "OpenAI / AWS",
+    "date": "2026-12-01",
+    "url": "https://openai.com/index/openai-aws-reinvent-2026",
+    "summary": "OpenAI 將 Daybreak Red/Blue（GPT-6 Cyber/Sol/Luna）資安模型導入 Amazon Bedrock 並串接 AWS Continuum 沙盒漏洞驗證；AWS 同步 GA AWS Assurance 並擴展 Continuum 跨雲盤點未註冊 AI 代理及 WAF MCP/A2A 規則。",
+    "relevance": "建立企業級紅隊漏洞驗證閉環、跨雲影代理治理與 MCP/A2A 邊界防護。",
+    "badge": "Agent Security"
+  },
+  {
+    "id": "aa-safety-github-multimodel-bel0",
+    "category": "AI Reliability / Eval",
+    "title": "模型安全基準與架構對照：AA 安全指數揭開源對抗落差、GitHub 多模型審查與 Bel-0 加密推論",
+    "source": "Gmail · AINews & TLDR AI",
+    "date": "2026-12-02",
+    "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+    "summary": "Artificial Analysis 安全指數顯示 Anthropic/Google 包辦前五且多數開放權重模型較易受對抗攻擊；GitHub Copilot 重構為異質多模型平行審查消除盲點；Belfort Bel-0 預覽全程於加密資料執行 Llama 3.1 8B 推論；AI Futures 評論呼籲以研發暫停期取代脆弱的 safety-case 論證。",
+    "relevance": "匯集多模型異質交叉審查、對抗魯棒性量化比較與隱私保護加密推論實踐。",
+    "badge": "Safety & Robustness"
+  },
+  {
+    "id": "kaggle-generalist-gaming-agents",
+    "category": "AI Reliability / Eval",
+    "title": "Kaggle 啟動 Generalist Gaming Agents 競賽：無暫停即時環境挑戰 32 款跨類型遊戲",
+    "source": "Gmail · Kaggle",
+    "date": "2026-12-01",
+    "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/overview",
+    "summary": "Kaggle 推出總獎金 5 萬美元競賽（報名至 2027-02-22 截止），要求單一離線代理在不暫停等待思考的即時環境下玩轉 10 種類型共 32 款遊戲，考驗快速反應與長程規劃平衡。",
+    "relevance": "提供評估即時控制延遲、泛化與多任務決策穩定度的新基準。",
+    "badge": "Realtime Benchmark"
+  },
+  {
+    "id": "amazon-ergo-nvidia-nemotron4",
+    "category": "企業與產品",
+    "title": "開放權重雙箭頭：Amazon Ergo 1.1T-A55B（1M Context）與 NVIDIA Nemotron 4 / 3.5 Decision",
+    "source": "AWS / NVIDIA",
+    "date": "2026-12-01",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
+    "summary": "Amazon 發表首款大型開放權重 MoE 模型 Ergo（1.1T 總參數／55B 啟用、DeepSWE 74.2%、Bedrock $1/$3）；NVIDIA 推出企業長時程代理模型家族 Nemotron 4（2027 初推 Super）及 12 月中旬先行的 8B 路由模型 Nemotron 3.5 Decision。",
+    "relevance": "強化可自架之高性價比代理模型基線與輕量 8B 多代理自適應路由選擇。",
+    "badge": "Open Frontier Models"
+  },
+  {
+    "id": "openai-bedrock-codex-cloud",
+    "category": "企業與產品",
+    "title": "Bedrock Managed Agents for OpenAI 上線；Codex Cloud 新增瀏覽器、SSH 與 HIPAA 支援",
+    "source": "OpenAI / Gmail AINews",
+    "date": "2026-12-02",
+    "url": "https://x.com/OpenAIDevs/status/2127535412822659537",
+    "summary": "AWS 推出 Amazon Bedrock Managed Agents for OpenAI（Preview）支援長上下文任務與 Astra/Codex 整合；Codex Cloud 配備完整瀏覽器與桌面環境、OIDC/Tailscale/HIPAA 合規且連線中位數降至 1.52 秒；舊版 Agent Builder 正式退場導向 Agents SDK。",
+    "relevance": "加速雲端長程編碼代理的企業合規、安全憑證與沙盒環境標準化。",
+    "badge": "Agent Platform"
+  },
+  {
+    "id": "deepmind-cellgemma-hadwiger-agy",
+    "category": "企業與產品",
+    "title": "Google 動態：CellGemma 單卡生物模型、Gemini 4 證明 3D Hadwiger 猜想與 AGY 條款更新",
+    "source": "Google DeepMind / Gmail AINews",
+    "date": "2026-12-02",
+    "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+    "summary": "CellGemma（Gemma 4 E4B）於單張 GPU 運行並於濕實驗成功逆轉 CAR-T 抗藥性；Gemini 4 求解器將 3D Hadwiger 上界降至 8 並完成 Lean 驗證；Google 亦澄清允許外部代理呼叫 Antigravity harness 並調整 Gemini 4 Neon / 配額陣容。",
+    "relevance": "涵蓋單機科學模擬模型、AI 形式化定理證明與 Antigravity 多代理調用合規性。",
+    "badge": "Google AI Ecosystem"
+  },
+  {
+    "id": "palantir-fis-grokbuild-zapier",
+    "category": "企業與產品",
+    "title": "企業應用動態：Palantir×FIS 五年 AIP 合約、Cursor 更名 Grok Build、Zapier HITL 與 Projections",
+    "source": "Palantir / Gmail TLDR",
+    "date": "2026-12-02",
+    "url": "https://www.businesswire.com/news/home/20261201012531/en/Palantir-and-FIS-Transform-Pharmaceutical-Manufacturing-with-AI-Powered-Intelligence",
+    "summary": "Palantir 與義大利藥廠 FIS 簽五年 Foundry/AIP 資料主權生產優化協議；Cursor 更名 Grok Build 並整合 SpaceX 終端機；Zapier 測試可人類審批暫停的 Agent-Built Zaps；GitHub Next 推結構化差異視覺化原型 Projections。",
+    "relevance": "反映工業級資料主權 AI 部署、IDE 生態重整與人機協作（HITL）可控審批趨勢。",
+    "badge": "Enterprise Workflow"
+  },
+  {
+    "id": "open-ecosystem-deepinfer-ty",
+    "category": "企業與產品",
+    "title": "開發與生態：DeepSeek 開源昇騰推論 DeepInfer、HF UltraTerminal 2,597 環境與 ty 1.0",
+    "source": "Gmail · AINews & Marktechpost",
+    "date": "2026-12-02",
+    "url": "https://github.com/deepseek-ai/DeepInfer",
+    "summary": "DeepSeek 開源華為昇騰 950DT 推論引擎 DeepInfer（98K 上下文 TTFT 277ms）；HF harness-hub 釋出 UltraTerminal 2,597 個終端 RL 環境；Astral 發布 24 倍速 Python 型別檢查器 ty 1.0；StepFun 推 Step 5、Qwen4 規格於引擎 PR 曝光。",
+    "relevance": "補充跨晶片生產推論、RLVR 終端測試床與大型 Python 代理專案靜態型別驗證工具。",
+    "badge": "Open Ecosystem"
+  },
+  {
+    "id": "aws-nvidia-p7-verarubin-trn3sr",
+    "category": "Cloud / 基礎設施",
+    "title": "AWS EC2 P7-VeraRubin 正式 GA（2.3 倍效能）；Trainium3SR 預覽 2,200 tok/s 與成本治理面板",
+    "source": "NVIDIA / AWS",
+    "date": "2026-12-01",
+    "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
+    "summary": "搭載 Vera Rubin NVL72 的 EC2 P7 UltraServers 正式 GA，GPU 算力較 P6e-GB300 提升 2.3 倍；AWS 同步發表採 SRAM 分離式推論的 Trainium3SR（2,200 tok/s）、預告 Trainium4、發布 Graviton5/Nitro v7 及免費 AI 支出與 Bedrock 預算封鎖儀表板。",
+    "relevance": "標誌新一代雲端推論／實體 AI 叢集商用化與企業多代理算力成本控管工具落地。",
+    "badge": "Compute & Cost"
+  },
+  {
+    "id": "azure-foundry-doordash-dsg",
+    "category": "Cloud / 基礎設施",
+    "title": "Microsoft Foundry 串接 Claude Code 與三種代理模式；DoorDash DSG 以 MCP 降搜尋成本 98%",
+    "source": "Azure / Gmail Marktechpost",
+    "date": "2026-12-01",
+    "url": "https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/claude-code-meets-microsoft-foundry-from-terminal-to-your-first/ba-p/4577461",
+    "summary": "Microsoft Foundry 詳解以 Azure 身分權限邊界託管 Claude Code 並對比三種 Agent Harness 模式；DoorDash 公開 MCP 相容解耦搜尋閘道 DSG，結合多供應商與語意快取將準確率提至 93.90% 且成本大降 98%。",
+    "relevance": "為企業代理存取邊界治理與高頻檢索接地（Grounding）架構提供可直接參考的工程範本。",
+    "badge": "Agent Harness / MCP"
+  },
+  {
+    "id": "gcp-bigquery-gke-secops",
+    "category": "Cloud / 基礎設施",
+    "title": "Google Cloud BigQuery Document AI 與 AI.AGG() GA、跨雲語義脈絡及 GKE L4 診斷監控",
+    "source": "Google Cloud",
+    "date": "2026-12-01",
+    "url": "https://cloud.google.com/blog/products/data-analytics/document-intelligence-in-bigquery-with-parse-chunk-and-search/",
+    "summary": "BigQuery 正式推出 SQL 原生 PDF 解析切塊 RAG 與 AI.AGG() 結構化聚合，並可建立跨雲語義 Context Set；GKE 推出支援無 sidecar 代理網格的 L4 Network Services Monitoring；Gemini SecOps 報告指實現 319% ROI。",
+    "relevance": "強化企業資料代理的可審計跨雲語義層與雲原生微服務網路層可觀測性。",
+    "badge": "Cloud Data & Net"
+  },
+  {
+    "id": "vllm-megamoe-climate-cuplasma",
+    "category": "Cloud / 基礎設施",
+    "title": "推論與科學算力：vLLM v0.34.0 後綴解碼、Prime Intellect 6x Mega MoE 與 NVIDIA cuPlasma",
+    "source": "NVIDIA / Microsoft / Gmail AINews",
+    "date": "2026-12-02",
+    "url": "https://x.com/vllm_project/status/2127556982983049541",
+    "summary": "vLLM v0.34.0 以 GPU 原生後綴解碼在高併發吞吐勝過 Arctic Inference 1.19–1.33 倍；Prime Intellect 融合核函數在偏態負載下加速 MoE 6 倍；NVIDIA 推 cuPlasma 加速核融合模擬，Microsoft EMEA 展示機率偏差校正氣象模型。",
+    "relevance": "改善高併發稀疏 MoE 代理推論瓶頸與機率式物理模擬精度。",
+    "badge": "Inference Kernels"
+  },
+  {
+    "id": "statementdog-cpo-leo-embedded-gpu",
+    "category": "產業財務",
+    "title": "財報狗：日月光 CPO 明年衝 5 億美元、SpaceX 百萬衛星引爆台廠低軌鏈與國防嵌入式 GPU 成長",
+    "source": "Gmail · 財報狗",
+    "date": "2026-12-02",
+    "url": "https://statementdog.com/news/18197",
+    "summary": "日月光 CPO 客戶超 3 家並維持 2027 年 5 億美元目標；FCC 核准 SpaceX 百萬衛星上限帶動昇達科、華通等台廠低軌鏈；研調預估含航太國防耐環境板卡之嵌入式 GPU 市場至 2030 年將達 65.6 億美元。",
+    "relevance": "結合太空資料中心低軌通訊鏈與航太國防邊緣嵌入式 GPU 產業能見度。",
+    "badge": "Supply Chain / Space"
+  },
+  {
+    "id": "market-openai-loss-nvidia-stake",
+    "category": "產業財務",
+    "title": "資本與地緣審查：OpenAI 傳募資遇阻且單季虧 135 億美元；川普政府研議入股 NVIDIA 與出口審查",
+    "source": "Gmail · AINews & TLDR",
+    "date": "2026-12-02",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-01/trump-administration-weighs-taking-nvidia-stake",
+    "summary": "外媒指 OpenAI 以 1.25 兆美元估值募資 200 億美元面臨挑戰且上季營業虧損達 135 億美元；另傳川普政府討論入股 NVIDIA，黃仁勳則向國會提交聲明否認對中國轉運或機密外洩。",
+    "relevance": "反映前沿模型商資本燒錢壓力與美國 AI 晶片地緣政策干預風險。",
+    "badge": "AI Finance & Policy"
+  },
+  {
+    "id": "enterprise-ramp-physical-ai-bfcm",
+    "category": "產業財務",
+    "title": "落地實證觀察：Ramp 數據顯示企業 AI 尚無自主假日運轉、State of Physical AI 與黑五導流 +51%",
+    "source": "Gmail · TLDR & Founders",
+    "date": "2026-12-02",
+    "url": "https://ramp.com/data/no-sign-of-autonomous-ai-in-spending-data",
+    "summary": "Ramp 統計企業 AI Token 週日用量仍降至 6.3%（與企業卡刷卡同步），顯示多由人類工作日監督觸發；《State of Physical AI 2026》指出數據商正轉型自營機器人；黑五網一 AI 推薦導流激增 51%。",
+    "relevance": "以真實消費與支出數據校準完全自主企業代理落地進度及實體 AI 資料飛輪演進。",
+    "badge": "Adoption Metrics"
+  },
+  {
+    "id": "diu-gauntlet2-deadline-1202",
+    "category": "即將截止提醒",
+    "title": "12/07 截止 (23:59 EST)：DIU Drone Dominance Extended Range Strike - Gauntlet II (PROJ00725)",
+    "source": "DIU / DRPM-UxS",
+    "date": "2026-12-07 截止",
+    "url": "https://www.diu.mil/work-with-us/submit-solution/PROJ00725",
+    "summary": "徵求符合中長程精準打擊規格、具抗電子戰與 GPS 拒止韌性之商用無人機與自主作戰方案，簡報提交將於美東時間 2026-12-07 23:59:59 截止。",
+    "relevance": "進入最後 5 日倒數，直接對齊 GNSS-denied / EW-resilient 自主 UAV 作戰需求。",
+    "badge": "7 日內截止"
+  },
+  {
+    "id": "darpa-imr-deadline-1202",
+    "category": "即將截止提醒",
+    "title": "12/07 截止 (14:00 ET)：DARPA Intrinsic Market Resilience (IMR · DARPA-PS-26-138)",
+    "source": "DARPA IPTO",
+    "date": "2026-12-07 截止",
+    "url": "https://www.darpa.mil/work-with-us/opportunities/darpa-ps-26-138",
+    "summary": "DARPA IPTO 徵案結合 LLM 自動化解析與嚴格形式化方法／自動推理，偵測並修復能源、金融與雲端資源等關鍵電子市場結構漏洞，完整計畫書於 12/07 截止。",
+    "relevance": "進入最後 5 日倒數，聚焦 LLM 結合形式化驗證之大型系統脆弱性發掘（Falsification）。",
+    "badge": "7 日內截止"
+  }
+];
+
+    const RADAR_PAPERS = [
+  {
+    "id": "r-icml26-spur",
+    "track": "core",
+    "source_origin": "Top Venue",
+    "venue_name": "ICML 2026",
+    "title": "SPUR: Scale-Partitioned Uncertainty Rectification for Robust UAV-on-UAV Interception",
+    "venue": "ICML 2026 · PMLR v306",
+    "date": "2026-07 (2026 Top Venue 精選)",
+    "status": "Peer-reviewed",
+    "tags": [
+      "UAV / ISR",
+      "Edge AI",
+      "AI Reliability"
+    ],
+    "url": "https://proceedings.mlr.press/v306/yan26u.html",
+    "problem": "自主 UAV 對 UAV 視覺攔截面臨連續尺度漂移（遠距僅佔數像素至近距佔滿畫面）、長尾尺度分布失衡及飛行誘發視覺雜訊，導致標準經驗風險最小化（ERM）於遠距小目標急劇退化（Medium 達 97.96% mAP50，Far 跌至 90.98%），且直接將不確定性耦合進 GroupDRO 會誘發模型「迴避」高不確定性群組的優化崩塌。",
+    "method": "提出尺度分區極小極大強健優化框架 SPUR，以原始代理損失驅動跨尺度群組權重再平衡，並將不確定性解耦為梯度修正器（Uncertainty-Rectified Regression Loss）以壓抑雜訊梯度同時保留難例學習，搭配控制對齊中心點精度懲罰項；同步開源 UAV-MultiView 資料集。",
+    "results": "全測試集達 96.10% mAP50（優於 ERM 94.64% 與 CVaR-DRO 92.25%），Far 遠距子集提升至 92.75% mAP50；於測試期 σ=0.20 強高斯雜訊下維持 68.57% mAP50 與 4.79 像素中心誤差（ERM 為 67.28% / 5.37 像素），k=9 動態模糊維持 4.35 像素誤差；以 TensorRT INT8 部署於嵌入式 NVIDIA Orin NX 達 87.77 FPS（25W）至 121.07 FPS（MAXN）並通過實飛驗證。",
+    "limits": "強健性壓力測試以乾淨資料訓練搭配測試期合成高斯雜訊與運動模糊為主，極端低照度、雨霧遮擋及多機干擾情境尚未系統性評估；雙用途感知技術於論文影響聲明中亦限制僅供研究用途釋出。",
+    "alignment": "直接命中 Track A「UAV / Edge AI / AI Reliability」，解決邊緣高速視覺攔截在極端尺度漂移與感測雜訊下的不確定性校正與低延遲機載部署難題。"
+  },
+  {
+    "id": "r-emnlp26-conformal-social-choice",
+    "track": "core",
+    "source_origin": "Top Venue",
+    "venue_name": "EMNLP 2026",
+    "title": "From Debate to Decision: Conformal Social Choice for Safe Multi-Agent Deliberation",
+    "venue": "EMNLP 2026 (Main)",
+    "date": "2026-11 (2026 Top Venue 精選)",
+    "status": "Peer-reviewed",
+    "tags": [
+      "Multi-Agent System",
+      "AI Reliability",
+      "Agent Safety"
+    ],
+    "url": "https://aclanthology.org/2026.emnlp-main.830/",
+    "problem": "多代理辯論（MAD）中代理達成共識並不代表答案正確——當異質模型受社會強化效應收斂於錯誤共識時，傳統共識早停機制會將錯誤直接送入自動執行而缺乏人工介入防線。",
+    "method": "提出事後校準決策層 Conformal Social Choice，先以線性意見池（Linear Opinion Pool）聚合異質代理的口語化機率分布，再施以 Split Conformal Prediction 校準產生候選答案集合，於固定預設輪次無須單一模型校準假設即可提供 ≥ 1-α 有限樣本邊際覆蓋保證，並將單元素集合對應為自動執行、多元素集合轉交人工升級（human escalation）。",
+    "results": "橫跨 MMLU-Pro 八個領域與 LogiQA、GPQA 測試，固定輪次覆蓋率貼近目標水準；在 α=0.05 下，最終輪高達 81.9% 的「錯誤共識」案例成功被非單元素集合標記攔截；針對提前收斂為單元素集合的案例，MMLU-Pro 準確率達 90.0%–96.8%（較共識早停最高提升 +22.1 pp，屬選擇篩選效應而非推理本身增強）。",
+    "limits": "僅保證邊際覆蓋而非難度分群條件覆蓋；理論保證限於固定預設輪次，首見單元素即停屬經驗觀察；仰賴校準與測試分布可交換性假設；3 代理 4 輪辯論需 12 次 LLM 推論且目前僅驗證於固定選項分類任務。",
+    "alignment": "精準對應 Track A「Multi-Agent Debate / UQ / Conformal Prediction / Agent Safety」，為多代理共識失效提供具數學覆蓋保證的自動執行與人工升級閘門。"
+  },
+  {
+    "id": "r-2612-01021",
+    "track": "core",
+    "source_origin": "arXiv",
+    "venue_name": "",
+    "title": "UAV-ON 2.0: Towards Realistic Aerial Object-Goal Navigation",
+    "venue": "arXiv:2612.01021 (cs.RO / cs.AI)",
+    "date": "2026-12-02 (Submitted Dec 1)",
+    "status": "Preprint",
+    "tags": [
+      "UAV / ISR",
+      "Robotics",
+      "Simulation Eval"
+    ],
+    "url": "https://arxiv.org/abs/2612.01021",
+    "problem": "既有空中目標導航（Aerial ObjectNav）基準多聚焦開闊場景中的靜態目標，且高階點對點運動介面抽象掉了軌跡規劃與實際飛行控制難題，難以評估遮蔽主動搜尋、動態目標適應與物理飛行限制。",
+    "method": "提出 UAV-ON 2.0 基準，涵蓋 20 個地圖家族、35 個場景實例與 4,000 個語言條件回合（含 open-visible、occluded、dynamic 三種任務設定），並建立連結高階導航決策、局部軌跡規劃與飛行執行的模組化框架，區分進入目標區、無碰撞進入與成功完賽指標。",
+    "results": "在 2,000 個測試回合（含 559 個、佔比 28% 的 5 個未見測試地圖家族）與最高達 84.4% 未見目標資產比例下，語意導航代理於遮蔽與移動目標設定的成功率顯著低於開闊靜態搜尋，並暴露出「進入目標區」與「最終成功完賽」之間存在顯著落差。",
+    "limits": "仍為模擬環境基準而未建立真實實飛遷移驗證；移動目標採用腳本化巡邏軌跡，且三種搜尋條件未能完全獨立隔離遮蔽與運動效應，訓練與測試集部分共享地圖家族。",
+    "alignment": "直接對齊 Track A「UAV / ISR / Robotics / Simulation-based Evaluation」，補足遮蔽與動態目標下空中具身導航與執行落差之實證基準。"
+  },
+  {
+    "id": "r-2612-02047",
+    "track": "core",
+    "source_origin": "arXiv",
+    "venue_name": "",
+    "title": "ReliableSAM-RS: Learning When and How to Repair Remote Sensing Masks",
+    "venue": "arXiv:2612.02047 (cs.CV)",
+    "date": "2026-12-02 (Submitted Dec 1)",
+    "status": "Preprint",
+    "tags": [
+      "Remote Sensing",
+      "AI Reliability",
+      "Uncertainty"
+    ],
+    "url": "https://arxiv.org/abs/2612.02047",
+    "problem": "以邊界框提示 Segment Anything Model（SAM）生成遙測影像實例遮罩時，常出現內部缺損、鄰近物件合併與邊界前景過多等錯誤；可靠修正必須兼顧空間錯誤定位與判斷修補是否真能改善原遮罩。",
+    "method": "基於凍結的 SAM2.1 建立僅含 1.46M 可訓練參數之 ReliableSAM-RS 框架：由階層式可靠度估測器（HRE）評估實例品質並預測空間誤差，引導方向性修補器（RGLR）對 mask logits 進行閘控增刪，再由動作價值選擇器（AVS）依預測增益分位數與退化機率在 6 個候選遮罩中執行風險感知擇優。",
+    "results": "於 iSAID、NWPU VHR-10 與兩組 WHU-Mix 測試集上，使用相同真值框提示可較 SAM2 提升平均實例 IoU 3.6% 至 9.7%；搭配 DINO 與 YOLO26m 偵測器亦提升四個測試集之 mask AP，且風險感知選擇較無條件修補降低逾 50% 退化率並保留至少 92.3% 平均增益。",
+    "limits": "架構相依於凍結之 SAM2.1 與邊界框提示管線，風險感知選擇亦依賴學習式增益與退化預測器，對極端跨感測器或惡劣天候域外偏移之泛化邊界尚未於摘要展開驗證。",
+    "alignment": "高度契合 Track A「Remote Sensing」與「AI Reliability / UQ」，展示將空間誤差診斷與退化風險感知選擇器結合於基礎視覺模型之高可靠修補機制。"
+  },
+  {
+    "id": "r-2612-01473",
+    "track": "core",
+    "source_origin": "alphaXiv",
+    "venue_name": "",
+    "title": "Help Is Not Always a Cost: Difficulty-Aware RL for Efficient Hybrid Intelligence",
+    "venue": "alphaXiv · arXiv:2612.01473",
+    "date": "2026-12-02 (Submitted Dec 1)",
+    "status": "Preprint",
+    "tags": [
+      "Adaptive Routing",
+      "Metacognition",
+      "Edge AI"
+    ],
+    "url": "https://arxiv.org/abs/2612.01473",
+    "problem": "裝置端小型語言模型（SLM）與雲端強模型協作時，本地代理必須精準辨識自身能力邊界並決定何時請求雲端協助；然而現有強化學習方法將每次專家呼叫一律視為懲罰成本，即使在本地模型無法獨立解出的難題上亦降低獎勵。",
+    "method": "主張「求助並非總是成本」，將 GRPO 擴展為難度感知獎勵塑形（difficulty-aware reward shaping）：依據當前策略在無專家介入下的線上解題率動態估計難度，對可自解題目呼叫專家予以懲罰、對無法自解題目呼叫專家給予獎勵，並提出 Random 與 Oracle 邊界衡量委派效率。",
+    "results": "於 AIME-2025 上，該自編排本地模型僅將 31.9% 問題委派給雲端專家即達到 72.3% 準確率並取得最高 BOE 指標；雖僅在單輪推理任務上訓練，仍可直接零樣本遷移至多輪個人助理基準 Claw-Eval，在僅消耗極少專家 token 下超越 Oracle 上界。",
+    "limits": "目前僅於單輪推理任務上訓練，尚未直接針對包含大量工具呼叫與稀疏獎勵的長程代理任務（如 SWE-bench、Terminal-Bench）進行端對端訓練驗證。",
+    "alignment": "高度符合 Track A「Metacognition / Adaptive Routing」與「Edge AI」，透過難度感知 RL 使邊緣端 SLM 主動掌握自我能力邊界與混合智能委派。"
+  },
+  {
+    "id": "r-2612-01881",
+    "track": "core",
+    "source_origin": "arXiv",
+    "venue_name": "",
+    "title": "EnterpriseSim: A Transactional Gym and Benchmark for AI Agent Reliability",
+    "venue": "arXiv:2612.01881 (cs.AI)",
+    "date": "2026-12-02 (Submitted Dec 1)",
+    "status": "Preprint",
+    "tags": [
+      "Falsification",
+      "Agent Safety",
+      "AI Reliability"
+    ],
+    "url": "https://arxiv.org/abs/2612.01881",
+    "problem": "現有代理基準多測試單一操作者情境，忽略真實生產資料庫中的網路逾時重試重複退款、並發安全補丁覆寫或凍結帳戶操作等交易一致性破壞風險。",
+    "method": "推出開源 PostgreSQL 交易式強化學習與評測環境 EnterpriseSim，包含跨 6 個部門的 83 個任務（30 個單一事故、53 個含 2 種以上危害），注入模糊逾時與 4 個背景工作機器人即時爭用共用紀錄，並以確定性 SQL 狀態不變量直接驗收而不依賴 LLM 裁判。",
+    "results": "在 3,619 次回合實測中，引導式提示下的 7 個受測模型無一能在無防護狀態通過並發安全補丁競態測試；切換至非引導 55 工具控制台與即時爭用環境後，各模型通過率下跌 10–30 個百分點（最佳模型從 95% 降至 65%）；PostgreSQL 寫入前提交閘門可達 0% 誤擋且 p99 延遲低於 10 ms，阻絕所有單代理不安全寫入。",
+    "limits": "目前基於單節點 PostgreSQL 與模擬外部服務邊界建構，尚未涵蓋分散式資料庫或真實第三方外部服務，且以該環境執行大規模 RL 訓練仍有待後續展開。",
+    "alignment": "緊扣 Track A「Falsification / Stress Testing / Fault Injection / Agent Safety」，以故障注入與交易不變量驗證揭露單憑提示詞難以避免的寫入競態失效。"
+  },
+  {
+    "id": "r-2612-02442",
+    "track": "trend",
+    "source_origin": "Hugging Face",
+    "venue_name": "",
+    "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+    "venue": "HF Daily Papers · arXiv:2612.02442",
+    "date": "2026-12-02 (Submitted Dec 1)",
+    "status": "Preprint",
+    "tags": [
+      "AI 趨勢"
+    ],
+    "url": "https://arxiv.org/abs/2612.02442",
+    "problem": "主流代理執行框架（agent harnesses）常在模型看到任務前即預先寫死提示詞流程、工具集、逾時與記憶壓縮閾值；這對弱模型是拐杖，但對前沿模型卻成為限制發揮的牢籠。",
+    "method": "提出極簡通用代理框架 Freehand（由 Microsoft Research 開源 microsoft/FreeHand），僅遵循單一規則：提供模型一個 shell、自主記憶與計量器，其餘所有策略決策全數交由模型依任務證據動態決定。",
+    "results": "橫跨 5 個領域與 3 個前沿模型家族（11 項設定）的對照測試顯示，Freehand 在所有 11 項設定皆擊敗各模型的一方原廠框架（Codex、Claude Code、Gemini CLI），平均高出 5.1 分、成本降低 49.2%（p<0.001），且對手耗時長出 17%–62%；但在較弱階層模型上仍是一方原廠框架表現較佳。",
+    "limits": "實驗驗證了在較弱模型上極簡框架會輸給預設流程較豐富的原廠框架，說明「最少干預」原則高度依賴基座模型自身決策能力。",
+    "alignment": "整體 AI 趨勢（Track B）：HF Daily Papers 焦點研究（含開源碼 microsoft/FreeHand），實證前沿模型能力提升使代理架構從重度人為編排轉向極簡模型自主。"
+  },
+  {
+    "id": "r-2611-41862",
+    "track": "trend",
+    "source_origin": "alphaXiv",
+    "venue_name": "",
+    "title": "Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards",
+    "venue": "alphaXiv · arXiv:2611.41862",
+    "date": "2026-12-02 (Submitted Nov 30)",
+    "status": "Preprint",
+    "tags": [
+      "AI 趨勢"
+    ],
+    "url": "https://arxiv.org/abs/2611.41862",
+    "problem": "可驗證獎勵強化學習（RLVR）長期受困於「訓練－推論不匹配（train-inference mismatch）」：為求推論效率而量化或優化後的採樣器產出離線軌跡，導致訓練器梯度失真並使訓練崩潰。",
+    "method": "重新定義問題為「真正需要訓練的是測試時使用的採樣器」，提出 Sampler Replay 演算法：在訓練器前向傳播時重播採樣器的隱藏狀態、logits 與路由決策，以更準確逼近採樣器真實梯度，並證明 Score Centering 僅為其只重播 logits 的特例。",
+    "results": "跨越不同任務與模型尺度之實驗顯示，Sampler Replay 在權重／激活／KV 快取量化、權重擾動與資料陳舊（staleness）引發的嚴重訓練－推論不匹配下均能穩定 RLVR 訓練並超越強基準。",
+    "limits": "論文指出其中的 Activation Trust Weighting 雖具實證有效性但尚缺嚴謹理論推導，且尚未於完全非同步（asynchronous）RLVR 架構中實作驗證。",
+    "alignment": "整體 AI 趨勢（Track B）：直擊大規模推論代理 RLVR 後訓練的核心系統瓶頸（量化推論與 MoE 路由不一致導致之訓練失穩）。"
+  }
+];
+
+    const COVERAGE_ROWS = [
+  {
+    "source": "Gmail personal",
+    "url": "https://mail.google.com/mail/u/0/",
+    "status": "success_results",
+    "window": "1d",
+    "query": "newer_than:1d -in:spam -in:trash -from:linkedin.com",
+    "note": "31 messages matched; 9 tech/AI/finance newsletters & competition notices extracted (TLDR Founders, TLDR Marketing, TLDR, Latent Space AINews, 財報狗, Turing Post, Kaggle, Marktechpost AI, TLDR AI); 22 non-AI personal/legal/travel/job emails filtered; tracking/Gmail tokens stripped"
+  },
+  {
+    "source": "Anduril",
+    "url": "https://www.anduril.com/news",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://www.anduril.com/news + sitemap.xml + search_web(site:anduril.com/news)",
+    "note": "HTTP 200; no new announcements in 2026-11-25..2026-12-02 window (AI Grand Prix finals Dec 11 outside 7d deadline window)"
+  },
+  {
+    "source": "Palantir",
+    "url": "https://www.palantir.com/newsroom/",
+    "status": "success_results",
+    "window": "24h",
+    "query": "https://www.palantir.com/newsroom/ + search_web(site:palantir.com/newsroom, businesswire.com)",
+    "note": "Dec 1 5-year Foundry & AIP enterprise partnership with Italian pharma manufacturer FIS (Business Wire)"
+  },
+  {
+    "source": "Shield AI",
+    "url": "https://shield.ai/newsroom/?category=news",
+    "status": "success_results",
+    "window": "7d",
+    "query": "https://shield.ai/newsroom/?category=news + search_web(site:shield.ai/newsroom, realcleardefense.com)",
+    "note": "Direct HTTP 403; verified via search_web Nov 30 commentary by Shield AI Naval Mission Solutions lead on decentralized VTOL / X-BAT airpower"
+  },
+  {
+    "source": "Skydio",
+    "url": "https://www.skydio.com/blog",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://www.skydio.com/blog + search_web(site:skydio.com/blog)",
+    "note": "HTTP 200; latest post Nov 19 (Canada office), no new announcements in 7d window"
+  },
+  {
+    "source": "AeroVironment",
+    "url": "https://www.avinc.com/news/?_type=press-release",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://www.avinc.com/news/?_type=press-release + search_web(site:avinc.com/news)",
+    "note": "Nov 24 FY27 Q2 earnings call notice filtered out by AI/autonomy Relevance Gate; no new qualifying items in 7d"
+  },
+  {
+    "source": "Lockheed Martin",
+    "url": "https://news.lockheedmartin.com/",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://news.lockheedmartin.com/ + search_web(site:news.lockheedmartin.com)",
+    "note": "Nov 30 manned MH-60R/CG helicopter contract and Nov 29 JOINS space robotic welding hardware test filtered out by AI/autonomy Relevance Gate"
+  },
+  {
+    "source": "RTX",
+    "url": "https://www.rtx.com/news",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://www.rtx.com/news + search_web(site:rtx.com/news/news-center/2026/11, /12)",
+    "note": "Nov 27 Pratt & Whitney Poland plating line expansion filtered out by kinetic/manufacturing Relevance Gate"
+  },
+  {
+    "source": "DARPA",
+    "url": "https://www.darpa.mil/news",
+    "status": "success_results",
+    "window": "7d",
+    "query": "https://www.darpa.mil/news + rss.xml + /work-with-us/opportunities + sitemap.xml",
+    "note": "Albatross (Nov 30) deduped; MXO Pitch Day ($8M non-electronic sensors/materials) filtered by gate; active 7d deadline tracked: IMR DARPA-PS-26-138 (due 2026-12-07)"
+  },
+  {
+    "source": "DIU",
+    "url": "https://www.diu.mil/latest",
+    "status": "success_results",
+    "window": "7d",
+    "query": "https://www.diu.mil/latest + /work-with-us/open-solicitations + search_web(site:diu.mil)",
+    "note": "No new /latest post in 7d; active 7d deadline tracked: Drone Dominance Extended Range Strike Gauntlet II PROJ00725 (due 2026-12-07)"
+  },
+  {
+    "source": "DoD/CDAO",
+    "url": "https://www.ai.mil/",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "ai.mil / si.mil / war.gov / defense.gov + search_web(site:war.gov/News/Releases, war.gov/News/Contracts, si.mil)",
+    "note": "Direct HTTP 403; verified via search_web war.gov releases/contracts & si.mil through Dec 1, no new AI/autonomy announcements in 7d"
+  },
+  {
+    "source": "ARL",
+    "url": "https://arl.devcom.army.mil/news/",
+    "status": "success_results",
+    "window": "24h",
+    "query": "https://arl.devcom.army.mil/news/ + search_web(site:arl.devcom.army.mil, army.mil)",
+    "note": "Dec 1 low-cost scalable drone avionics kit (AVAV / MQM-170C Outlaw, 50% cost reduction); ARL-TR-10499 deduped"
+  },
+  {
+    "source": "AFRL",
+    "url": "https://afresearchlab.com/",
+    "status": "success_results",
+    "window": "24h",
+    "query": "https://afresearchlab.com/ + wp-json + search_web(site:afresearchlab.com, af.mil, AFWERX)",
+    "note": "Dec 1 AFWERX (AFRL) up to $2M TACFI Counter-sUAS AI sensor-fusion & OSINT analytics award (Base Operations); AFOSR hypersonic MURI meeting filtered"
+  },
+  {
+    "source": "NIST",
+    "url": "https://www.nist.gov/news-events/news",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://www.nist.gov/news-events/news + /caisi + csrc.nist.gov",
+    "note": "NIST SP 2400-801 (Nov 24) deduped; NIST IR 8621 (Nov 2) & SP 2400-102 (due Dec 18) outside window; SP 800-221r1 general ICT CSF 2.0 filtered"
+  },
+  {
+    "source": "OpenAI",
+    "url": "https://openai.com/news/",
+    "status": "success_results",
+    "window": "24h",
+    "query": "https://openai.com/news/rss.xml + search_web(site:openai.com)",
+    "note": "Dec 1 AWS re:Invent expanded partnership: Daybreak Cyber models (GPT-6 Cyber/Sol/Luna) on Bedrock + Bedrock Managed Agents for OpenAI; Nov 30 items deduped"
+  },
+  {
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/news",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://www.anthropic.com/news, /research, /engineering, red.anthropic.com, sitemap.xml + search_web",
+    "note": "HTTP 200; Nov 25-Dec 1 blog/research items already covered on 2026-12-01; no new official blog post in Dec 1-2 delta"
+  },
+  {
+    "source": "Google DeepMind",
+    "url": "https://deepmind.google/blog/",
+    "status": "success_results",
+    "window": "24h",
+    "query": "https://deepmind.google/blog/rss.xml + blog HTML + search_web",
+    "note": "Dec 1 CellGemma open single-cell response model (Gemma 4 E4B) & Google Antigravity Dataset Curator / Citation Checker; Nov 25 Mass Spec Skills deduped"
+  },
+  {
+    "source": "Meta",
+    "url": "https://ai.meta.com/blog/",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://ai.meta.com/blog/ + RSS about.fb.com/news/feed/ & engineering.fb.com/feed/ + search_web",
+    "note": "ai.meta.com/blog HTTP 400; checked via about.fb.com & engineering.fb.com RSS + search_web, no new AI announcements in 7d (Nov 24 Muse UK deduped)"
+  },
+  {
+    "source": "Microsoft",
+    "url": "https://news.microsoft.com/source/topics/ai/",
+    "status": "success_results",
+    "window": "24h",
+    "query": "https://www.microsoft.com/en-us/research/feed/ + search_web(site:news.microsoft.com)",
+    "note": "news.microsoft.com HTTP 403 Cloudflare; retrieved via search_web 2 Dec 1 EMEA AI features (Africa climate probabilistic bias correction & Copilot airport planning); Nov 30 items deduped"
+  },
+  {
+    "source": "NVIDIA",
+    "url": "https://blogs.nvidia.com/",
+    "status": "success_results",
+    "window": "24h",
+    "query": "https://blogs.nvidia.com/feed/ + nvidianews.nvidia.com/news/latest + search_web",
+    "note": "Dec 1-2 GTC D.C. / re:Invent wave: AWS EC2 P7-VeraRubin GA, Nemotron 4 / GR00T 2 / Alpamayo 2 Edge / CodonFM 5B, IGX Thor IEC 61508 safety cert, Genesis Mission cuPlasma; Dec 1 morning items deduped"
+  },
+  {
+    "source": "AWS",
+    "url": "https://aws.amazon.com/blogs/machine-learning/",
+    "status": "success_results",
+    "window": "24h",
+    "query": "https://aws.amazon.com/blogs/aws/feed/ & /blogs/machine-learning/feed/ + search_web",
+    "note": "Dec 1 re:Invent announcements: Amazon Ergo (1.1T-A55B), AWS Greenlight deterministic guardrails, Trainium3SR/4, Graviton5, AWS Continuum expansion, AWS Assurance GA, WAF AI Security, AI Cost Governance, AWS Quick"
+  },
+  {
+    "source": "Azure",
+    "url": "https://azure.microsoft.com/en-us/blog/product/azure-ai/",
+    "status": "success_results",
+    "window": "24h",
+    "query": "azure.microsoft.com/en-us/blog/feed/, releasecommunications/api/v2/azure/rss, Microsoft Foundry RSS",
+    "note": "Dec 1 Microsoft Foundry blog: Claude Code integration & 3 Enterprise Agent Harness patterns; Nov 24-Dec 1 PAT/PITR items deduped"
+  },
+  {
+    "source": "Google Cloud",
+    "url": "https://cloud.google.com/blog/products/ai-machine-learning",
+    "status": "success_results",
+    "window": "24h",
+    "query": "https://cloudblog.withgoogle.com/rss/ + search_web",
+    "note": "Dec 1 releases: BigQuery Document AI & AI.AGG() GA, cross-cloud Semantic Context Engineering, Gemini SecOps 319% ROI, GKE Network Services Monitoring, Cloud Next '27 registration"
+  },
+  {
+    "source": "arXiv",
+    "url": "https://arxiv.org/list/cs.AI/recent",
+    "status": "success_results",
+    "window": "72h",
+    "query": "arXiv recent (cs.AI/RO/MA/CV/LG) & abs/html direct verification",
+    "note": "Selected 3 new Track A papers: 2612.01021 (UAV-ON 2.0), 2612.02047 (ReliableSAM-RS), 2612.01881 (EnterpriseSim); prior dedup_index records excluded"
+  },
+  {
+    "source": "alphaXiv",
+    "url": "https://www.alphaxiv.org/",
+    "status": "success_results",
+    "window": "7d",
+    "query": "https://www.alphaxiv.org/ trending + search_web + arXiv abs/html verification",
+    "note": "Selected 2 new papers: 2612.01473 (Help Is Not Always a Cost, Track A) and 2611.41862 (Sampler Replay, Track B); prior records deduped"
+  },
+  {
+    "source": "Hugging Face",
+    "url": "https://huggingface.co/papers",
+    "status": "success_results",
+    "window": "72h",
+    "query": "https://huggingface.co/papers & /papers/date/2026-11-29..2026-12-01",
+    "note": "Selected Dec 2 HF Daily Paper 2612.02442 (Freehand: The Bitter Lesson Comes to Agent Harnesses, Track B); verified 2611.41434 (AgentDoG2) & 2611.24578 (BaseRSI); prior records deduped"
+  },
+  {
+    "source": "OpenReview",
+    "url": "https://openreview.net/",
+    "status": "success_results",
+    "window": "2026-2027-venue",
+    "query": "https://openreview.net/ & site:openreview.net (ICLR 2026 OR NeurIPS 2026) uncertainty/multi-agent",
+    "note": "openreview.net HTTP 200 (api2/pdf 403); cross-verified NeurIPS 2026 accepted papers p1h5pUhxUi (ORBIT), z4D5fgtmEo (UMAS), NRg4W8EzfT (SPI); ICLR 2027 in-review excluded"
+  },
+  {
+    "source": "PMLR",
+    "url": "https://proceedings.mlr.press/",
+    "status": "success_results",
+    "window": "2026-2027-venue",
+    "query": "https://proceedings.mlr.press/ (v306 ICML 2026, v337 UAI 2026, v300 AISTATS 2026)",
+    "note": "Selected ICML 2026 v306/yan26u.html (SPUR: UAV-on-UAV Uncertainty Rectification); also verified v306/tang26n, v306/wang26ct & UAI 2026 v337/rahman26a; kostka26a deduped"
+  },
+  {
+    "source": "other formal proceedings",
+    "url": "https://neurips.cc/Conferences/2026",
+    "status": "success_results",
+    "window": "2026-2027-venue",
+    "query": "https://neurips.cc/virtual/2026/papers.html & https://www.roboticsproceedings.org/rss22/index.html",
+    "note": "Verified NeurIPS 2026 (9,275 papers) & RSS 2026 (210 papers), including RSS 2026 p044 (HJB-GNN) and NeurIPS 2026 139033 (ORBIT) for follow-up backlog"
+  },
+  {
+    "source": "Semantic Scholar",
+    "url": "https://www.semanticscholar.org/",
+    "status": "success_results",
+    "window": "auxiliary",
+    "query": "https://www.semanticscholar.org/ + search_web(site:semanticscholar.org 2026 RSS/ICRA/NeurIPS UAV OR UQ)",
+    "note": "Portal HTTP 200 (unauthenticated API 429); indexed 2026 NeurIPS/ICRA/RSS works (The Value of Variance, SAUCE, GNSS-denied VIO-UWB)"
+  },
+  {
+    "source": "OpenAlex",
+    "url": "https://openalex.org/",
+    "status": "success_results",
+    "window": "auxiliary",
+    "query": "https://api.openalex.org/works (UAV GNSS-denied; multi-agent uncertainty calibration; publication_year:2026)",
+    "note": "API HTTP 200; indexed 2026 UAV GNSS-denied navigation (1,162 works) & multi-agent UQ calibration (14,235 works), cross-linking ACL 2026.acl-long.259"
+  },
+  {
+    "source": "ACL Anthology",
+    "url": "https://aclanthology.org/",
+    "status": "success_results",
+    "window": "2026-2027-venue",
+    "query": "https://aclanthology.org/events/acl-2026/ & /events/emnlp-2026/",
+    "note": "Selected EMNLP 2026 Main 2026.emnlp-main.830 (Conformal Social Choice for Safe Multi-Agent Deliberation); also verified 2026.emnlp-main.2114 & 2026.acl-long.885; 737 & 76 deduped"
+  },
+  {
+    "source": "CVF",
+    "url": "https://openaccess.thecvf.com/menu",
+    "status": "success_results",
+    "window": "2026-2027-venue",
+    "query": "https://openaccess.thecvf.com/CVPR2026?day=all & /WACV2026",
+    "note": "Parsed CVPR 2026 full proceedings (4,042 papers); verified aerial spatial & geolocalization papers (SpatialSky-Bench, PiLoT, LoD-Loc v3); bearing-uav deduped"
+  },
+  {
+    "source": "IEEE Xplore",
+    "url": "https://ieeexplore.ieee.org/Xplore/home.jsp",
+    "status": "failed",
+    "window": "auxiliary",
+    "query": "https://ieeexplore.ieee.org/Xplore/home.jsp & site:ieeexplore.ieee.org (ICRA 2026 OR IROS 2026 OR MILCOM 2026) UAV",
+    "note": "Direct HTTP 418 anti-bot block; search_web returned no verifiable ieeexplore.ieee.org paper abstract URLs; marked failed per COVERAGE_LOG rules"
+  },
+  {
+    "source": "ACM DL",
+    "url": "https://dl.acm.org/",
+    "status": "failed",
+    "window": "auxiliary",
+    "query": "https://dl.acm.org/ & site:dl.acm.org (AAMAS 2026 OR KDD 2026) multi-agent uncertainty OR safety",
+    "note": "Direct HTTP 403 Forbidden; search_web returned only third-party metadata without verifiable dl.acm.org paper pages; marked failed per COVERAGE_LOG rules"
+  },
+  {
+    "source": "author GitHub",
+    "url": "https://github.com/trending",
+    "status": "success_results",
+    "window": "auxiliary",
+    "query": "api.github.com/repos/<owner>/<repo> verification of 2026 Track A/B implementations",
+    "note": "Verified 6 active 2026 repos: microsoft/FreeHand, ADAPT-sea/self-evolve-safely, beita6969/BaseRSI, heshuting555/Awesome-Visual-Agent, AI45Lab/OpenART, Multi-Agent-Robotics-and-Autonomy-Lab/prospect"
+  }
+];
+
+    const COVERAGE_CHART_LABELS = ["success_results (25)", "success_empty (9)", "failed (2)"];
+    const COVERAGE_CHART_DATA = [25, 9, 2];
+    const TREND_SERIES = [{"label": "11-28 (週六)", "queried": 36, "briefing": 15, "radar": 12}, {"label": "11-29 (週日)", "queried": 36, "briefing": 2, "radar": 4}, {"label": "11-30 (週一)", "queried": 36, "briefing": 9, "radar": 8}, {"label": "12-01 (週二)", "queried": 36, "briefing": 24, "radar": 8}, {"label": "12-02 (週三)", "queried": 34, "briefing": 23, "radar": 8}];
+
+    const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261202";
+
+    let storedBookmarks = {};
+    try { storedBookmarks = JSON.parse(localStorage.getItem(BOOKMARK_STORAGE_KEY) || "{}"); } catch (e) {}
+    const state = {
+      tab: "briefing",
+      category: "all",
+      search: "",
+      savedOnly: false,
+      radarTrack: "all",
+      radarTag: "all",
+      radarSavedOnly: false,
+      expandedPapers: {},
+      bookmarks: storedBookmarks
+    };
+
+    let chartsInitialized = false;
+
+    function esc(v) {
+      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function saveBookmarks() {
+      try { localStorage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify(state.bookmarks)); } catch (err) {}
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "daily_ai_info_hub_bookmarks_updated" }, "*");
+        }
+      } catch (err) {}
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = "tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition " + (active ? "tab-btn-active" : "tab-btn-idle border border-slate-200");
+      });
+      ["briefing", "radar", "coverage"].forEach(id => {
+        document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
+      });
+      if (tab === "coverage") {
+        renderCoverageTable();
+        if (!chartsInitialized) {
+          renderCharts();
+          chartsInitialized = true;
+        }
+      }
+    }
+
+    function updateSavedKpi() {
+      const count = Object.values(state.bookmarks).filter(Boolean).length;
+      document.getElementById("kpiSavedCount").textContent = count;
+    }
+
+    function renderBriefing() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = BRIEFING_ITEMS.filter(item => {
+        if (state.category !== "all" && item.category !== state.category) return false;
+        if (state.savedOnly && !state.bookmarks[item.id]) return false;
+        if (q && !(item.title + " " + item.summary + " " + item.source + " " + item.relevance).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById("briefingMatchCount").textContent = filtered.length;
+      const el = document.getElementById("briefingCards");
+      el.innerHTML = filtered.length ? filtered.map(item => {
+        const saved = !!state.bookmarks[item.id];
+        return `
+          <article class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-800">${esc(item.category)}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-sky-50 text-sky-700 border border-sky-100">${esc(item.badge || "")}</span>
+                </div>
+                <button type="button" data-save-id="${esc(item.id)}" class="save-btn shrink-0 text-xs px-2 py-1 rounded border ${saved ? 'bg-amber-50 border-amber-300 text-amber-800 font-semibold' : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'}">
+                  ${saved ? "★ 已收藏" : "☆ 收藏"}
+                </button>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug mb-1.5">
+                <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="hover:text-sky-700 hover:underline">${esc(item.title)}</a>
+              </h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-2">${esc(item.summary)}</p>
+              <div class="text-xs text-slate-700 bg-slate-50 border border-slate-100 rounded-lg p-2">
+                <span class="font-semibold text-slate-900">研究關聯：</span>${esc(item.relevance)}
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+              <span>${esc(item.source)} · ${esc(item.date)}</span>
+              <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-700 hover:underline">原始連結 ↗</a>
+            </div>
+          </article>`;
+      }).join("") : '<div class="col-span-full bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-500">沒有符合目前篩選條件的項目。</div>';
+    }
+
+    function renderRadar() {
+      const originCounts = {};
+      const venueCounts = {};
+      for (const p of RADAR_PAPERS) {
+        const org = p.source_origin || "Other";
+        originCounts[org] = (originCounts[org] || 0) + 1;
+        if (org === "Top Venue" && p.venue_name) {
+          venueCounts[p.venue_name] = (venueCounts[p.venue_name] || 0) + 1;
+        }
+      }
+      document.getElementById("radarOriginStats").innerHTML =
+        `<span class="font-bold text-slate-900 mr-1">今日論文來源組成 (${RADAR_PAPERS.length} 篇)：</span>` +
+        Object.entries(originCounts).map(([k, v]) => `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">${esc(k)}: ${v}</span>`).join("") +
+        Object.entries(venueCounts).map(([k, v]) => `<span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 font-semibold">頂會 ${esc(k)}: ${v}</span>`).join("");
+
+      const filtered = RADAR_PAPERS.filter(p => {
+        if (state.radarTrack !== "all" && p.track !== state.radarTrack) return false;
+        if (state.radarTag !== "all" && !(p.tags || []).includes(state.radarTag)) return false;
+        if (state.radarSavedOnly && !state.bookmarks[p.id]) return false;
+        return true;
+      });
+      document.getElementById("radarCards").innerHTML = filtered.length ? filtered.map(p => {
+        const open = !!state.expandedPapers[p.id];
+        const saved = !!state.bookmarks[p.id];
+        return `
+          <article class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${p.track === 'core' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-purple-50 text-purple-700 border border-purple-200'}">${p.track === 'core' ? '個人研究相關' : '整體 AI 趨勢'}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${p.source_origin === 'Top Venue' ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-sky-50 text-sky-700 border border-sky-200'}">${esc(p.venue_name || p.source_origin || p.status)}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700">${esc(p.status)}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-50 text-slate-600 border border-slate-200">${esc(p.venue)} · ${esc(p.date)}</span>
+                  ${(p.tags || []).map(t => `<span class="px-2 py-0.5 rounded text-[11px] bg-slate-50 text-slate-700 border border-slate-200">${esc(t)}</span>`).join("")}
+                </div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">
+                  <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" class="hover:text-sky-700 hover:underline">${esc(p.title)}</a>
+                </h3>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-save-id="${esc(p.id)}" class="save-btn px-2.5 py-1.5 rounded-lg text-xs border ${saved ? 'bg-amber-50 border-amber-300 text-amber-800 font-semibold' : 'bg-white border-slate-300 text-slate-600 hover:bg-slate-50'}">
+                  ${saved ? "★ 已收藏" : "☆ 收藏"}
+                </button>
+                <button type="button" data-expand-id="${esc(p.id)}" class="expand-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+                  ${open ? "收合細節 ▲" : "展開方法與限制 ▼"}
+                </button>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 mt-2"><strong class="text-slate-800">核心問題：</strong>${esc(p.problem)}</p>
+            <div class="${open ? "mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-700" : "hidden"}">
+              <div><strong class="text-slate-900">方法：</strong>${esc(p.method)}</div>
+              <div><strong class="text-slate-900">結果：</strong>${esc(p.results)}</div>
+              <div><strong class="text-slate-900">限制：</strong>${esc(p.limits)}</div>
+              <div><strong class="text-slate-900">研究關聯：</strong>${esc(p.alignment)}</div>
+            </div>
+          </article>`;
+      }).join("") : '<div class="bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-500">沒有符合目前篩選條件的論文。</div>';
+    }
+
+    function renderCoverageTable() {
+      const st = document.getElementById("coverageStatusFilter").value;
+      const q = document.getElementById("coverageSearch").value.trim().toLowerCase();
+      const rows = COVERAGE_ROWS.filter(r => {
+        if (st !== "all" && r.status !== st) return false;
+        if (q && !(r.source + " " + r.query + " " + r.note + " " + (r.url || "")).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const badgeMap = {
+        success_results: "bg-emerald-50 text-emerald-700 border-emerald-200",
+        success_empty: "bg-slate-100 text-slate-700 border-slate-200",
+        failed: "bg-rose-50 text-rose-700 border-rose-200",
+        not_queried: "bg-amber-50 text-amber-700 border-amber-200",
+        not_logged: "bg-amber-50 text-amber-700 border-amber-200"
+      };
+      document.getElementById("coverageTableBody").innerHTML = rows.map(r => {
+        const srcCell = r.url
+          ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-700 hover:text-sky-900 hover:underline inline-flex items-center gap-1">${esc(r.source)} <span class="text-[10px]">↗</span></a>`
+          : `<span class="font-semibold text-slate-900">${esc(r.source)}</span>`;
+        return `
+        <tr class="hover:bg-slate-50 align-top">
+          <td class="py-2 px-3 whitespace-nowrap">${srcCell}</td>
+          <td class="py-2 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded border text-[11px] font-medium ${badgeMap[r.status] || ''}">${esc(r.status)}</span></td>
+          <td class="py-2 px-3 text-slate-600 whitespace-nowrap">${esc(r.window)}</td>
+          <td class="py-2 px-3 text-slate-600">
+            <div class="font-mono text-[11px] text-slate-800 break-all">${esc(r.query)}</div>
+            <div class="text-slate-500 mt-0.5">${esc(r.note)}</div>
+          </td>
+        </tr>`;
+      }).join("");
+    }
+
+    function renderCharts() {
+      new Chart(document.getElementById("chartCoverageStatus"), {
+        type: "doughnut",
+        data: {
+          labels: COVERAGE_CHART_LABELS,
+          datasets: [{ data: COVERAGE_CHART_DATA, backgroundColor: ["#10b981", "#94a3b8", "#f43f5e"], borderWidth: 1 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
+      });
+      new Chart(document.getElementById("chartMultiDayTrend"), {
+        type: "bar",
+        data: {
+          labels: TREND_SERIES.map(s => s.label),
+          datasets: [
+            { label: "成功查詢來源數", data: TREND_SERIES.map(s => s.queried), backgroundColor: "#0ea5e9", borderRadius: 4 },
+            { label: "非論文增量情報數", data: TREND_SERIES.map(s => s.briefing), backgroundColor: "#0f172a", borderRadius: 4 },
+            { label: "新增論文雷達數", data: TREND_SERIES.map(s => s.radar), backgroundColor: "#10b981", borderRadius: 4 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true } } }
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    document.getElementById("categoryFilters").addEventListener("click", e => {
+      const btn = e.target.closest(".cat-btn"); if (!btn) return;
+      state.category = btn.dataset.cat;
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        b.className = b.dataset.cat === state.category ? "cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white" : "cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+      renderBriefing();
+    });
+    document.getElementById("briefingSearch").addEventListener("input", e => { state.search = e.target.value; renderBriefing(); });
+    document.getElementById("btnToggleSavedOnly").addEventListener("click", e => {
+      state.savedOnly = !state.savedOnly;
+      e.target.className = state.savedOnly ? "shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-400 bg-amber-50 text-amber-900" : "shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100";
+      renderBriefing();
+    });
+    document.getElementById("briefingCards").addEventListener("click", e => {
+      const btn = e.target.closest(".save-btn"); if (!btn) return;
+      const id = btn.dataset.saveId; state.bookmarks[id] = !state.bookmarks[id];
+      saveBookmarks(); updateSavedKpi(); renderBriefing(); renderRadar();
+    });
+    document.getElementById("radarTrackFilters").addEventListener("click", e => {
+      const btn = e.target.closest(".rtrack-btn"); if (!btn) return;
+      state.radarTrack = btn.dataset.rtrack;
+      document.querySelectorAll(".rtrack-btn").forEach(b => {
+        b.className = b.dataset.rtrack === state.radarTrack ? "rtrack-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white" : "rtrack-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-white";
+      });
+      renderRadar();
+    });
+    document.getElementById("radarTagFilter").addEventListener("change", e => { state.radarTag = e.target.value; renderRadar(); });
+    document.getElementById("btnToggleRadarSavedOnly").addEventListener("click", e => {
+      state.radarSavedOnly = !state.radarSavedOnly;
+      e.target.className = state.radarSavedOnly ? "shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-400 bg-amber-50 text-amber-900" : "shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100";
+      renderRadar();
+    });
+    document.getElementById("radarCards").addEventListener("click", e => {
+      const saveBtn = e.target.closest(".save-btn");
+      if (saveBtn) {
+        const id = saveBtn.dataset.saveId;
+        state.bookmarks[id] = !state.bookmarks[id];
+        saveBookmarks(); updateSavedKpi(); renderRadar(); renderBriefing();
+        return;
+      }
+      const expBtn = e.target.closest(".expand-btn");
+      if (expBtn) {
+        const id = expBtn.dataset.expandId;
+        state.expandedPapers[id] = !state.expandedPapers[id];
+        renderRadar();
+      }
+    });
+    document.getElementById("coverageStatusFilter").addEventListener("change", renderCoverageTable);
+    document.getElementById("coverageSearch").addEventListener("input", renderCoverageTable);
+
+    updateSavedKpi(); renderBriefing(); renderRadar();
+  </script>
+</body>
+</html>

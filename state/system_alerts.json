@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-01T18:37:42.403415+00:00",
+  "checked_at": "2026-12-02T14:11:33.398428+00:00",
   "oauth": {
     "status": "ok",
     "age_days": 0.0,
     "testing_days_left": 7.0
   },
   "privacy_passed": true,
-  "public_files_scanned": 19,
-  "alerts": []
+  "public_files_scanned": 24,
+  "alerts": [
+    {
+      "id": "coverage-failed-2026-12-02",
+      "level": "warning",
+      "title": "2026-12-02 來源查詢出現降級（2 項失敗）",
+      "detail": "失敗來源：IEEE Xplore, ACM DL。請檢查對應連接器與執行日誌。"
+    }
+  ]
 }

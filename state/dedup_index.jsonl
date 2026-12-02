@@ -30,3 +30,11 @@
 {"id": "alphaXiv:2611.34764", "url": "https://arxiv.org/abs/2611.34764", "title": "Anytime-Valid Sequential Verification for Sensing-Efficient Robot Navigation under Perception Uncertainty", "first_seen": "2026-12-01", "status": "preprint"}
 {"id": "HF:2611.34821", "url": "https://arxiv.org/abs/2611.34821", "title": "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?", "first_seen": "2026-12-01", "status": "preprint"}
 {"id": "HF:2611.38006", "url": "https://arxiv.org/abs/2611.38006", "title": "MarrBench: Can Multimodal Agents Solve Classic Vision Tasks?", "first_seen": "2026-12-01", "status": "preprint"}
+{"id": "ICML2026:v306-yan26u", "url": "https://proceedings.mlr.press/v306/yan26u.html", "title": "SPUR: Scale-Partitioned Uncertainty Rectification for Robust UAV-on-UAV Interception", "first_seen": "2026-12-02", "status": "peer-reviewed"}
+{"id": "EMNLP2026:2026.emnlp-main.830", "url": "https://aclanthology.org/2026.emnlp-main.830/", "title": "From Debate to Decision: Conformal Social Choice for Safe Multi-Agent Deliberation", "first_seen": "2026-12-02", "status": "peer-reviewed"}
+{"id": "arXiv:2612.01021", "url": "https://arxiv.org/abs/2612.01021", "title": "UAV-ON 2.0: Towards Realistic Aerial Object-Goal Navigation", "first_seen": "2026-12-02", "status": "preprint"}
+{"id": "arXiv:2612.02047", "url": "https://arxiv.org/abs/2612.02047", "title": "ReliableSAM-RS: Learning When and How to Repair Remote Sensing Masks", "first_seen": "2026-12-02", "status": "preprint"}
+{"id": "alphaXiv:2612.01473", "url": "https://arxiv.org/abs/2612.01473", "title": "Help Is Not Always a Cost: Difficulty-Aware RL for Efficient Hybrid Intelligence", "first_seen": "2026-12-02", "status": "preprint"}
+{"id": "arXiv:2612.01881", "url": "https://arxiv.org/abs/2612.01881", "title": "EnterpriseSim: A Transactional Gym and Benchmark for AI Agent Reliability", "first_seen": "2026-12-02", "status": "preprint"}
+{"id": "HF:2612.02442", "url": "https://arxiv.org/abs/2612.02442", "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses", "first_seen": "2026-12-02", "status": "preprint"}
+{"id": "alphaXiv:2611.41862", "url": "https://arxiv.org/abs/2611.41862", "title": "Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards", "first_seen": "2026-12-02", "status": "preprint"}
