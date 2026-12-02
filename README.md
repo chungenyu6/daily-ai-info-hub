@@ -7,7 +7,7 @@ A vendor-neutral, self-contained intelligence collection and visualization pipel
 - `config/` — `AOS.md`, `SOURCES.yaml`, `RESEARCH_PROFILE.md`, `BRIEFING_TEMPLATE.md`, `COVERAGE_LOG.md`, `MONTHLY_REVIEW.md`, `venues.json`, `CHANGELOG.md`.
 - `state/dedup_index.jsonl` — Append-only deduplication index across daily runs.
 - `runs/` — Daily outputs (`run_data.json`, `daily_ai_info_hub.html`, `briefing.md`, `coverage.csv`, `audit.md`), sanitized for GitHub Pages.
-- `scripts/build_daily_dashboard.py` — Deterministic generator compiling `run_data.json` + `coverage.csv` + `config/SOURCES.yaml` (`source_urls`) into daily HTML dashboards (enforcing zero paper overlap, Radar bookmarks, and 36 clickable source URLs).
+- `scripts/build_daily_dashboard.py` — Deterministic generator compiling `run_data.json` + `coverage.csv` + `config/SOURCES.yaml` (`source_urls`) into daily HTML dashboards (enforcing zero paper overlap, Radar bookmarks, and clickable URLs for all 40 configured sources).
 - `scripts/build_portal.py` — Generates root `index.html` (cross-day archive viewer, saved bookmarks hub, global search, and trend charts).
 - `scripts/resolve_model.py` — Dynamically resolves available `agy` CLI models for coordinator and worker roles.
 - `scripts/run_scheduled_agy.py` — Executes scheduled `agy -p` runs and auto-cleans ephemeral orchestrator + child subagent sessions.

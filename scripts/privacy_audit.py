@@ -22,13 +22,13 @@ PUBLIC_PII_PATTERNS = {
         re.I,
     ),
     "oauth_secret_or_callback": re.compile(
-        r"client_secret|GOCSPX-|refresh_token|oauth2callback",
+        r"client_secret|GOCSPX-|refresh_token|oauth2callback|axv2_[A-Za-z0-9]{12,}",
         re.I,
     ),
 }
 
 REPO_SECRET_PATTERNS = {
-    "oauth_secret_or_token": re.compile(r"GOCSPX-|\"refresh_token\"\s*:|oauth2callback", re.I),
+    "oauth_secret_or_token": re.compile(r"GOCSPX-|\"refresh_token\"\s*:|oauth2callback|axv2_[A-Za-z0-9]{12,}", re.I),
     "private_non_ai_keyword": PUBLIC_PII_PATTERNS["private_non_ai_keyword"],
     "newsletter_tracking_token": PUBLIC_PII_PATTERNS["newsletter_tracking_token"],
 }

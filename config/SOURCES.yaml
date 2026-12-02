@@ -24,6 +24,7 @@
     "sources": [
       "Anduril", "Palantir", "Shield AI", "Skydio", "AeroVironment",
       "Lockheed Martin", "RTX", "DARPA", "DIU", "DoD/CDAO", "ARL", "AFRL", "NIST",
+      "NCSIST", "MND/DIO", "Space ChiaYi (亞創中心)", "Tron Future (創未來)",
       "OpenAI", "Anthropic", "Google DeepMind", "Meta", "Microsoft", "NVIDIA",
       "AWS", "Azure", "Google Cloud"
     ],
@@ -54,6 +55,10 @@
     "ARL": "https://arl.devcom.army.mil/news/",
     "AFRL": "https://afresearchlab.com/",
     "NIST": "https://www.nist.gov/news-events/news",
+    "NCSIST": "https://www.ncsist.org.tw/csistdup/main/Default.aspx",
+    "MND/DIO": "https://www.mnd.gov.tw/",
+    "Space ChiaYi (亞創中心)": "https://spacechiayi.tw/",
+    "Tron Future (創未來)": "https://tronfuture.com/",
     "OpenAI": "https://openai.com/news/",
     "Anthropic": "https://www.anthropic.com/news",
     "Google DeepMind": "https://deepmind.google/blog/",

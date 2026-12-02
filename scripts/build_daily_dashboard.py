@@ -141,7 +141,7 @@ def collect_trend_series(target_date: str, current_queried: int, current_briefin
                 q = sum(1 for r in crows if r["status"] in {"success_results", "success_empty"})
             else:
                 ov = rd.get("coverage_summary_override") or {}
-                q = int(ov.get("success_results", 0)) + int(ov.get("success_empty", 36))
+                q = int(ov.get("success_results", 0)) + int(ov.get("success_empty", 40))
             series.append(
                 {
                     "label": label,
@@ -160,7 +160,7 @@ def collect_trend_series(target_date: str, current_queried: int, current_briefin
             b_cnt = len(json.loads(m_b.group(1))) if m_b and m_b.group(1).lstrip().startswith("[") else 0
             r_cnt = len(json.loads(m_r.group(1))) if m_r and m_r.group(1).lstrip().startswith("[") else 0
             cov_p = d_dir / "coverage.csv"
-            q = 36
+            q = 40
             if cov_p.is_file():
                 crows = list(csv.DictReader(cov_p.open(encoding="utf-8")))
                 q = sum(1 for r in crows if r["status"] in {"success_results", "success_empty"})

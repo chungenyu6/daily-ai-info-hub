@@ -77,10 +77,10 @@ def extract_coverage_summary(run_dir: Path, html_text: str) -> tuple[str, int, i
         queried = ok_res + ok_emp
         return f"{queried} / {total}", ok_res, ok_emp, failed
     m = re.search(r"來源查詢率</div>\s*<div[^>]*>([^<]+)</div>", html_text)
-    rate = m.group(1).strip() if m else "36 / 36"
+    rate = m.group(1).strip() if m else "40 / 40"
     parts = re.findall(r"\d+", rate)
-    queried = int(parts[0]) if len(parts) >= 1 else 36
-    total = int(parts[1]) if len(parts) >= 2 else 36
+    queried = int(parts[0]) if len(parts) >= 1 else 40
+    total = int(parts[1]) if len(parts) >= 2 else 40
     return rate, 0, queried, max(0, total - queried)
 
 
