@@ -461,6 +461,11 @@ def build_html(date_str: str, allow_paper_overlap: bool = False) -> Path:
 
     function saveBookmarks() {{
       try {{ localStorage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify(state.bookmarks)); }} catch (err) {{}}
+      try {{
+        if (window.parent && window.parent !== window) {{
+          window.parent.postMessage({{ type: "daily_ai_info_hub_bookmarks_updated" }}, "*");
+        }}
+      }} catch (err) {{}}
     }}
 
     function switchTab(tab) {{

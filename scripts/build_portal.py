@@ -57,6 +57,9 @@ def extract_js_array(html_text: str, var_name: str) -> list[dict]:
 
 
 def extract_bookmark_key(html_text: str, date_str: str) -> str:
+    m = re.search(r'BOOKMARK_STORAGE_KEY\s*=\s*"([^"]+)"', html_text)
+    if m:
+        return m.group(1)
     m = re.search(r'localStorage\.getItem\("([^"]+)"\)', html_text)
     if m:
         return m.group(1)
@@ -610,6 +613,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           ? "tab-btn tab-btn-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition"
           : "tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200";
       });
+      refreshBookmarkCounts();
       if (tabName === "weekly") renderWeeklySection();
       if (tabName === "saved") renderSavedHub();
       if (tabName === "search") renderGlobalSearch();
@@ -1017,6 +1021,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         alert("JSON 格式無效，匯入失敗。");
       }
       e.target.value = "";
+    });
+
+    function syncBookmarksLive() {
+      refreshBookmarkCounts();
+      if (portalState.activeTab === "saved") renderSavedHub();
+      if (portalState.activeTab === "search") renderGlobalSearch();
+    }
+    window.addEventListener("storage", syncBookmarksLive);
+    window.addEventListener("focus", syncBookmarksLive);
+    window.addEventListener("message", e => {
+      if (e && e.data && e.data.type === "daily_ai_info_hub_bookmarks_updated") {
+        syncBookmarksLive();
+      }
     });
 
     renderSystemHealth();
