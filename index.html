@@ -413,7 +413,8 @@
     const portalState = {
       activeTab: "archive",
       selectedDate: PORTAL_RUNS.length ? PORTAL_RUNS[0].date : "",
-      chartsRendered: false
+      chartsRendered: false,
+      expandedPapers: {}
     };
 
     function refreshBookmarkCounts() {
@@ -589,32 +590,65 @@
 
     function renderItemCard(item, idxKey) {
       const saved = isItemSaved(item);
-      const isRadar = item.kind === "radar";
+      if (item.kind === "radar") {
+        const open = !!portalState.expandedPapers[`${item.runDate}::${item.id}`];
+        const expandKey = `${item.runDate}::${item.id}`;
+        return `
+          <article class="col-span-full bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${item.track === 'core' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-purple-50 text-purple-700 border border-purple-200'}">${item.track === 'core' ? '個人研究相關' : '整體 AI 趨勢'}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${item.sourceOrigin === 'Top Venue' ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-sky-50 text-sky-700 border border-sky-200'}">${escapeHtml(item.venueName || item.sourceOrigin || item.badge)}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700">${escapeHtml(item.badge)}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-50 text-slate-600 border border-slate-200">${escapeHtml(item.source)} · ${escapeHtml(item.date)}</span>
+                  ${(item.tags || []).map(t => `<span class="px-2 py-0.5 rounded text-[11px] bg-slate-50 text-slate-700 border border-slate-200">${escapeHtml(t)}</span>`).join("")}
+                  <a href="runs/${escapeHtml(item.runDate)}/daily_ai_info_hub.html" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded text-[11px] bg-slate-50 text-sky-700 border border-slate-200 hover:underline">${escapeHtml(item.runDate)} 日報 ↗</a>
+                </div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">
+                  <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="hover:text-sky-700 hover:underline">${escapeHtml(item.title)}</a>
+                </h3>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-item-idx="${idxKey}" class="portal-save-btn px-2.5 py-1.5 rounded-lg text-xs border ${saved ? 'bg-amber-50 border-amber-300 text-amber-800 font-semibold' : 'bg-white border-slate-300 text-slate-600 hover:bg-slate-50'}">
+                  ${saved ? "★ 已收藏" : "☆ 收藏"}
+                </button>
+                <button type="button" data-expand-key="${escapeHtml(expandKey)}" class="portal-expand-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+                  ${open ? "收合細節 ▲" : "展開方法與限制 ▼"}
+                </button>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 mt-2"><strong class="text-slate-800">核心問題：</strong>${escapeHtml(item.summary)}</p>
+            <div class="${open ? "mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-700" : "hidden"}">
+              <div><strong class="text-slate-900">方法：</strong>${escapeHtml(item.method || "")}</div>
+              <div><strong class="text-slate-900">結果：</strong>${escapeHtml(item.results || "")}</div>
+              <div><strong class="text-slate-900">限制：</strong>${escapeHtml(item.limits || "")}</div>
+              <div><strong class="text-slate-900">研究關聯：</strong>${escapeHtml(item.relevance || "")}</div>
+            </div>
+          </article>`;
+      }
       return `
         <article class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3">
           <div>
             <div class="flex items-start justify-between gap-2 mb-2">
               <div class="flex flex-wrap gap-1.5">
-                <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${isRadar ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-slate-100 text-slate-800"}">${escapeHtml(item.category)}</span>
-                ${item.sourceOrigin ? `<span class="px-2 py-0.5 rounded text-[11px] font-semibold ${item.sourceOrigin === "Top Venue" ? "bg-indigo-50 text-indigo-700 border border-indigo-200" : "bg-sky-50 text-sky-700 border border-sky-100"}">${escapeHtml(item.venueName || item.sourceOrigin)}</span>` : ""}
+                <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-800">${escapeHtml(item.category)}</span>
                 ${item.badge ? `<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-sky-50 text-sky-700 border border-sky-100">${escapeHtml(item.badge)}</span>` : ""}
-                <span class="px-2 py-0.5 rounded text-[11px] bg-slate-50 text-slate-600 border border-slate-200">${escapeHtml(item.runDate)}</span>
               </div>
               <button type="button" data-item-idx="${idxKey}" class="portal-save-btn shrink-0 text-xs px-2 py-1 rounded border ${saved ? "bg-amber-50 border-amber-300 text-amber-800 font-semibold" : "bg-white border-slate-200 text-slate-500 hover:bg-slate-50"}">
                 ${saved ? "★ 已收藏" : "☆ 收藏"}
               </button>
             </div>
-            <h3 class="text-sm font-bold text-slate-900 leading-snug mb-1.5">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug mb-1.5">
               <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="hover:text-sky-700 hover:underline">${escapeHtml(item.title)}</a>
             </h3>
             <p class="text-xs text-slate-600 leading-relaxed mb-2">${escapeHtml(item.summary)}</p>
-            ${isRadar && item.method ? `<p class="text-xs text-slate-600 leading-relaxed mb-2"><strong class="text-slate-800">方法：</strong>${escapeHtml(item.method)}</p>` : ""}
             ${item.relevance ? `<div class="text-xs text-slate-700 bg-slate-50 border border-slate-100 rounded-lg p-2"><span class="font-semibold text-slate-900">研究關聯：</span>${escapeHtml(item.relevance)}</div>` : ""}
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
             <span>${escapeHtml(item.source)} · ${escapeHtml(item.date)}</span>
             <div class="flex items-center gap-3">
-              <a href="runs/${escapeHtml(item.runDate)}/daily_ai_info_hub.html" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:underline">當日儀表板</a>
+              <a href="runs/${escapeHtml(item.runDate)}/daily_ai_info_hub.html" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:underline">${escapeHtml(item.runDate)} 日報</a>
               <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-700 hover:underline">原始連結 ↗</a>
             </div>
           </div>
@@ -787,10 +821,19 @@
     });
 
     document.addEventListener("click", e => {
-      const btn = e.target.closest(".portal-save-btn");
-      if (!btn) return;
-      const item = ALL_ITEMS[Number(btn.dataset.itemIdx)];
-      if (item) toggleSaveItem(item);
+      const saveBtn = e.target.closest(".portal-save-btn");
+      if (saveBtn) {
+        const item = ALL_ITEMS[Number(saveBtn.dataset.itemIdx)];
+        if (item) toggleSaveItem(item);
+        return;
+      }
+      const expBtn = e.target.closest(".portal-expand-btn");
+      if (expBtn) {
+        const key = expBtn.dataset.expandKey;
+        portalState.expandedPapers[key] = !portalState.expandedPapers[key];
+        if (portalState.activeTab === "saved") renderSavedHub();
+        if (portalState.activeTab === "search") renderGlobalSearch();
+      }
     });
 
     document.getElementById("savedCategoryFilter").addEventListener("change", renderSavedHub);
