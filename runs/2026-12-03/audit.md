@@ -1,0 +1,18 @@
+# Live Execution Coverage Audit (`daily-ai-info-hub` v1.4 / AOS v1.5)
+- **Status**: `DEGRADED_38_OF_40` (38/40 active registry units queried successfully, including all 4 newly integrated Taiwan defense/UAV sources; `IEEE Xplore` and `ACM DL` auxiliary portals marked `failed` due to anti-bot/403 blocking; `Gmail personal` OAuth live and verified; 5 parallel worker subagents executed).
+- **Execution Timestamp (Actual Cutoff)**: `2026-12-03T08:00:10-06:00` (`2026-12-03T14:00:10+00:00` UTC).
+- **Configuration Read**: `AGENTS.md` (`v1.4`), `config/AOS.md` (`v1.5`), `config/SOURCES.yaml` (40 registry units), `config/RESEARCH_PROFILE.md`, `config/venues.json`, `state/dedup_index.jsonl` (38 prior records).
+- **Venue Tracker Status**: Live check of `https://raw.githubusercontent.com/chungenyu6/venue-tracker/main/conference_tracker.md` succeeded (`HTTP 200`), confirming `Last updated: 2026-11-01` and `blob_sha: d845d8000025e2e03d1e02b66b0bdf529c4a9000` match local `config/venues.json` (26 whitelisted venues) byte-for-byte.
+- **Gmail Personal Connector**:
+  - Authenticated via `google-workspace` MCP (`gmail.readonly` OAuth token stored locally outside repo).
+  - 24 messages matched (`newer_than:1d -in:spam -in:trash -from:linkedin.com`); 15 non-AI personal/promo/shipping/banking/travel/job/general-learning emails strictly filtered out; extracted 9 relevant tech/AI/finance newsletters (`TLDR Founders`, `TLDR Marketing`, `TLDR`, `alphaXiv`, `Latent Space AINews`, `財報狗`, `Notion Team`, `Marktechpost AI`, `TLDR AI`) and 15 embedded paper/model links using sanitized public web URLs only.
+- **Query Execution Breakdown (40 Registry Units)**:
+  - `success_results`: 25 (Gmail personal 1, Official Defense/Gov 5 [AeroVironment, DARPA, DIU, MND/DIO, Space ChiaYi], Official Tech/Cloud 8 [OpenAI, Anthropic, Meta, Microsoft, NVIDIA, AWS, Azure, Google Cloud], Academic Core 6, Auxiliary 5)
+  - `success_empty`: 13 (Official Defense/Gov 12 [incl. NCSIST, Tron Future], Official Tech/Cloud 1 [Google DeepMind])
+  - `failed`: 2 (`IEEE Xplore` HTTP 418 anti-bot block; `ACM DL` HTTP 403 Forbidden with no verifiable `dl.acm.org` paper abstract pages returned via search)
+  - `not_queried`: 0
+  - **Query Execution Rate**: `38/40` (`95.0%`).
+- **Deduplication & Radar Accounting**:
+  - Prior records in `state/dedup_index.jsonl`: 38
+  - New papers added to `state/dedup_index.jsonl`: 8 (`RSS2026:p053`, `NeurIPS2026:poster-154558`, `arXiv:2612.04261`, `arXiv:2612.03780`, `alphaXiv:2612.03945`, `HF:2611.41434`, `alphaXiv:2611.41696`, `HF:2612.04362`), bringing total to 46 records.
+  - Cross-source & multi-day duplicates excluded: `2026-12-01` & `2026-12-02` items re-circulated in newsletters (`Amazon Ergo 1.0`, `AWS Context`, `NVIDIA Nemotron 4`, `CellGemma`, `Trainium3SR`, `Google Antigravity terms`, `廣達法說`, `Palantir×FIS`, `Shield AI X-BAT`, `ARL avionics`, `DARPA Albatross`, `NIST SP 2400-801`) and all 38 prior `dedup_index.jsonl` papers (`ICML2026:v306-yan26u`, `EMNLP2026:2026.emnlp-main.830`, `CVPR2026:bearing-uav-2603.22153`, `ACL2026:2026.acl-long.737`, `UAI2026:v337-kostka26a`, etc.).

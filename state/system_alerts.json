@@ -1,17 +1,17 @@
 {
-  "checked_at": "2026-12-02T16:23:15.820581+00:00",
+  "checked_at": "2026-12-03T14:12:46.147992+00:00",
   "oauth": {
     "status": "ok",
-    "age_days": 0.1,
-    "testing_days_left": 6.9
+    "age_days": 0.0,
+    "testing_days_left": 7.0
   },
   "privacy_passed": true,
-  "public_files_scanned": 24,
+  "public_files_scanned": 29,
   "alerts": [
     {
-      "id": "coverage-failed-2026-12-02",
+      "id": "coverage-failed-2026-12-03",
       "level": "warning",
-      "title": "2026-12-02 來源查詢出現降級（2 項失敗）",
+      "title": "2026-12-03 來源查詢出現降級（2 項失敗）",
       "detail": "失敗來源：IEEE Xplore, ACM DL。請檢查對應連接器與執行日誌。"
     }
   ]

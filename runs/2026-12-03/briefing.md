@@ -1,0 +1,31 @@
+# 2026-12-03 daily-ai-info-hub 每日增量簡報（Delta · 38/40 成功 / 2 輔助庫受阻）
+
+- **執行時間 (Cutoff)**：`2026-12-03T08:00:10-06:00`（America/Chicago / `14:00 UTC`）
+- **設定版本**：`AGENTS.md` v1.4 / `config/AOS.md` v1.5
+- **來源執行率**：`38 / 40`（`95.0%`；`25 success_results` / `13 success_empty` / `2 failed` / `0 not_queried`；首度完整涵蓋 4 項台灣國防／無人機來源）
+- **降級狀態**：輔助資料庫 `IEEE Xplore`（HTTP 418 反爬蟲）與 `ACM DL`（HTTP 403 封鎖）未取得可驗證論文頁面，已如實標記為 `failed`。
+- **Venue Tracker 狀態**：線上檢查 `conference_tracker.md` 成功（HTTP 200，`Last updated: 2026-11-01`，`blob_sha: d845d8000025e2e03d1e02b66b0bdf529c4a9000`），與本地 `config/venues.json`（26 個白名單頂會）逐字元一致。
+
+## Executive Summary（整合 Gmail 電子報、美台防務自主、NSA PQC 聯署、re:Invent Day 3/4 與雙軌論文雷達）
+1. **美台 UAV、自主作戰與空間情監偵（Defense / Autonomy）**：
+   - [AeroVironment / BlueHalo 獲 USAF/AFRL $9,980 萬 LOBO IDIQ 合約](https://www.avinc.com/2026/12/02/av-awarded-99-8-million-u-s-air-force-contract-to-advance-space-technologies/)（12/02）：涵蓋戰術 ISR、太空控制與地太空導航通訊軟體開發。
+   - [五角大廈內部備忘錄訂定 AutoWarCom 自主作戰司令部節點](https://defensescoop.com/2026/12/02/pentagon-memo-autonomous-warfare-command-deadlines/)（12/02）：訂於 12/04 下達機器人職類與執行指引、12/31 諮詢國會採購權限，整合美軍無人作戰體系。
+   - [台灣國防部創新處「科技新知」](https://www.mnd.gov.tw/news/innovationnews/88386)（12/01 / 11/28）：介紹 Stark Vanta 24（整合 AI Minerva C2 之無人艇）與英國斥資 1.42 億英鎊採購整合合成孔徑聲納自動目標識別（ATR）之 REMUS 620 UUV。
+2. **密碼學急迫遷移與 AI 代理安全／評測（Reliability & Assurance）**：
+   - [NSA 攜手八大科技與 AI 實驗室發布 PQC 緊急聯合聲明](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)（12/02）：要求立即遷移至 NIST ML-KEM 與 ML-DSA 後量子密碼標準，OpenAI、Anthropic、Google、Microsoft、AWS、Apple、Cloudflare 與 Oracle 同步支持。
+   - [Anthropic Frontier Red Team 無 Oracle 邏輯漏洞基準與 18 年韌體 0-day](https://www.anthropic.com/research/finding-logic-bugs)（12/02）：代理式程式碼審查實戰抓出 4 個未知邏輯 0-day（含 Caliptra Rust ROM）及潛伏 18 年的 EDK II 漏洞 `CVE-2026-97631`。
+   - [Microsoft Research AI 遺忘演算法壓力測試](https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/)（11/30–12/01）：6 種遺忘演算法在對抗提示下敏感知識吐出率仍達 72.8%–84.3%；Microsoft Security 同步解析 CyberStrikeAI 與 ARTEX 自主攻擊代理防禦。
+   - 攻防與代理基準：[Perplexity 披露兩週自主 AI 網攻](https://openai.com/business/customer-stories/godaddy)（單提示衍生 276 並行任務）與 GoDaddy 導入 OpenAI Daybreak；[METR 事件調查代理研究](https://metr.org/notes/2026-12-01-takeaways-from-practicing-incident-investigation/)（動機性推理）、Gray Swan Reward Hacking Benchmark、Epochal 時間隔離預測翻倍、[NVIDIA 數位孿生代理紅藍對抗](https://blogs.nvidia.com/blog/jensen-huang-agent-safety-panel-gtc-dc/)與編碼代理形式化證明實務。
+3. **前沿代理產品、主權地端雲與推論基建（re:Invent / Ignite / GTC D.C. / Gmail）**：
+   - **代理與開放模型**：OpenAI 全球開放主動代理 [Dots](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt)（支援 1Password 與 ChatGPT Wallet）、擴大 Salesforce 整合並傳復供 SpaceX Build；Google 推 [Gemini 4 Live](https://x.com/sundarpichai/status/2128176058906399018)（0.39s 首音延遲）與 Live Translate；Meta 開賣 $299 [Muse Charm](https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/)；Z.ai 發表 753B 迴圈 Transformer `GLM-5.4`、Recursive SI 開源 40B-A2.5B 本地代理 `Flint 1.1`、迴圈適配器大幅減量提準；[Microsoft Foundry Decision-1.1](https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/same-harness-new-model-how-microsoft-decision-1-1-improved-our/ba-p/4577926)（路由準確率 99.4%）與 Agent Optimizer；Notion Notetaker、Clay Workflows GA、Superhuman Docs、Marktechpost《2026 生成式推薦報告》。
+   - **主權雲與高速推論**：[AWS AI Factories](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/) 支援企業地端部署 OpenAI（含 `GPT-6.2 Cyber`）與 Claude、AWS Context GA 與 Athena DuckDB；[AWS Ops Agent 風險閘道 GA](https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/)；[Azure Foundry Local GA](https://azure.microsoft.com/en-us/blog/from-sovereign-datacenters-to-the-factory-floor-azure-on-your-terms-at-microsoft-ignite-2026/) 斷網邊緣執行；[Google Cloud Confidential Agents](https://cloud.google.com/blog/products/identity-security/how-confidential-agents-can-help-you-achieve-continuous-compliance/)（TEE 硬體證明）、通過 NATO Restricted 認證與 `HardwareDx`；`TPU7x + SGLang`、`BasinKV` 單卡 24GB 跑 256K 上下文、[NVIDIA Groq 3 LPX 量子糾錯](https://blogs.nvidia.com/blog/us-quantum-groq-3-lpx-error-correction/)與 DOE Genesis Mission 周年進展。
+4. **Gmail 財經與市場資本動態（財報狗 / TLDR / AINews）**：
+   - [財報狗](https://statementdog.com/news/18209)：B200/B300 多年期租賃報價急跌 30%–40%、騰訊擬將 2027 半數輝達預算轉往燧原與華為（DeepSeek 昇騰 950DT 單卡時收 118 元且企業 API 毛利 82.9%）、2030 全球 GPU 市場上看 1,471 億美元、豐業銀行升 Meta 目標價至 $750。
+   - [Meta 傳洽向 Crux AI 租賃數百億美元晶片](https://www.bloomberg.com/news/articles/2026-12-02/meta-nears-deal-to-lease-ai-chips-from-google-blackstone-venture)、Jeff Dean 創立 Discovery Loop 完成 12 億美元種子輪、OpenAI 商業推理請求成長 3.5 倍且 OpenRouter 美國開發者單一榜首模型集中度降至 18%。
+5. **Research Radar 雙軌新增論文（8 篇：Track A ×6 / Track B ×2）**：
+   - **今日論文來源組成**：`Top Venue` ×2（`RSS 2026` ×1、`NeurIPS 2026` ×1）、`arXiv` ×2、`alphaXiv` ×2、`Hugging Face` ×2。
+   - **Top Venue 精選**：[RSS 2026 · Polytopic SLAM UQ](https://roboticsproceedings.org/rss22/p053.html)（集合成員估測與 Conformal Prediction 達成 100% 真值包含，較高斯橢球體積擴張慢 3 倍）；[NeurIPS 2026 · Falsification-Gated Self-Evolution](https://neurips.cc/virtual/2026/poster/154558)（以證偽探針與回歸測試閘控代理記憶寫入，有害更新率壓至 3.6%）。
+   - **Preprint 精選**：Track A 收錄 [OrthoSLAM (`2612.04261`)](https://arxiv.org/abs/2612.04261)（無 DSM 模型 GNSS 拒止空中定位達 100% 追蹤率）、[CALICO (`2612.03945`)](https://www.alphaxiv.org/abs/2612.03945)（異質世界模型成對校準大幅壓低規劃過度自信）、[DISSENT (`2612.03780`)](https://arxiv.org/abs/2612.03780)（證據接地自適應控制打破多代理偽共識）與 [AgentDoG2 (`2611.41434`)](https://huggingface.co/papers/2611.41434)（百輪長程代理護欄提速 15×–155×）；Track B 收錄 [Platonic Reasoning (`2611.41696`)](https://www.alphaxiv.org/abs/2611.41696)（alphaXiv Hot #1，10 筆配對打通科學感測與語言推理）與 [EmbodiVerse (`2612.04362`)](https://huggingface.co/papers/2612.04362)（HF Daily #1，143 種開放載具與故障注入基準）。
+6. **即將截止提醒（7 日內：12/03–12/10）**：
+   - **12/07 截止**：[DIU Extended Range Strike Gauntlet II (`PROJ00725`)](https://www.diu.mil/work-with-us/submit-solution/PROJ00725)（23:59:59 EST，最高 $500M，抗 EW/GPS 干擾自主打擊 UAS）與 [DARPA IMR (`DARPA-PS-26-138`)](https://www.darpa.mil/work-with-us/opportunities/darpa-ps-26-138)（14:00 ET，LLM 自動化與形式化市場漏洞修復）。
+   - **12/09 舉行**：[亞創中心「無人機模組技術產業交流會」](https://spacechiayi.tw/?p=4503)（台中集思新烏日會議中心，開放免費報名，涵蓋視覺導航模組與美臺 NDAA 共同研發）。
