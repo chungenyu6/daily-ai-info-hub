@@ -92,14 +92,15 @@
           <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
             <div class="flex items-center justify-between mb-2">
               <h2 class="text-sm font-bold text-slate-900">歷史執行日期列表</h2>
-              <span class="text-[11px] text-slate-500">點選切換預覽</span>
+              <span class="hidden lg:inline text-[11px] text-slate-500">點選切換預覽</span>
+              <span class="lg:hidden text-[11px] text-slate-500">點擊卡片開啟當日日報</span>
             </div>
             <input id="archiveDateSearch" type="search" placeholder="篩選日期或摘要關鍵字..." class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg mb-3 focus:outline-none focus:ring-2 focus:ring-slate-900" />
-            <div id="archiveDateList" class="space-y-2.5 max-h-[72vh] overflow-y-auto pr-1"></div>
+            <div id="archiveDateList" class="space-y-2.5 lg:max-h-[72vh] lg:overflow-y-auto lg:pr-1"></div>
           </div>
         </aside>
 
-        <div class="lg:col-span-8 space-y-3">
+        <div class="hidden lg:block lg:col-span-8 space-y-3">
           <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="text-xs text-slate-500">目前預覽日報</div>
@@ -449,7 +450,7 @@
       document.getElementById("viewerTitle").textContent = `${run.date} (${run.weekday}) · 覆蓋率 ${run.coverage_rate} · ${run.briefing_count} 則情報 / ${run.radar_count} 篇論文`;
       document.getElementById("btnViewerExternal").href = run.path;
       const frame = document.getElementById("dailyViewerFrame");
-      if (frame.getAttribute("src") !== run.path) {
+      if (window.innerWidth >= 1024 && frame.getAttribute("src") !== run.path) {
         frame.setAttribute("src", run.path);
       }
       renderArchiveList();
@@ -463,18 +464,19 @@
         const okRate = r.failed === 0;
         const topVenueCount = (r.radar_papers || []).filter(p => p.source_origin === "Top Venue").length;
         return `
-          <button type="button" data-run-date="${escapeHtml(r.date)}"
-            class="run-select-btn w-full text-left p-3 rounded-xl border transition ${active ? "bg-slate-900 text-white border-slate-900 shadow-sm" : "bg-slate-50 hover:bg-slate-100 text-slate-900 border-slate-200"}">
+          <button type="button" data-run-date="${escapeHtml(r.date)}" data-run-path="${escapeHtml(r.path)}"
+            class="run-select-btn w-full text-left p-3.5 lg:p-3 rounded-xl border transition ${active ? "bg-white border-slate-200 shadow-sm lg:bg-slate-900 lg:text-white lg:border-slate-900" : "bg-white lg:bg-slate-50 hover:bg-slate-100 text-slate-900 border-slate-200"}">
             <div class="flex items-center justify-between gap-2 mb-1">
               <span class="font-bold text-sm">${escapeHtml(r.date)} <span class="text-xs font-normal opacity-75">${escapeHtml(r.weekday)}</span></span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${active ? "bg-white/15 text-white" : (okRate ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-amber-50 text-amber-800 border border-amber-200")}">
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${active ? (okRate ? "bg-emerald-50 text-emerald-700 border border-emerald-200 lg:bg-white/15 lg:text-white lg:border-0" : "bg-amber-50 text-amber-800 border border-amber-200 lg:bg-white/15 lg:text-white lg:border-0") : (okRate ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-amber-50 text-amber-800 border border-amber-200")}">
                 ${escapeHtml(r.coverage_rate)}
               </span>
             </div>
-            <div class="text-[11px] ${active ? "text-slate-300" : "text-slate-500"} mb-1">
+            <div class="text-[11px] ${active ? "text-slate-500 lg:text-slate-300" : "text-slate-500"} mb-1">
               情報 ${r.briefing_count} 筆 · 論文 ${r.radar_count} 篇${topVenueCount ? ` (含頂會 ${topVenueCount})` : ""}
             </div>
-            <p class="text-[11px] line-clamp-2 ${active ? "text-slate-300" : "text-slate-600"}">${escapeHtml(r.summary_snippet)}</p>
+            <p class="text-[11px] line-clamp-2 ${active ? "text-slate-600 lg:text-slate-300" : "text-slate-600"}">${escapeHtml(r.summary_snippet)}</p>
+            <div class="lg:hidden mt-2 text-[11px] font-semibold text-sky-700">點擊開啟當日完整日報 →</div>
           </button>`;
       }).join("") : '<div class="text-xs text-slate-500 text-center py-6">找不到符合的日期紀錄。</div>';
     }
@@ -809,7 +811,15 @@
     document.getElementById("archiveDateSearch").addEventListener("input", renderArchiveList);
     document.getElementById("archiveDateList").addEventListener("click", e => {
       const btn = e.target.closest(".run-select-btn");
-      if (btn) selectArchiveDate(btn.dataset.runDate);
+      if (!btn) return;
+      if (window.innerWidth < 1024 && btn.dataset.runPath) {
+        window.location.href = btn.dataset.runPath;
+        return;
+      }
+      selectArchiveDate(btn.dataset.runDate);
+    });
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", e => {
+      if (e.matches && portalState.selectedDate) selectArchiveDate(portalState.selectedDate);
     });
     document.getElementById("btnSyncBookmarks").addEventListener("click", () => {
       refreshBookmarkCounts();
