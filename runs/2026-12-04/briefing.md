@@ -1,0 +1,31 @@
+# 2026-12-04 daily-ai-info-hub 每日增量簡報（Delta · 37/40 成功 / 3 輔助庫受阻）
+
+- **執行時間 (Cutoff)**：`2026-12-04T08:00:10-06:00`（America/Chicago / `14:00 UTC`）
+- **設定版本**：`AGENTS.md` v1.4 / `config/AOS.md` v1.5
+- **來源執行率**：`37 / 40`（`92.5%`；`25 success_results` / `12 success_empty` / `3 failed` / `0 not_queried`；涵蓋 4 項台灣國防／無人機來源）
+- **降級狀態**：輔助資料庫 `Semantic Scholar`（未驗證 API HTTP 429 / 網頁 202 Bot Challenge）、`IEEE Xplore`（HTTP 418 反爬蟲）與 `ACM DL`（HTTP 403 封鎖）未取得可驗證論文頁面，已如實標記為 `failed`。
+- **Venue Tracker 狀態**：線上檢查 `conference_tracker.md` 成功（HTTP 200，`Last updated: 2026-11-01`），與本地 `config/venues.json`（26 個白名單頂會）一致。
+
+## Executive Summary（整合 Gmail 電子報、美台防務自主、代理安全遏止、雲端向量基建與雙軌論文雷達）
+1. **美台 UAV、太空指管與 GPS 拒止導航（Defense / Autonomy）**：
+   - [Anduril 獲選開發美軍太空軍 Hydra 聯邦資料網狀網路](https://www.anduril.com/news/anduril-to-deliver-mesh-network-for-space-c2)（12/03）：DIU 與太空軍 BMC3I 採用 Lattice 打造跨軌道與地面站之分散式機器對機器戰術 C2。
+   - [DIU 授予 Leidos 最高 $2,480 萬 GAUSS 原型合約](https://www.leidos.com/insights/leidos-boost-pentagons-gps-denied-navigation-mapping-earths-magnetic-field)（12/03）：運用長航時 UAV 測繪地殼磁場圖資，支援抗電戰干擾之 GPS 拒止磁力導航（MagNav）。
+   - [美國戰爭部公布 Project Agincourt 加速藍圖](https://www.war.gov/News/Releases/Release/Article/4668362/project-agincourt-establishes-accelerated-milestones-to-launch-us-autonomous-wa/)（12/03）：正式確認四星自主作戰司令部 `USAUTOWARCOM` 於 `2027-10-01` 達成 IOC 與前線直採模式。
+   - [DARPA IPTO 開放 AMCOM-DI 與 HYPER-CAP 兩項 SBIR 徵案](https://www.darpa.mil/work-with-us/opportunities/dpa27bz02-dv002)（12/02）：聚焦自主後設認知多模態 ISR 調度與超維神經符號網攻重規劃（2027-01-06 截止）。
+   - [台灣國防創新處 Pyka DropShip 自主運輸無人機（7d 回補）](https://www.mnd.gov.tw/news/innovationnews/88355)（11/27）與 [NVIDIA Alpamayo 2 Edge 2B 機器人推理導航 VLA](https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/)（12/03）。
+2. **代理遏止、對齊度量與基準完整性（Reliability & Safety）**：
+   - [Anthropic Honeytokens 推論前攔截](https://www.anthropic.com/research/honeytokens)（12/03）：開源 Rust 實作於 Firecracker VM 沙盒阻斷約 93% 逃逸且未逃逸工作階段誤報率 0%。
+   - [OpenAI 對齊度量支柱](https://openai.com/index/how-we-measure-alignment/)（12/03）與 [Intuit × Daybreak 資安代理 NightFalcon](https://openai.com/business/customer-stories/intuit/)（87% 回報為真實可修補漏洞）。
+   - [Meta 多模型證偽推進 AEGIS-128L 密碼分析](https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/)（12/02）與 [Microsoft Security 十二月更新](https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/)（Perception 分診代理覆蓋 80% 警報）。
+   - [Scale AI RSI Bench](https://labs.scale.com/blog/rsi-bench)、BAIR FrontierCS 2、BenchGate 答案洩漏稽核、[Arena Safety 重播 735 請求](https://x.com/arena/status/2128557035193266654)（15%–28.8% 順從率）、ShellBench 15.7% 違規與 DeepSeek 分級風險框架；Agent Sciences 證實多代理協作＋獨立裁判解題率由 35% 升至 78%。
+3. **開放權重模型、雲端基建與產業資本（Models / Infra / Finance）**：
+   - **模型與代理工具**：[DeepMind Gemini 4 Audio 模型卡](https://deepmind.google/models/model-cards/gemini-4-audio/)、[微軟 MAI-Transcribe-2.5](https://microsoft.ai/news/mai-transcribe-2-5/)（$0.10/hr）與 Teams 化身代理、[IDC × Claude Code ROI 報告](https://claude.com/resources/articles/understanding-the-business-value-of-claude-code)（省時 46.7%）；MiniMax M4、Step 5、MiniCPM5-15B、[MedGemma 2](https://blog.google/innovation-and-ai/technology/health/medgemma-2/)、[Amazon Ergo 1.1T](https://www.marktechpost.com/2026/12/01/amazon-ergo-open-weight-coding-model/)、MolmoWeb 2、TabPFN-4、OpenAI [`mcpfs`](https://github.com/openai/mcpfs)、Linear Documents MCP、Tokedex 路由器與 Meta Muse 硬體星座／黑五代理實測（<0.5% 成交）。
+   - **雲端與算力**：[Google Cloud CISO PQC 2029 路線圖](https://cloud.google.com/blog/products/identity-security/moving-to-post-quantum-cryptography-how-enterprises-can-prepare-now/)、[AlloyDB ScaNN 24× 壓縮](https://cloud.google.com/blog/products/databases/alloydb-scann-index-automatic-vector-compression/)與 GKE 5 分鐘擴容 5,000 節點；[NVIDIA Mokka GPU 模擬器](https://developer.nvidia.com/blog/how-to-validate-an-ai-factory-software-stack-ahead-of-hardware-delivery/)、CUDA 13.5 Tile/SIMT、[五層網路與 Kumo DiskGraph](https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/)；[Amazon × Blue Origin 百億發射合約](https://arstechnica.com/space/2026/12/amazon-just-broke-its-own-record-for-the-largest-launch-contract-in-history/) 與 Hedra 8× MI355X（1,252 tok/s）。
+   - **資本與台廠**：[Cognition $78B](https://cognition.com/blog/cognition-at-78b) 與 Baseten $30B 各募 30 億美元；[OpenAI $50B ARR 與 Claude Ultra 58.6× 補貼](https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56)；[財報狗](https://statementdog.com/news/18225)報聯發科×台積電 COUPE 200G 光學引擎定案、AMD 供貨 Waymo、[輝達轉運傳票與特斯拉洽英特爾代工備案](https://statementdog.com/news/18223)；[Google《ROI of AI 2026》](https://services.google.com/fh/files/misc/google_cloud_roi_of_ai_2026.pdf)對照 SaaS 成長放緩。
+4. **Research Radar 雙軌新增論文（8 篇：Track A ×6 / Track B ×2）**：
+   - **今日論文來源組成**：`Top Venue` ×2（`CVPR 2026` ×1、`EMNLP 2026` ×1）、`arXiv` ×2、`alphaXiv` ×2、`Hugging Face` ×2。
+   - **Top Venue 精選**：[CVPR 2026 · Proof-of-Perception](https://openaccess.thecvf.com/content/CVPR2026/html/Fayyazi_Proof-of-Perception_Certified_Tool-Using_Multimodal_Reasoning_with_Compositional_Conformal_Guarantees_CVPR_2026_paper.html)（節點級保角證書降 27–45% 幻覺並省 25% 預算）；[EMNLP 2026 · PropUQ-MAS](https://aclanthology.org/2026.emnlp-main.891/)（多代理圖誤差傳導 UQ 取得 +41.36% PRR 增益）。
+   - **Preprint 精選**：Track A 收錄 [PalmEV (`2612.05193`)](https://arxiv.org/abs/2612.05193)（56.9 g 掌上無人機機載事件視覺導航）、[Drift Monitor (`2612.06122`)](https://arxiv.org/abs/2612.06122)（3.35B 外部漂移監控路由至 99% 通過率）、[ObliqueLoc (`2612.04930`)](https://www.alphaxiv.org/abs/2612.04930)（無 DSM 斜視 UAV 2D 地圖 100% 覆蓋連續定位）與 [TURF (`2612.04571`)](https://www.alphaxiv.org/abs/2612.04571)（結果接地工具代理 UQ +5.14 pp AUROC）；Track B 收錄 [Agentic Geometric Perception (`2612.06322`)](https://huggingface.co/papers/2612.06322)（HF #1，編碼代理編排 3D 幾何工具勝出 15/16 基準）與 [PrismGuard (`2612.06137`)](https://huggingface.co/papers/2612.06137)（單次 prefill 三訊號執行期護欄 138.7 ms）。
+5. **即將截止提醒（7 日內：12/04–12/11）**：
+   - **12/07 截止**：[DIU Gauntlet II (`PROJ00725`)](https://www.diu.mil/work-with-us/submit-solution/PROJ00725)（23:59:59 EST，最高 $500M，抗 EW/GPS 干擾自主打擊 UAS）與 [DARPA IMR (`DARPA-PS-26-138`)](https://www.darpa.mil/work-with-us/opportunities/darpa-ps-26-138)（14:00 ET，LLM 結合形式化驗證修復系統漏洞）。
+   - **12/09 舉行**：[亞創中心「無人機模組技術產業交流會」](https://spacechiayi.tw/?p=4503)（台中集思新烏日會議中心，開放免費報名，聚焦視覺導航與美臺 NDAA 共同研發）。
