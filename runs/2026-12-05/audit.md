@@ -1,0 +1,18 @@
+# Live Execution Coverage Audit (`daily-ai-info-hub` v1.4 / AOS v1.5)
+- **Status**: `DEGRADED_37_OF_40` (37/40 active registry units queried successfully, including all 4 Taiwan defense/UAV sources; `Semantic Scholar`, `IEEE Xplore`, and `ACM DL` auxiliary portals marked `failed` due to rate-limit/bot-challenge/anti-bot blocking; `Gmail personal` OAuth live and verified; 5 parallel worker subagents executed via `invoke_subagent`).
+- **Execution Timestamp (Actual Cutoff)**: `2026-12-05T08:00:10-06:00` (`2026-12-05T14:00:10+00:00` UTC).
+- **Configuration Read**: `AGENTS.md` (`v1.4`), `config/AOS.md` (`v1.5`), `config/SOURCES.yaml` (40 registry units), `config/RESEARCH_PROFILE.md`, `config/venues.json`, `state/dedup_index.jsonl` (54 prior records across 56 lines).
+- **Venue Tracker Status**: Live check of `https://raw.githubusercontent.com/chungenyu6/venue-tracker/main/conference_tracker.md` succeeded (`HTTP 200`), confirming `Last updated: 2026-11-01` matches local `config/venues.json` (26 whitelisted venues).
+- **Gmail Personal Connector**:
+  - Authenticated via `google-workspace` MCP (`gmail.readonly` OAuth token stored locally outside repo).
+  - 18 messages matched (`newer_than:1d -in:spam -in:trash -from:linkedin.com`); 12 non-AI personal/commercial promo emails strictly excluded; extracted 6 relevant tech/AI/finance newsletters (`Latent Space AINews`, `Latent Space`, `財報狗`, `NVIDIA`, `TLDR AI`, `The Batch @ DeepLearning.AI`) using sanitized public web URLs only.
+- **Query Execution Breakdown (40 Registry Units)**:
+  - `success_results`: 22 (Gmail personal 1, Official Defense/Gov 3 [DARPA, DIU, Space ChiaYi], Official Tech/Cloud 8 [OpenAI, Anthropic, Google DeepMind, Meta, Microsoft, NVIDIA, AWS, Google Cloud], Academic Core 6, Auxiliary 4)
+  - `success_empty`: 15 (Official Defense/Gov 14 [Anduril, Palantir, Shield AI, Skydio, AeroVironment, Lockheed Martin, RTX, DoD/CDAO, ARL, AFRL, NIST, NCSIST, MND/DIO, Tron Future], Official Tech/Cloud 1 [Azure])
+  - `failed`: 3 (`Semantic Scholar` API HTTP 429 & web 202 bot challenge; `IEEE Xplore` HTTP 202 Akamai/APM bot block; `ACM DL` HTTP 403 Forbidden — none returned verifiable paper abstract URLs via search)
+  - `not_queried`: 0
+  - **Query Execution Rate**: `37/40` (`92.5%`).
+- **Deduplication & Radar Accounting**:
+  - Prior records in `state/dedup_index.jsonl`: 54
+  - New papers added to `state/dedup_index.jsonl`: 8 (`RSS2026:p065`, `ICML2026:v306-wang26ct`, `arXiv:2612.06308`, `arXiv:2612.06152`, `alphaXiv:2612.06068`, `alphaXiv:2612.04309`, `HF:2612.05524`, `HF:2612.05163`), bringing total to 62 records.
+  - Cross-source & multi-day duplicates excluded: `2026-12-04` items re-circulated in newsletters (`MiniMax M4`, `Terraform Provider / Amazon Ergo / MedGemma 2 / Honeytokens / MAI-Transcribe-2.5 / Cognition $78B / Baseten $30B / OpenAI $50B ARR / DeepSeek risk framework / NVIDIA Alpamayo 2 Edge`), `2026-12-03` items (`NSA PQC advisory`, `GLM-5.4 release`, `Perplexity 276-task attack`), `2026-12-01` items (`Lean 1,700萬行黎曼猜想`), and all 54 prior `dedup_index.jsonl` papers.
