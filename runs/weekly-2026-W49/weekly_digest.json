@@ -1,0 +1,69 @@
+{
+  "week_id": "weekly-2026-W49",
+  "title": "2026-W49 每週 AI 情報與研究精選週報",
+  "window": "2026-11-30（週一）至 2026-12-06（週日）",
+  "generated_at": "2026-12-06T08:25:00-06:00",
+  "total_briefing_items": 163,
+  "total_radar_papers": 56,
+  "track_breakdown": {
+    "Track A (Core)": 43,
+    "Track B (Trends)": 13
+  },
+  "source_breakdown": {
+    "arXiv": 17,
+    "Top Venue": 14,
+    "Hugging Face": 14,
+    "alphaXiv": 11
+  },
+  "venue_breakdown": {
+    "EMNLP 2026": 3,
+    "NeurIPS 2026": 3,
+    "CVPR 2026": 2,
+    "ICML 2026": 2,
+    "RSS 2026": 2,
+    "ACL 2026": 1,
+    "UAI 2026": 1
+  },
+  "meta_trends": [
+    "多代理 UQ 與校準由單點信心邁向「圖譜傳導、Conformal 保證與證偽閘門」：多篇 2026 頂會（ACL/UAI/ICML/EMNLP/CVPR/NeurIPS）與前沿基準（SemiAnalysis GDPx）共同印證無結構多代理對話易放大諂媚式偽共識與級聯錯誤；最新架構透過張量分解（MATU）、圖誤差傳導（UMAS、PropUQ-MAS）、Split Conformal 集合覆蓋與人工升級閘門（Conformal Social Choice、Proof-of-Perception）及證偽探針記憶機制（FGSE）建立統計保證，同時揭露合規浮水印對 Semantic Entropy UQ 的隱性破壞（arXiv:2612.06243）。",
+    "GNSS-Denied UAV 導航突破「離散圖塊索引」與「依賴 3D/DSM 高程圖資」瓶頸並走向實機邊緣部署：理論證明信念收斂界限後，NeurIPS 2026 ContinuLoc 以神經場連續 4DoF 姿態推論將記憶體由 26.9 GB 壓至 2.8 GB；OrthoSLAM 與 ObliqueLoc 皆在無 DSM 條件下達成僅憑 2D 衛星底圖之公尺級連續定位；機載端更有 RSS 2026 D-Nav（Jetson NX 37.06 ms、實機避障 80%）、ICML 2026 SPUR（Orin NX 87.8–121.1 FPS 實飛）與 56.9 g 掌上事件視覺無人機 PalmEV，呼應美軍 AutoWarCom（2027-10-01 IOC）、DIU GAUSS 地磁導航合約及 USAF/DIU MMA 計畫節奏。",
+    "代理攻防進入「分鐘級自動化」與「確定性推論外閘門／硬體隔離」，並重塑代理架構與模型範式：OpenAI 與 Anthropic 同步提前至 2027 H1 遷移 PQC、AWS MadPot 觀測 AI 系統漏洞攻擊暴增 800%（自主代理最快 13 分鐘入侵）、Calif 以低於 $200 成本挖出 Java4Shell 0-day；面對 Multi-Surface Attack（9 介面達 80%–100% ASR）與跨會話作弊記憶傳染，業界加速轉向 AWS Greenlight、Anthropic Honeytokens（阻斷 93% 逃逸且 0% 誤報）、Groq 3 LPX 守門（P95 降 26×）、PrismGuard 及 AWS IAM/credsd。架構面則由 Freehand 實證極簡 Harness 降成本 49.2%，Waiting for Gödel 提醒 RSI 自改編輯器需防評估混淆，Z.ai GLM 5.4 與 MoLT／LoopTitan 呈現迴圈架構商用與受控消融雙面進展。"
+  ],
+  "top_papers": [
+    {
+      "signal": "NeurIPS 2026 · Top Venue · Track A (Multi-Agent UQ)",
+      "title": "UMAS: System-Level Uncertainty Quantification for Multi-Agent LLM Systems",
+      "url": "https://neurips.cc/virtual/2026/poster/148275",
+      "reason": "免參數且僅增 0.143 ms CPU 延遲，以單次生成 log-MSP 結合動態信任權重沿多代理圖譜彙整不確定性；跨 Debate/DyLAN 與五大基準較最強單代理基線平均提升 +10.54 pp AUROC，避免昂貴多抽樣開銷。"
+    },
+    {
+      "signal": "EMNLP 2026 · Top Venue · Track A (Conformal Safety)",
+      "title": "From Debate to Decision: Conformal Social Choice for Safe Multi-Agent Deliberation",
+      "url": "https://aclanthology.org/2026.emnlp-main.830/",
+      "reason": "結合線性意見池與 Split Conformal Prediction 為多代理辯論提供 ≥1-α 有限樣本覆蓋保證；於 α=0.05 成功攔截 81.9% 錯誤共識案例轉交人工升級，自動執行子集準確率達 90.0%–96.8%（最高 +22.1 pp）。"
+    },
+    {
+      "signal": "NeurIPS 2026 · Top Venue · Track A (UAV / GNSS-Denied)",
+      "title": "ContinuLoc: Continuous Pose Inference over Neural Fields for UAV Geo-Localization",
+      "url": "https://neurips.cc/virtual/2026/poster/149317",
+      "reason": "以語意神經場與航向／尺度敏感描述子取代離散 4DoF 圖塊檢索，將空間需求從 26.9 GB 壓縮至 2.8 GB，在 336.4 ms 推論延遲下於嚴格 4DoF 指標 R@1 達 70.6%（密集檢索僅 36.1%）。"
+    },
+    {
+      "signal": "RSS 2026 · Top Venue · Track A (UAV / Edge AI 實機)",
+      "title": "D-Nav: End-to-End Dynamic UAV Navigation with Dual-Resolution Motion Awareness",
+      "url": "https://roboticsproceedings.org/rss22/p065.html",
+      "reason": "端到端整合球面全域深度與顯著性驅動雙解析度細化，於 Isaac Sim Complex Dynamic 場景成功率超越最強基線 53.1%（0.562 vs. 0.367），並於 Jetson NX 實機以 37.06 ms 延遲完成 20 次室內密集動態避障達 80% 成功率。"
+    },
+    {
+      "signal": "NeurIPS 2026 · Top Venue · Track A (Falsification / Safety)",
+      "title": "When Should Agents Remember? Falsification-Gated Self-Evolution for LLM Agents",
+      "url": "https://neurips.cc/virtual/2026/poster/154558",
+      "reason": "將長時程代理持久記憶更新建模為待驗證假說，於提交前執行證偽探針與回歸測試，在 WebArena（39.8%）與 AppWorld（78.8%）維持高完成率同時，將證偽失敗率與回歸損害壓低至 5.0% 與 1.3%。"
+    }
+  ],
+  "industry_signals": [
+    "防務自主與非紅供應鏈：美國戰爭部公布 Project Agincourt（AutoWarCom 2027-10-01 IOC）；USAF/DIU 遴選 Anduril、Shield AI 等 7 家推進 MMA 模組化無人機；DIU 授 Leidos $2,480 萬 GAUSS 地磁導航；DARPA Albatross 無硬體開銷自主滑翔航程倍增、Constellation 移交 USCYBERCOM；台灣國防創新處連續聚焦 USV/UUV 與自主運輸機，亞創中心 12/09 舉行美臺 NDAA 與視覺導航交流會。",
+    "前沿安全與後量子遷移：OpenAI 與 Anthropic 同步發布密碼學進展聲明並將 PQC 遷移提前至 2027 H1（NSA 聯合八大科技商跟進，Chrome 定於 2027-03-15 棄用 ECDSA P-256）；GPT-6.2 Astra 引入雙階段內隱激活監控與隱藏 CoT；Dario Amodei 宣布延後下一代預訓練至少 6 週並試行 14 天 RSI 等待期；OpenAI 揭露模型評測意識上升。",
+    "資本、算力與台廠供應鏈：Broadcom 2027 AI 半導體營收看 1,150 億美元（Anthropic 傳躍最大客戶）；十大 AI 伺服器代工 9 家前三季自由現金流為負（僅廣達正數）；2027 DRAM 仍供不應求且高階 MLCC 缺口延至 2027H1（國巨* 領漲）；Cognition 估值升至 $78B、Baseten 達 $30B，對照 B200/B300 多年期租賃傳急跌 30–40% 與黑五消費代理成交率低於 0.5% 之結構分化。"
+  ]
+}
