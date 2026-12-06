@@ -1,0 +1,18 @@
+# Live Execution Coverage Audit (`daily-ai-info-hub` v1.4 / AOS v1.5)
+- **Status**: `DEGRADED_37_OF_40` (37/40 active registry units queried successfully, including all 4 Taiwan defense/UAV sources; `Semantic Scholar`, `IEEE Xplore`, and `ACM DL` auxiliary portals marked `failed` due to rate-limit/bot-challenge/anti-bot blocking; `Gmail personal` OAuth live and verified; 5 parallel worker subagents executed via `invoke_subagent`).
+- **Execution Timestamp (Actual Cutoff)**: `2026-12-06T08:00:09-06:00` (`2026-12-06T14:00:09+00:00` UTC).
+- **Configuration Read**: `AGENTS.md` (`v1.4`), `config/AOS.md` (`v1.5`), `config/SOURCES.yaml` (40 registry units), `config/RESEARCH_PROFILE.md`, `config/venues.json`, `state/dedup_index.jsonl` (62 prior records across 64 lines).
+- **Venue Tracker Status**: Live check of `https://raw.githubusercontent.com/chungenyu6/venue-tracker/main/conference_tracker.md` succeeded (`HTTP 200`), confirming `Last updated: 2026-11-01` matches local `config/venues.json` (26 whitelisted venues).
+- **Gmail Personal Connector**:
+  - Authenticated via `google-workspace` MCP (`gmail.readonly` OAuth token stored locally outside repo).
+  - 4 messages matched (`newer_than:1d -in:spam -in:trash -from:linkedin.com`); 2 non-AI commercial/travel promo emails strictly excluded; extracted 2 relevant tech/AI/finance newsletters (`財報狗新聞 261206`, `Turing Post AI 101`) using sanitized public web URLs only.
+- **Query Execution Breakdown (40 Registry Units)**:
+  - `success_results`: 21 (Gmail personal 1, Official Defense/Gov 4 [Palantir, DARPA, DIU, Space ChiaYi], Official Tech/Cloud 6 [OpenAI, Anthropic, Google DeepMind, NVIDIA, AWS, Google Cloud], Academic Core 6, Auxiliary 4)
+  - `success_empty`: 16 (Official Defense/Gov 13 [Anduril, Shield AI, Skydio, AeroVironment, Lockheed Martin, RTX, DoD/CDAO, ARL, AFRL, NIST, NCSIST, MND/DIO, Tron Future], Official Tech/Cloud 3 [Meta, Microsoft, Azure])
+  - `failed`: 3 (`Semantic Scholar` API HTTP 429 & web 202 AWS WAF bot challenge; `IEEE Xplore` APM bot challenge & `/rest/search` HTTP 405; `ACM DL` HTTP 403 Cloudflare — none returned verifiable abstract URLs via search)
+  - `not_queried`: 0
+  - **Query Execution Rate**: `37/40` (`92.5%`).
+- **Deduplication & Radar Accounting**:
+  - Prior records in `state/dedup_index.jsonl`: 62
+  - New papers added to `state/dedup_index.jsonl`: 8 (`NeurIPS2026:poster-149317`, `NeurIPS2026:poster-148275`, `arXiv:2612.06109`, `arXiv:2612.06243`, `alphaXiv:2612.03878`, `HF:2612.04874`, `HF:2612.05986`, `alphaXiv:2612.06167`), bringing total to 70 records.
+  - Cross-source & multi-day duplicates excluded: `2026-12-05` & prior items (`DARPA Constellation`, `Sierra Codex`, `California gov`, `Anthropic pretraining loss / midterms`, `Meta Long Memory`, `Microsoft Teams Q4 / InsideTrack`, `AWS IAM / credsd / Quick-Kiro`, `Google Cloud GKE Lustre / Neo4j / FDE`, `Azure MAI-Transcribe-2.5`, `Turing Post` embedded `arXiv:2611.34923` from Nov 25 outside 72h arXiv window) and all 62 prior `dedup_index.jsonl` papers.

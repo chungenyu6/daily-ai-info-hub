@@ -1,17 +1,17 @@
 {
-  "checked_at": "2026-12-05T14:09:20.232692+00:00",
+  "checked_at": "2026-12-06T14:08:18.203506+00:00",
   "oauth": {
     "status": "ok",
     "age_days": 0.0,
     "testing_days_left": 7.0
   },
   "privacy_passed": true,
-  "public_files_scanned": 39,
+  "public_files_scanned": 44,
   "alerts": [
     {
-      "id": "coverage-failed-2026-12-05",
+      "id": "coverage-failed-2026-12-06",
       "level": "warning",
-      "title": "2026-12-05 來源查詢出現降級（3 項失敗）",
+      "title": "2026-12-06 來源查詢出現降級（3 項失敗）",
       "detail": "失敗來源：Semantic Scholar, IEEE Xplore, ACM DL。請檢查對應連接器與執行日誌。"
     }
   ]
