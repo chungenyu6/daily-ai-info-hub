@@ -901,6 +901,14 @@
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261206";
 
+    try {
+      if (window.self === window.top) {
+        const rm = JSON.parse(localStorage.getItem("daily_ai_info_hub_read_dates_v1") || "{}");
+        rm["2026-12-06"] = true;
+        localStorage.setItem("daily_ai_info_hub_read_dates_v1", JSON.stringify(rm));
+      }
+    } catch (e) {}
+
     let storedBookmarks = {};
     try { storedBookmarks = JSON.parse(localStorage.getItem(BOOKMARK_STORAGE_KEY) || "{}"); } catch (e) {}
     const state = {

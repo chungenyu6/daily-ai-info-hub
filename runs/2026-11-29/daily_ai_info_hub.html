@@ -78,7 +78,7 @@
         Research Radar 雙軌 (4)
       </button>
       <button type="button" data-tab="coverage" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200">
-        來源覆蓋與跨日趨勢 (36)
+        來源覆蓋與跨日趨勢 (40)
       </button>
     </div>
   </nav>
@@ -144,7 +144,7 @@
           <div class="relative h-72"><canvas id="chartCoverageStatus"></canvas></div>
         </div>
         <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-900 mb-3">跨日情報與論文趨勢 (4 日)</h3>
+          <h3 class="text-sm font-bold text-slate-900 mb-3">跨日情報與論文趨勢 (7 日)</h3>
           <div class="relative h-72"><canvas id="chartMultiDayTrend"></canvas></div>
         </div>
       </div>
@@ -152,12 +152,12 @@
       <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h3 class="text-sm font-bold text-slate-900">完整來源覆蓋與超連結明細表 (36 項)</h3>
+            <h3 class="text-sm font-bold text-slate-900">完整來源覆蓋與超連結明細表 (40 項)</h3>
             <p class="text-xs text-slate-500">所有來源皆附帶 <code>config/SOURCES.yaml</code> 固定官方網址超連結，點擊即可開啟實際檢索頁面查核。</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <select id="coverageStatusFilter" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
-              <option value="all">全部狀態 (36)</option>
+              <option value="all">全部狀態 (40)</option>
               <option value="success_results">success_results (4)</option>
               <option value="success_empty">success_empty (32)</option>
               <option value="failed">failed (1)</option>
@@ -398,6 +398,38 @@
     "note": "已由 SOURCES.yaml 補齊官方超連結供點擊驗證"
   },
   {
+    "source": "NCSIST",
+    "url": "https://www.ncsist.org.tw/csistdup/main/Default.aspx",
+    "status": "not_logged",
+    "window": "歷史彙總",
+    "query": "當日僅保存圖表摘要，未逐筆匯出 coverage.csv",
+    "note": "已由 SOURCES.yaml 補齊官方超連結供點擊驗證"
+  },
+  {
+    "source": "MND/DIO",
+    "url": "https://www.mnd.gov.tw/",
+    "status": "not_logged",
+    "window": "歷史彙總",
+    "query": "當日僅保存圖表摘要，未逐筆匯出 coverage.csv",
+    "note": "已由 SOURCES.yaml 補齊官方超連結供點擊驗證"
+  },
+  {
+    "source": "Space ChiaYi (亞創中心)",
+    "url": "https://spacechiayi.tw/",
+    "status": "not_logged",
+    "window": "歷史彙總",
+    "query": "當日僅保存圖表摘要，未逐筆匯出 coverage.csv",
+    "note": "已由 SOURCES.yaml 補齊官方超連結供點擊驗證"
+  },
+  {
+    "source": "Tron Future (創未來)",
+    "url": "https://tronfuture.com/",
+    "status": "not_logged",
+    "window": "歷史彙總",
+    "query": "當日僅保存圖表摘要，未逐筆匯出 coverage.csv",
+    "note": "已由 SOURCES.yaml 補齊官方超連結供點擊驗證"
+  },
+  {
     "source": "OpenAI",
     "url": "https://openai.com/news/",
     "status": "not_logged",
@@ -577,9 +609,17 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (4)", "success_empty (32)", "failed · Gmail school (1)"];
     const COVERAGE_CHART_DATA = [4, 32, 1];
-    const TREND_SERIES = [{"label": "11-28 (週六)", "queried": 36, "briefing": 15, "radar": 12}, {"label": "11-29 (週日)", "queried": 36, "briefing": 2, "radar": 4}, {"label": "11-30 (週一)", "queried": 36, "briefing": 9, "radar": 8}, {"label": "12-01 (週二)", "queried": 36, "briefing": 24, "radar": 8}];
+    const TREND_SERIES = [{"label": "11-30 (週一)", "queried": 36, "briefing": 9, "radar": 8}, {"label": "12-01 (週二)", "queried": 36, "briefing": 24, "radar": 8}, {"label": "12-02 (週三)", "queried": 34, "briefing": 23, "radar": 8}, {"label": "12-03 (週四)", "queried": 38, "briefing": 23, "radar": 8}, {"label": "12-04 (週五)", "queried": 37, "briefing": 33, "radar": 8}, {"label": "12-05 (週六)", "queried": 37, "briefing": 35, "radar": 8}, {"label": "12-06 (週日)", "queried": 37, "briefing": 16, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "ai_hub_bookmarks_1129";
+
+    try {
+      if (window.self === window.top) {
+        const rm = JSON.parse(localStorage.getItem("daily_ai_info_hub_read_dates_v1") || "{}");
+        rm["2026-11-29"] = true;
+        localStorage.setItem("daily_ai_info_hub_read_dates_v1", JSON.stringify(rm));
+      }
+    } catch (e) {}
 
     let storedBookmarks = {};
     try { storedBookmarks = JSON.parse(localStorage.getItem(BOOKMARK_STORAGE_KEY) || "{}"); } catch (e) {}

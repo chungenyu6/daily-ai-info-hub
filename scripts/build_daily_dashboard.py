@@ -439,6 +439,14 @@ def build_html(date_str: str, allow_paper_overlap: bool = False) -> Path:
 
     const BOOKMARK_STORAGE_KEY = {json.dumps(bookmark_key)};
 
+    try {{
+      if (window.self === window.top) {{
+        const rm = JSON.parse(localStorage.getItem("daily_ai_info_hub_read_dates_v1") || "{{}}");
+        rm[{json.dumps(date_str)}] = true;
+        localStorage.setItem("daily_ai_info_hub_read_dates_v1", JSON.stringify(rm));
+      }}
+    }} catch (e) {{}}
+
     let storedBookmarks = {{}};
     try {{ storedBookmarks = JSON.parse(localStorage.getItem(BOOKMARK_STORAGE_KEY) || "{{}}"); }} catch (e) {{}}
     const state = {{

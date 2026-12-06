@@ -149,7 +149,7 @@
           <div class="relative h-72"><canvas id="chartCoverageStatus"></canvas></div>
         </div>
         <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-900 mb-3">跨日情報與論文趨勢 (4 日)</h3>
+          <h3 class="text-sm font-bold text-slate-900 mb-3">跨日情報與論文趨勢 (7 日)</h3>
           <div class="relative h-72"><canvas id="chartMultiDayTrend"></canvas></div>
         </div>
       </div>
@@ -882,9 +882,17 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (22)", "success_empty (14)", "failed (1)"];
     const COVERAGE_CHART_DATA = [22, 14, 1];
-    const TREND_SERIES = [{"label": "11-28 (週六)", "queried": 36, "briefing": 15, "radar": 12}, {"label": "11-29 (週日)", "queried": 36, "briefing": 2, "radar": 4}, {"label": "11-30 (週一)", "queried": 36, "briefing": 9, "radar": 8}, {"label": "12-01 (週二)", "queried": 36, "briefing": 24, "radar": 8}];
+    const TREND_SERIES = [{"label": "11-30 (週一)", "queried": 36, "briefing": 9, "radar": 8}, {"label": "12-01 (週二)", "queried": 36, "briefing": 24, "radar": 8}, {"label": "12-02 (週三)", "queried": 34, "briefing": 23, "radar": 8}, {"label": "12-03 (週四)", "queried": 38, "briefing": 23, "radar": 8}, {"label": "12-04 (週五)", "queried": 37, "briefing": 33, "radar": 8}, {"label": "12-05 (週六)", "queried": 37, "briefing": 35, "radar": 8}, {"label": "12-06 (週日)", "queried": 37, "briefing": 16, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "ai_hub_bookmarks_v1_1";
+
+    try {
+      if (window.self === window.top) {
+        const rm = JSON.parse(localStorage.getItem("daily_ai_info_hub_read_dates_v1") || "{}");
+        rm["2026-11-28"] = true;
+        localStorage.setItem("daily_ai_info_hub_read_dates_v1", JSON.stringify(rm));
+      }
+    } catch (e) {}
 
     let storedBookmarks = {};
     try { storedBookmarks = JSON.parse(localStorage.getItem(BOOKMARK_STORAGE_KEY) || "{}"); } catch (e) {}

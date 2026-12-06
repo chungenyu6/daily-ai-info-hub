@@ -638,27 +638,61 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       renderArchiveList();
     }
 
+    const READ_DATES_KEY = "daily_ai_info_hub_read_dates_v1";
+
+    function readReadDates() {
+      try {
+        const raw = localStorage.getItem(READ_DATES_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function markDateRead(dateStr, isRead = true) {
+      if (!dateStr) return;
+      const map = readReadDates();
+      if (isRead) map[dateStr] = true;
+      else delete map[dateStr];
+      try { localStorage.setItem(READ_DATES_KEY, JSON.stringify(map)); } catch (e) {}
+    }
+
     function renderArchiveList() {
       const q = document.getElementById("archiveDateSearch").value.trim().toLowerCase();
+      const readMap = readReadDates();
       const filtered = PORTAL_RUNS.filter(r => !q || (r.date + " " + r.weekday + " " + r.summary_snippet).toLowerCase().includes(q));
       document.getElementById("archiveDateList").innerHTML = filtered.length ? filtered.map(r => {
         const active = r.date === portalState.selectedDate;
+        const isRead = !!readMap[r.date];
         const okRate = r.failed === 0;
         const topVenueCount = (r.radar_papers || []).filter(p => p.source_origin === "Top Venue").length;
+        const cardSurface = isRead
+          ? "bg-slate-100 hover:bg-slate-200/70 text-slate-500 border-slate-200"
+          : "bg-white hover:bg-slate-50 text-slate-900 border-slate-200 shadow-sm";
+        const desktopActive = active ? "lg:bg-slate-900 lg:text-white lg:border-slate-900 lg:shadow-sm" : "";
+        const badgeTone = okRate
+          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+          : "bg-amber-50 text-amber-800 border border-amber-200";
+        const badgeActive = active ? "lg:bg-white/15 lg:text-white lg:border-0" : "";
+        const dotCls = isRead
+          ? "bg-slate-300/80 hover:bg-slate-400"
+          : "bg-sky-500 ring-2 ring-sky-100 hover:bg-sky-600";
         return `
           <button type="button" data-run-date="${escapeHtml(r.date)}" data-run-path="${escapeHtml(r.path)}"
-            class="run-select-btn w-full text-left p-3.5 lg:p-3 rounded-xl border transition ${active ? "bg-white border-slate-200 shadow-sm lg:bg-slate-900 lg:text-white lg:border-slate-900" : "bg-white lg:bg-slate-50 hover:bg-slate-100 text-slate-900 border-slate-200"}">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="font-bold text-sm">${escapeHtml(r.date)} <span class="text-xs font-normal opacity-75">${escapeHtml(r.weekday)}</span></span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${active ? (okRate ? "bg-emerald-50 text-emerald-700 border border-emerald-200 lg:bg-white/15 lg:text-white lg:border-0" : "bg-amber-50 text-amber-800 border border-amber-200 lg:bg-white/15 lg:text-white lg:border-0") : (okRate ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-amber-50 text-amber-800 border border-amber-200")}">
+            class="run-select-btn relative w-full text-left p-3.5 lg:p-3 rounded-xl border transition ${cardSurface} ${desktopActive}">
+            <span role="button" tabindex="0" data-toggle-read="${escapeHtml(r.date)}" title="${isRead ? "標記為未讀" : "標記為已讀"}"
+              class="read-toggle-dot absolute top-2 right-2 w-2.5 h-2.5 rounded-full transition ${dotCls}"></span>
+            <div class="flex items-center justify-between gap-2 mb-1 pr-4">
+              <span class="font-bold text-sm ${isRead && !active ? "text-slate-600" : ""}">${escapeHtml(r.date)} <span class="text-xs font-normal opacity-75">${escapeHtml(r.weekday)}</span></span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${badgeTone} ${badgeActive}">
                 ${escapeHtml(r.coverage_rate)}
               </span>
             </div>
             <div class="text-[11px] ${active ? "text-slate-500 lg:text-slate-300" : "text-slate-500"} mb-1">
               情報 ${r.briefing_count} 筆 · 論文 ${r.radar_count} 篇${topVenueCount ? ` (含頂會 ${topVenueCount})` : ""}
             </div>
-            <p class="text-[11px] line-clamp-2 ${active ? "text-slate-600 lg:text-slate-300" : "text-slate-600"}">${escapeHtml(r.summary_snippet)}</p>
-            <div class="lg:hidden mt-2 text-[11px] font-semibold text-sky-700">點擊開啟當日完整日報 →</div>
+            <p class="text-[11px] line-clamp-2 ${active ? "text-slate-600 lg:text-slate-300" : (isRead ? "text-slate-500" : "text-slate-600")}">${escapeHtml(r.summary_snippet)}</p>
+            <div class="lg:hidden mt-2 text-[11px] font-semibold ${isRead ? "text-slate-500" : "text-sky-700"}">點擊開啟當日完整日報 →</div>
           </button>`;
       }).join("") : '<div class="text-xs text-slate-500 text-center py-6">找不到符合的日期紀錄。</div>';
     }
@@ -992,13 +1026,35 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
     document.getElementById("archiveDateSearch").addEventListener("input", renderArchiveList);
     document.getElementById("archiveDateList").addEventListener("click", e => {
+      const dot = e.target.closest(".read-toggle-dot");
+      if (dot) {
+        e.stopPropagation();
+        const d = dot.dataset.toggleRead;
+        const map = readReadDates();
+        markDateRead(d, !map[d]);
+        renderArchiveList();
+        return;
+      }
       const btn = e.target.closest(".run-select-btn");
       if (!btn) return;
+      markDateRead(btn.dataset.runDate, true);
       if (window.innerWidth < 1024 && btn.dataset.runPath) {
         window.location.href = btn.dataset.runPath;
         return;
       }
       selectArchiveDate(btn.dataset.runDate);
+    });
+    document.getElementById("btnOpenLatestTab").addEventListener("click", () => {
+      if (PORTAL_RUNS.length) {
+        markDateRead(PORTAL_RUNS[0].date, true);
+        renderArchiveList();
+      }
+    });
+    document.getElementById("btnViewerExternal").addEventListener("click", () => {
+      if (portalState.selectedDate) {
+        markDateRead(portalState.selectedDate, true);
+        renderArchiveList();
+      }
     });
     window.matchMedia("(min-width: 1024px)").addEventListener("change", e => {
       if (e.matches && portalState.selectedDate) selectArchiveDate(portalState.selectedDate);
@@ -1078,11 +1134,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     function syncBookmarksLive() {
       refreshBookmarkCounts();
+      renderArchiveList();
       if (portalState.activeTab === "saved") renderSavedHub();
       if (portalState.activeTab === "search") renderGlobalSearch();
     }
     window.addEventListener("storage", syncBookmarksLive);
     window.addEventListener("focus", syncBookmarksLive);
+    window.addEventListener("pageshow", syncBookmarksLive);
     window.addEventListener("message", e => {
       if (e && e.data && e.data.type === "daily_ai_info_hub_bookmarks_updated") {
         syncBookmarksLive();
