@@ -1,0 +1,18 @@
+# Live Execution Coverage Audit (`daily-ai-info-hub` v1.4 / AOS v1.5)
+- **Status**: `DEGRADED_36_OF_40` (36/40 active registry units queried successfully, including all 4 Taiwan defense/UAV sources; `OpenReview`, `Semantic Scholar`, `IEEE Xplore`, and `ACM DL` marked `failed` due to ChallengeRequiredError/SPA-only rendering/rate-limit/anti-bot blocking; `Gmail personal` OAuth live and verified; 5 parallel worker subagents executed via `invoke_subagent`).
+- **Execution Timestamp (Actual Cutoff)**: `2026-12-07T08:00:08-06:00` (`2026-12-07T14:00:08+00:00` UTC).
+- **Configuration Read**: `AGENTS.md` (`v1.4`), `config/AOS.md` (`v1.5`), `config/SOURCES.yaml` (40 registry units), `config/RESEARCH_PROFILE.md`, `config/venues.json`, `state/dedup_index.jsonl` (70 prior records across 72 lines).
+- **Venue Tracker Status**: Live check of `https://raw.githubusercontent.com/chungenyu6/venue-tracker/main/conference_tracker.md` succeeded (`HTTP 200`, `18,720 bytes`), confirming `Last updated: 2026-11-01` matches local `config/venues.json` (26 whitelisted venues).
+- **Gmail Personal Connector**:
+  - Authenticated via `google-workspace` MCP (`gmail.readonly` OAuth token stored locally outside repo).
+  - 14 messages matched (`newer_than:1d -in:spam -in:trash -from:linkedin.com`); 10 non-AI personal/legal/travel/job/commercial emails strictly excluded; extracted 4 AI/tech/business newsletters (`Latent Space 12/06`, `TLDR 12/07`, `TLDR Founders 12/07`, `TLDR Marketing 12/07`) using sanitized public web URLs only, and separated 1 `OpenAI Math` preprint lead out of `briefing_items`.
+- **Query Execution Breakdown (40 Registry Units)**:
+  - `success_results`: 21 (Gmail personal 1, Official Defense/Gov 6 [DARPA, DIU, DoD/CDAO, NIST, MND/DIO, Space ChiaYi], Official Tech/Cloud 5 [OpenAI, Microsoft, NVIDIA, AWS, Google Cloud], Academic Core 5 [arXiv, alphaXiv, Hugging Face, PMLR, other formal proceedings], Auxiliary 4 [OpenAlex, ACL Anthology, CVF, author GitHub])
+  - `success_empty`: 15 (Official Defense/Gov 11 [Anduril, Palantir, Shield AI, Skydio, AeroVironment, Lockheed Martin, RTX, ARL, AFRL, NCSIST, Tron Future], Official Tech/Cloud 4 [Anthropic, Google DeepMind, Meta, Azure])
+  - `failed`: 4 (`OpenReview` `api2.openreview.net` HTTP 403 `ChallengeRequiredError` & SPA shell without full abstract/PDF; `Semantic Scholar` API HTTP 429 & web 202 AWS WAF; `IEEE Xplore` APM bot challenge & `/rest/search` HTTP 418; `ACM DL` HTTP 403 Cloudflare — none yielded directly verifiable full abstracts/PDFs)
+  - `not_queried`: 0
+  - **Query Execution Rate**: `36/40` (`90.0%`).
+- **Deduplication & Radar Accounting**:
+  - Prior records in `state/dedup_index.jsonl`: 70
+  - New papers added to `state/dedup_index.jsonl`: 8 (`EACL2026:2026.eacl-long.208`, `RSS2026:p183`, `arXiv:2612.07719`, `arXiv:2612.07281`, `arXiv:2612.06884`, `HF:2612.07271`, `alphaXiv:2612.06756`, `HF:2612.07395`), bringing total to 78 records.
+  - Cross-source & multi-day duplicates excluded: all `2026-12-01`–`2026-12-06` briefing items (including `Anduril Project Hydra`, `USAF/DIU MMA 7 vendors`, `Palantir Grok 4.6/4.7 & Ontology MCP`, `OpenAI × Anthropic Cryptography Joint Statement`, `DeepMind formal-papers`, `AWS Bedrock GLM 5.4 & Interconnect GA`, `Anthropic IPO/science workbench` sitemap backdated entries, etc.), pure research leads separated from `briefing_items` (`OpenAI Math Exotic four-spheres`, DeepMind `AutoHoney` / `WeatherNext 3` / `Commitment tuning`), and all 70 prior `dedup_index.jsonl` papers.

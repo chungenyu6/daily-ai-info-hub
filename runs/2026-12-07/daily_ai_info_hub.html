@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>daily-ai-info-hub v1.4 (AOS v1.5) · 2026-12-07 每日增量儀表板</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans TC', sans-serif; background: #f8fafc; color: #0f172a; }
+    .tab-btn-active { background: #0f172a; color: #ffffff; }
+    .tab-btn-idle { background: #ffffff; color: #475569; }
+    .tab-btn-idle:hover { background: #f1f5f9; color: #0f172a; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <a href="../../index.html" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+            ← 返回總覽主頁
+          </a>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+            v1.4 (AOS v1.5) · Local &amp; GitHub Pages
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-500/20 text-sky-300 border border-sky-500/30">
+            2026-12-07 每日增量 (Delta)
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
+            Cutoff: 2026-12-07 08:00 CST
+          </span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">daily-ai-info-hub 每日情報儀表板</h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">已排除既有重複項目，彙整台灣 MND/MOA EXPO、USAF CDSO 改組、NIST PQC 提前淘汰預告、Gmail 24h 精選電子報、AWS Assurance、Microsoft Frontier Tuning 與雙軌研究雷達（36/40 成功；4 項學術庫受阻）</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
+          <div class="text-[11px] text-slate-400">來源查詢率</div>
+          <div class="text-lg font-bold text-emerald-400">36 / 40</div>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
+          <div class="text-[11px] text-slate-400">今日非論文增量</div>
+          <div class="text-lg font-bold text-white">36</div>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
+          <div class="text-[11px] text-slate-400">新增論文雷達</div>
+          <div class="text-lg font-bold text-sky-400">8</div>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
+          <div class="text-[11px] text-slate-400">已收藏</div>
+          <div class="text-lg font-bold text-amber-400" id="kpiSavedCount">0</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-amber-50 border-b border-amber-200 text-amber-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+      <div class="flex items-start sm:items-center gap-2">
+        <span class="shrink-0 px-2 py-0.5 rounded font-semibold bg-amber-200 text-amber-950">部分降級</span>
+        <span><strong>Gmail personal</strong>、26 項美台官網與 5 項核心學術來源皆已完成查詢（<code>36/40</code> 正常，含台灣 <code>NCSIST</code>、<code>MND/DIO</code>、<code>亞創中心</code>與<code>創未來</code>）；學術來源 <strong>OpenReview</strong>（<code>api2.openreview.net</code> HTTP 403 <code>ChallengeRequiredError</code>／網頁 SPA 殼層無完整摘要）、<strong>Semantic Scholar</strong>（API HTTP 429／網頁 202 AWS WAF）、<strong>IEEE Xplore</strong>（APM 反爬蟲／<code>/rest/search</code> HTTP 418）與 <strong>ACM DL</strong>（HTTP 403 Cloudflare 封鎖）無法驗證論文原文，已如實標記為 <code>failed</code>；<strong>Venue Tracker</strong> 已即時驗證 <code>conference_tracker.md</code>（<code>2026-11-01</code> 版本，與本地 <code>config/venues.json</code> 26 個頂會一致）。</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap gap-2" role="tablist">
+      <button type="button" data-tab="briefing" class="tab-btn tab-btn-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">
+        今日增量總覽 (36)
+      </button>
+      <button type="button" data-tab="radar" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200">
+        Research Radar 雙軌 (8)
+      </button>
+      <button type="button" data-tab="coverage" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-slate-200">
+        來源覆蓋與跨日趨勢 (40)
+      </button>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+    <section id="tab-briefing" class="space-y-5">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm">
+        <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-2">今日核心增量（Daily Digest）· 2026-12-07 Delta</h2>
+        <p class="text-sm text-slate-700 leading-relaxed">本輪透過 5 路並行 Worker 完成全 <strong>40</strong> 項來源稽核（<code>36/40</code> 查詢成功、<code>4</code> 項學術入口受阻）：(1) <strong>防務無人載具與機構轉型</strong>：<a href="https://www.mnd.gov.tw/news/mnd/88404" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">國防部副部長徐斯儉</a>視導 2026 MOA EXPO，體驗中科院 T112 與刺針飛彈模擬器並強調無人機智慧飛控與酬載模組化；7 日回補納入美國空軍部將 CDAO 更名為 <a href="https://www.af.mil/News/Article-Display/Article/4668794/department-of-the-air-force-redesignates-chief-data/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Chief Data and Super Intelligence Office (CDSO)</a> 呼應五角大廈 SIO 改組，以及 <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">NIST 聲明</a>預告提前淘汰傳統量子脆弱演算法（與 <a href="https://thezvi.substack.com/p/ai-makes-breakthroughs-in-cryptography" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Zvi 密碼學分析</a>互補）。(2) <strong>代理工程、可靠度與企業合規</strong>：<a href="https://latent.space/p/aisys/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Latent Space</a> 提出「AI 系統工程」四維瓶頸與限制理論分析；<a href="https://www.microsoft.com/insidetrack/blog/tuning-ai-agents-for-complex-hr-work-at-microsoft/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Microsoft HR Frontier Tuning</a> 實測將複雜代理成功率由 13% 推升至 87%；<a href="https://aws.amazon.com/blogs/security/announcing-the-general-availability-of-aws-assurance/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">AWS Assurance</a> 正式上線支援 AgentCore 全時合規稽核；<a href="https://glass.ramp.com/news/table-stakes-for-proactive-agents" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Ramp Glass</a> 揭露主動式代理以確定性閘門與隱性編輯訊號取代低於 3% 的顯式評分；<a href="https://www.saastr.com/an-ai-sdr-vendor-sent-me-3-ai-sdr-emails-in-6-days-here-are-8-things-wrong-with-them/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">SaaStr</a> 與 <a href="https://www.michalprzadka.com/blog/factory-worker" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Software Factory</a>（單客戶週均 250 PR）分別呈現自主執行護欄與審碼瓶頸移除實例。(3) <strong>雲端基建、模型與產業財務</strong>：<a href="https://blogs.nvidia.com/blog/grid-data-centers/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">NVIDIA DSX</a> 電網協同架構估可釋放 100 GW 美國電網容量，同時 <a href="https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">WSJ</a> 報導 NVIDIA 因內控重大缺失延後季度財報；<a href="https://cloud.google.com/blog/products/networking/inside-googles-self-healing-global-network-for-the-ai-era/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">Google Cloud Protective ReRoute</a> 最高降低 84% 斷線時間；<a href="https://openai.com/index/the-demand-for-frontier-intelligence" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">OpenAI</a> 揭企業前沿推理週請求 7 個月暴增 3.5 倍並傳於 IPO 前改以時間折現營收為北極星指標；<a href="https://danicat.dev/posts/the-death-and-rebirth-of-mcp/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">MCP Apps / Skills (SEP-1865/2640)</a> 與 <a href="https://www.potluria.com/blog/local-models-are-good-enough-now" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">24GB 單卡跑 Qwen3.8-27B</a> 同步推進端到端生態。(4) <strong>雙軌研究雷達與今日截止</strong>：Top Venue 納入 <a href="https://aclanthology.org/2026.eacl-long.208/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">EACL 2026 · COREA/RLCC</a>（校準 SLM-LLM 級聯路由）與 <a href="https://roboticsproceedings.org/rss22/p183.html" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">RSS 2026 · Guaranteed IPP</a>（具不確定性保證的自主路徑規劃），搭配 6 篇 Preprints（遙測光譜自適應 Conformal Prediction、跨數十年時間漂移 UAV 地理定位、多代理協調失效診斷、開源行動安全護欄 MobileWorld-Safety、模型-介面共演化 CoEvo-RSI 與 MiniMax Sparse Attention 2）；<strong>今日（12/07）最後截止</strong>：<a href="https://www.diu.mil/work-with-us/submit-solution/PROJ00725" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">DIU Gauntlet II</a>、<a href="https://www.darpa.mil/work-with-us/opportunities/darpa-ps-26-138" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">DARPA IMR</a> 與 <a href="https://spacechiayi.tw/?p=4503" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">亞創中心交流會報名</a>。</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5" id="categoryFilters">
+            <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
+            <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
+            <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
+            <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
+            <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
+            <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="briefingSearch" type="search" placeholder="搜尋關鍵字..." class="w-full md:w-56 px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900" />
+            <button id="btnToggleSavedOnly" type="button" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">僅看已收藏</button>
+          </div>
+        </div>
+        <div class="text-xs text-slate-500">顯示 <span id="briefingMatchCount" class="font-semibold text-slate-800">0</span> 筆非論文情報增量（學術論文請見 Research Radar 分頁）</div>
+      </div>
+
+      <div id="briefingCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <section id="tab-radar" class="hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Research Radar · 2026-12-07 雙軌新增論文</h2>
+          <p class="text-xs text-slate-500">集中呈現 Preprints 與 2026/2027 Top Venue 論文，支援雙軌篩選、領域標籤與個人收藏同步。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-lg border border-slate-300 bg-slate-50 p-0.5" id="radarTrackFilters">
+            <button type="button" data-rtrack="all" class="rtrack-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white">雙軌全部</button>
+            <button type="button" data-rtrack="core" class="rtrack-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-white">個人研究相關</button>
+            <button type="button" data-rtrack="trend" class="rtrack-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-white">整體 AI 趨勢</button>
+          </div>
+          <select id="radarTagFilter" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-700">
+            <option value="all">全部領域標籤</option>
+            <option value="Calibration">Calibration</option>
+            <option value="Confidence Estimation">Confidence Estimation</option>
+            <option value="Adaptive Routing">Adaptive Routing</option>
+            <option value="Multi-Agent">Multi-Agent</option>
+            <option value="RLCC">RLCC</option>
+            <option value="Autonomous Systems">Autonomous Systems</option>
+            <option value="Uncertainty Quantification">Uncertainty Quantification</option>
+            <option value="Path Planning">Path Planning</option>
+            <option value="Gaussian Process">Gaussian Process</option>
+            <option value="Robotics">Robotics</option>
+            <option value="Remote Sensing">Remote Sensing</option>
+            <option value="Conformal Prediction">Conformal Prediction</option>
+            <option value="Edge AI">Edge AI</option>
+            <option value="UAV">UAV</option>
+            <option value="GNSS-denied">GNSS-denied</option>
+            <option value="Geo-Localization">Geo-Localization</option>
+            <option value="AI Reliability">AI Reliability</option>
+            <option value="Failure Detection">Failure Detection</option>
+            <option value="Agent Safety">Agent Safety</option>
+            <option value="Benchmark">Benchmark</option>
+            <option value="Open Source">Open Source</option>
+            <option value="AI 趨勢">AI 趨勢</option>
+            <option value="Recursive Self-Improvement">Recursive Self-Improvement</option>
+            <option value="AI Agents">AI Agents</option>
+            <option value="Co-Evolution">Co-Evolution</option>
+            <option value="Long-Context">Long-Context</option>
+            <option value="Sparse Attention">Sparse Attention</option>
+            <option value="AI Systems">AI Systems</option>
+          </select>
+          <button id="btnToggleRadarSavedOnly" type="button" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">僅看已收藏</button>
+        </div>
+      </div>
+      <div id="radarOriginStats" class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm flex flex-wrap items-center gap-2 text-xs"></div>
+      <div id="radarCards" class="space-y-4"></div>
+    </section>
+
+    <section id="tab-coverage" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">2026-12-07 來源查詢狀態 (40 項)</h3>
+          <div class="relative h-72"><canvas id="chartCoverageStatus"></canvas></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">跨日情報與論文趨勢 (7 日)</h3>
+          <div class="relative h-72"><canvas id="chartMultiDayTrend"></canvas></div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">完整來源覆蓋與超連結明細表 (40 項)</h3>
+            <p class="text-xs text-slate-500">所有來源皆附帶 <code>config/SOURCES.yaml</code> 固定官方網址超連結，點擊即可開啟實際檢索頁面查核。</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="coverageStatusFilter" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
+              <option value="all">全部狀態 (40)</option>
+              <option value="success_results">success_results (21)</option>
+              <option value="success_empty">success_empty (15)</option>
+              <option value="failed">failed (4)</option>
+              
+            </select>
+            <input id="coverageSearch" type="search" placeholder="搜尋來源名稱或查詢詞..." class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg" />
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 bg-slate-50">
+                <th class="py-2 px-3 font-semibold">來源 (Source)</th>
+                <th class="py-2 px-3 font-semibold">狀態</th>
+                <th class="py-2 px-3 font-semibold">時間窗</th>
+                <th class="py-2 px-3 font-semibold">查詢式 / 備註</th>
+              </tr>
+            </thead>
+            <tbody id="coverageTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const BRIEFING_ITEMS = [
+  {
+    "id": "mnd-moa-expo-20261206",
+    "category": "UAV / Defense AI",
+    "title": "國防部副部長徐斯儉參訪 2026 MOA EXPO：體驗中科院射擊／飛彈模擬器，強調無人機智慧飛控與酬載模組化",
+    "source": "MND/DIO",
+    "date": "2026-12-06",
+    "url": "https://www.mnd.gov.tw/news/mnd/88404",
+    "summary": "國防部副部長徐斯儉於 12 月 6 日視導台北世貿一館「2026 MOA EXPO」國軍與民間展區，赴國家中山科學研究院攤位實際體驗「T112 步槍射擊訓練模擬器」及「人攜式刺針飛彈訓練模擬器」，檢視結合虛擬場景、環境模擬與數位化訓練紀錄之自主模擬訓練研發成果；並與民間無人機廠商交流，指出無人機產業正朝向機體輕量化、飛行控制智慧化、影像傳輸與酬載設備模組化及多感測器整合方向推進，拓展勘查與巡檢等多元任務。",
+    "relevance": "追蹤台灣國防部與中科院最新實戰模擬訓練系統及無人機智慧飛控、酬載模組化發展動向。",
+    "badge": "Simulation / Modular UAV"
+  },
+  {
+    "id": "daf-cdso-redesignation-backfill",
+    "category": "UAV / Defense AI",
+    "title": "美國空軍部將 Chief Data and AI Office 更名為「Chief Data and Super Intelligence Office (CDSO)」（7d 回補）",
+    "source": "DoD/CDAO",
+    "date": "2026-12-04",
+    "url": "https://www.af.mil/News/Article-Display/Article/4668794/department-of-the-air-force-redesignates-chief-data/",
+    "summary": "美國空軍部（Department of the Air Force，涵蓋美國空軍與太空軍）於 12 月 4 日宣布將原 Chief Data and Artificial Intelligence Office 正式更名為「Chief Data and Super Intelligence Office（CDSO）」，由 Susan K. Davenport 續任首席資料暨超智慧長，持續推動企業資料治理、加速作戰擊殺鏈（kill chains）與空軍及太空軍決策支援。此編組調整與五角大廈將原 CDAO 轉型為 Super Intelligence Office（SIO，網域 SI.mil）並全面以「Super Intelligence（SI）」取代 AI 用語之政策一致。",
+    "relevance": "掌握美軍 CDAO 體系改組為 SIO (SI.mil) 與空軍／太空軍數位暨智慧作戰指揮架構演變。",
+    "badge": "DoD / CDAO → SIO"
+  },
+  {
+    "id": "nist-pqc-statement-backfill",
+    "category": "AI Reliability / Eval",
+    "title": "NIST 發布加密安全最新研究影響聲明：肯定 PQC 標準並預告大幅提前傳統量子脆弱演算法淘汰時程（7d 回補）",
+    "source": "NIST",
+    "date": "2026-12-03",
+    "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
+    "summary": "針對 Anthropic 與美國國家安全局（NSA）近期揭露前沿 AI／Super Intelligence（SI）數學分析能力與量子運算加速進展，NIST 於 12 月 3 日發布官方聲明表示已評估 Anthropic 相關研究成果，對現行已發布之後量子密碼（PQC）標準安全性仍具信心。惟鑑於 SI 分析工具與量子運算進展迅速，NIST 敦促公私部門立即加速高風險與關鍵系統遷移至 PQC，並宣布將重估傳統量子脆弱加密演算法之安全年限，於近期發布更為積極的淘汰時程（deprecation timeline）。",
+    "relevance": "與 12/05 OpenAI × Anthropic 聯合密碼聲明相互印證，呈現聯邦標準機構因應前沿模型密碼分析能力突破的政策時程收緊。",
+    "badge": "PQC / AI Security"
+  },
+  {
+    "id": "zvi-ai-cryptography-pqc-20261207",
+    "category": "AI Reliability / Eval",
+    "title": "Zvi Mowshowitz 評析 AI 密碼學突破與 NSA PQC 警報：現網加密演算法尚未被破解",
+    "source": "Gmail · TLDR",
+    "date": "2026-12-07",
+    "url": "https://thezvi.substack.com/p/ai-makes-breakthroughs-in-cryptography",
+    "summary": "針對 12/05 OpenAI 與 Anthropic 密碼學聯合聲明及 NSA 後量子密碼（PQC）遷移警報，Zvi Mowshowitz 發布長文統整各方技術解讀與風險評估（2026-12-05），指出目前主流部署的加密演算法尚未被實質「破解」，部分媒體報導有過度渲染之虞，但未公開前沿模型在密碼數學弱點發掘上的進展已使系統安全壽命預期大幅縮短，驗證加速 PQC 遷移之必要性。",
+    "relevance": "對昨日收錄之 OpenAI×Anthropic 密碼學聯合聲明提供風險脈絡校正，區分真實技術進展與誇大解讀。",
+    "badge": "Crypto / PQC Analysis"
+  },
+  {
+    "id": "microsoft-hr-frontier-tuning-backfill",
+    "category": "AI Reliability / Eval",
+    "title": "Microsoft HR 以 Frontier Tuning 調校複雜企業代理：A/B 實測任務成功率從 13% 躍升至 87%（7d 回補）",
+    "source": "Microsoft",
+    "date": "2026-12-03",
+    "url": "https://www.microsoft.com/insidetrack/blog/tuning-ai-agents-for-complex-hr-work-at-microsoft/",
+    "summary": "Microsoft 員工體驗（HR）團隊導入 Frontier Tuning，將企業政策、工作流程、工具限制與人類專業成功標準封裝進代理學習與評測環境，應用於新進員工報到與危機應變等高複雜度流程。經第三方團隊於同一組任務執行 A/B 測試，一般基礎模型成功率僅 13%，導入 Frontier Tuning 後提升至 87%。",
+    "relevance": "以企業級對照實驗量化領域知識與護欄調校對代理可靠度的決定性影響，補齊 12/05 InsideTrack 報導未涵蓋之實證數據。",
+    "badge": "Frontier Tuning / Eval"
+  },
+  {
+    "id": "aws-assurance-ga-backfill",
+    "category": "AI Reliability / Eval",
+    "title": "AWS Assurance 全面上線（GA）：鎖定 Amazon Bedrock AgentCore 代理與動態雲端環境實現全時合規稽核（7d 回補）",
+    "source": "AWS",
+    "date": "2026-12-01",
+    "url": "https://aws.amazon.com/blogs/security/announcing-the-general-availability-of-aws-assurance/",
+    "summary": "針對自主 AI 代理高速運作導致雲端組態頻繁偏離合規的治理盲區，AWS 正式推出 AI 驅動持續合規服務 AWS Assurance。該服務跨帳號與區域持續掃描環境（優先支援 Amazon Bedrock AgentCore 建置之代理），將技術與非技術控制證據自動對應至逾 15 項內建規範（SOC 2、PCI DSS、NIST 800-53 及自訂 AI 框架），並輸出依優先級排序的修復建議。",
+    "relevance": "解決自主代理動態生成資源與權限變更引發的合規漂移風險，將 AI 代理納入自動化連續治理（Continuous GRC）。",
+    "badge": "Agent Compliance / GRC"
+  },
+  {
+    "id": "latent-space-ai-systems-engineering-20261206",
+    "category": "AI Reliability / Eval",
+    "title": "The Case for AI Systems Engineering（從 AI 工程邁向 AI 系統工程：突破四維瓶頸與限制理論）",
+    "source": "Gmail · Latent Space",
+    "date": "2026-12-06",
+    "url": "https://latent.space/p/aisys/",
+    "summary": "swyx 彙整 NeurIPS 2026／AI Engineer Sydney 主題演講提出「AI 系統工程（AI Systems Engineering）」框架：針對企業 AI 投資巨大卻僅估計推升 2026 年 GDP 0.1% 之產出落差，將 AI 系統障礙拆解為智慧（Intelligence）、效率（Efficiency）、上下文（Context）與吞吐量（Throughput）四個瓶頸維度，並結合限制理論（ToC）、Little's Law、Kingman 公式與 Donella Meadows 系統槓桿點指出：過度將未驗收 PR 與長程變異性塞入瓶頸將導致週期呈非線性暴增，唯有建立即時效能／Token 遙測回饋迴路與可自我組織的代理架構（如 Metaharness、Autoresearch）才能真正消除系統制約。",
+    "relevance": "為多代理與長程自主工作流之效能瓶頸、可靠性－成本權衡及自我演化系統回饋設計提供具體系統工程分析框架。",
+    "badge": "AI Systems Engineering"
+  },
+  {
+    "id": "tldr-software-factory-250-prs-20261207",
+    "category": "AI Reliability / Eval",
+    "title": "「I Am a Factory Worker Now」：人工退出逐行審碼之高吞吐軟體工廠實作（單客戶週均 250 筆 PR 合併）",
+    "source": "Gmail · TLDR",
+    "date": "2026-12-07",
+    "url": "https://www.michalprzadka.com/blog/factory-worker",
+    "summary": "工程實踐者 Michał Prządka 分享歷時六個月、投入數十億 Token 實驗建置「軟體工廠（Software Factory）」的架構心法（2026-12-06）：指出開發者若仍逐行閱讀代理撰寫的程式碼將成為系統最大瓶頸；其將工程角色轉向管線與驗證機制設計，令代理自主交付變更，單一客戶每週可穩定合併約 250 筆 Pull Request，產能上限主要取決於 Token 預算投入。",
+    "relevance": "呼應 AI 系統工程中「人工審碼瓶頸移除」與自動化驗證管線設計的實務落地經驗。",
+    "badge": "Software Factory"
+  },
+  {
+    "id": "ramp-glass-proactive-agents-20261207",
+    "category": "AI Reliability / Eval",
+    "title": "Ramp 工程解析主動式代理 Glass 架構：顯式評分低於 3%，改採編輯與核准隱性訊號驅動演進",
+    "source": "Gmail · TLDR Founders",
+    "date": "2026-12-07",
+    "url": "https://glass.ramp.com/news/table-stakes-for-proactive-agents",
+    "summary": "Ramp 團隊詳解企業「Always-on」主動式代理 Glass 的三階段架構（2026-12-04）：由排程檢查與應用事件喚醒代理，例行更新直接交由確定性程式碼處理，僅在需要專業判斷時才呼叫語言模型；因使用者明確給予讚／倒讚的比例低於 3%，團隊改從人工編輯、核准與忽略建議等隱性回饋訊號持續校準代理行為。",
+    "relevance": "極具參考價值之生產級主動式代理設計範式：結合確定性代碼閘門與隱性人類回饋校準（Implicit Feedback）。",
+    "badge": "Proactive Agents"
+  },
+  {
+    "id": "saastr-ai-sdr-failure-modes-20261207",
+    "category": "AI Reliability / Eval",
+    "title": "SaaStr 實測 AI SDR 代理翻車實錄：6 天寄出 3 封錯誤信件揭露 8 大治理與上下文缺失",
+    "source": "Gmail · TLDR Founders",
+    "date": "2026-12-07",
+    "url": "https://www.saastr.com/an-ai-sdr-vendor-sent-me-3-ai-sdr-emails-in-6-days-here-are-8-things-wrong-with-them/",
+    "summary": "SaaStr 作者實錄某 AI SDR 供應商代理於 6 天內連發 3 封問題外聯信件，歸納出過時資料、缺乏個人化、向既有付費客戶推銷、模板化跟進與欠缺節假日情境意識等 8 大失效模式，凸顯缺乏 CRM 狀態檢查與人工／規則護欄的商用代理極易傷害品牌信任。",
+    "relevance": "為代理系統在外部自動化執行（Outreach / Action Execution）前的狀態校驗與護欄設計提供具體反面教材。",
+    "badge": "Agent Failure / Eval"
+  },
+  {
+    "id": "will-larson-security-strategy-20261207",
+    "category": "AI Reliability / Eval",
+    "title": "Will Larson 談風險加速時代的資安策略：因應 AI 加速漏洞挖掘之政策與維運實踐",
+    "source": "Gmail · TLDR",
+    "date": "2026-12-07",
+    "url": "https://lethain.com/security-strategy/",
+    "summary": "Will Larson 針對近期 NSA 警報與 AI 輔助漏洞發掘加速之趨勢撰文（2026-12-06），指出未來數年安全漏洞通報與發現速率將持續倍增，工程組織需建立結合治理政策、優先級分類與自動化修復管線的常態化資安維運策略。",
+    "relevance": "為 AI 加速資安攻防背景下之研發團隊安全治理與應變流程提供實務藍圖。",
+    "badge": "Security Strategy"
+  },
+  {
+    "id": "openai-demand-frontier-intelligence-backfill",
+    "category": "企業與產品",
+    "title": "OpenAI 經濟研究揭企業前沿推理模型需求：7 個月內活躍企業用戶週請求量暴增 3.5 倍且與 GDPval 增益正相關（7d 回補）",
+    "source": "OpenAI",
+    "date": "2026-12-02",
+    "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+    "summary": "OpenAI Economic Research 分析 2026 年 GPT-5.5（4 月）、GPT-5.6（7 月）與 GPT-6（9 月）發布前後企業用戶行為：自 4 月 20 日至 11 月 22 日，活躍企業用戶每週對大型前沿推理模型的請求量成長 3.5 倍（整體請求僅成長 1.4 倍），工程與 IT 等技術職能佔比最高（研究部門為企業平均之 1.18 倍）；跨 19 個部門實證顯示，GDPval 基準能力提升幅度與前沿模型使用占比成長呈正相關（r = 0.34）。",
+    "relevance": "以大規模商業用量數據連結評測基準（GDPval）進展與真實企業工作負載向長程推理模型的結構性轉移。",
+    "badge": "Enterprise Adoption / GDPval"
+  },
+  {
+    "id": "nvidia-codonfm-5b-backfill",
+    "category": "企業與產品",
+    "title": "NVIDIA 擴展開放 RNA 基礎模型家族：釋出 50 億參數 CodonFM-5B 與 CodonFM-5B-CDWT（7d 回補）",
+    "source": "NVIDIA",
+    "date": "2026-12-02",
+    "url": "https://developer.nvidia.com/blog/boost-protein-expression-and-predict-variant-effects-with-codonfm-5b/",
+    "summary": "NVIDIA 聯手 Arc Institute 與 Ansa Bio 擴大開放授權 RNA 基礎模型家族，推出 CodonFM-5B 與 CodonFM-5B-CDWT。模型以個別密碼子（codon）而非胺基酸進行詞元化，保留同義序列變異訊號；實驗顯示於 A549 人類上皮細胞中使 GFP 蛋白表現量提升近 4 倍、螢光素酶提升近 2 倍，並於 ClinVar 與 1,471 筆 COSMIC／gnomAD 癌症同義突變偵測基準勝過同類評估模型。",
+    "relevance": "追蹤 NVIDIA 開放權重科學基礎模型在密碼子級序列最佳化與蛋白質表現預測的工程落地成果。",
+    "badge": "Open RNA Models"
+  },
+  {
+    "id": "apple-ai-agent-app-store-20261207",
+    "category": "企業與產品",
+    "title": "Apple 評估推出「AI 代理應用程式商店」，須重塑 iOS 而非僅替換 iPhone 硬體",
+    "source": "Gmail · TLDR",
+    "date": "2026-12-07",
+    "url": "https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement",
+    "summary": "Bloomberg 報導指出 Apple 內部正討論打造專屬 AI 代理應用程式商店（AI Agent App Store），並指出 Apple 面對的關鍵挑戰是為 AI 時代徹底重塑核心作業系統 iOS，而非另尋取代 iPhone 的硬體載體；即使短期可能衝擊既有營收模式與部分忠實用戶習慣，若不推動自我革新，長期恐面臨平台被邊緣化的淘汰風險。",
+    "relevance": "追蹤行動作業系統龍頭在終端 AI 代理分發入口與平台商業模式轉型的戰略動向。",
+    "badge": "Agent Store / Apple"
+  },
+  {
+    "id": "local-models-24gb-gpu-20261207",
+    "category": "企業與產品",
+    "title": "地端小模型已跨過實用門檻：量化版 Inkling 2 Mini 與 Qwen3.8-27B 皆可於 24GB 顯卡跑視覺與 8-bit KV-cache",
+    "source": "Gmail · TLDR",
+    "date": "2026-12-07",
+    "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+    "summary": "工程師 Alec Potluri 實測分享（2026-12-06）以量化版 Qwen3.8-27B 與美系新模型 Inkling 2 Mini 取代雲端付費訂閱的經驗：兩者皆可在單張 24GB VRAM 消費級 GPU 上流暢運行、原生支援影像／視覺輸入並容納 8-bit 量化 KV-cache，反映邊緣與地端開放權重模型在隱私與成本自主上的顯著拐點。",
+    "relevance": "驗證 27B 級多模態模型於單卡 24GB VRAM 邊緣運算環境的可行性，貼合離線／邊緣部署需求。",
+    "badge": "Local Inference / 24GB"
+  },
+  {
+    "id": "android-18-beta-1-20261207",
+    "category": "企業與產品",
+    "title": "Google 釋出 Android 18 首個 Beta 版：導入雙週發布節奏、背景軟記憶體上限與無鎖 MessageQueue",
+    "source": "Gmail · TLDR",
+    "date": "2026-12-07",
+    "url": "https://developer.android.com/blog/posts/the-first-beta-of-android-18",
+    "summary": "Android 開發者部落格正式發布 Android 18 Beta 1（2026-12-04），啟動全新雙週 Beta 迭代週期。此版本延續 Android 17 記憶體管理基礎並針對背景服務導入每程序軟性記憶體上限（per-process soft memory limits），同時帶來全新系統 I/O API、全應用無鎖 MessageQueue、Android Runtime 預設時間導向 GC 與驗證更新，以及桌面視窗化與自適應裝置介面微調。",
+    "relevance": "掌握行動端執行環境在記憶體隔離、無鎖排程與系統 I/O 的底層演進，有助邊緣端與裝置端應用部署優化。",
+    "badge": "Android 18 Beta"
+  },
+  {
+    "id": "shopify-agentic-commerce-20261207",
+    "category": "企業與產品",
+    "title": "Shopify 產品副總裁解析 AI 代理電商趨勢：Q3 AI 導購訂單年增 3.3 倍，74% 落於前百大類目外",
+    "source": "Gmail · TLDR Founders & TLDR Marketing",
+    "date": "2026-12-07",
+    "url": "https://www.growth-memo.com/p/special-episode-shopifys-vp-product",
+    "summary": "Shopify 產品副總裁於 Growth Memo 訪談（2026-12-04）透露，Q3 由 AI 驅動的電商訂單量年增 3.3 倍（整體基期仍低），且 74% 之 AI 歸因購買來自前百大熱門類目之外的長尾商品；AI 購物代理多繞過首頁直接落於商品細節頁，迫使商家強化結構化商品規格、Shopify Catalog 索引與頁面視覺敘事。",
+    "relevance": "揭露代理商務（Agentic Commerce）對搜尋流量入口與長尾商品探索機制的實際量測數據。",
+    "badge": "Agentic Commerce"
+  },
+  {
+    "id": "beehiiv-ai-crawler-traffic-20261207",
+    "category": "企業與產品",
+    "title": "電子報不再只寫給人類：Beehiiv 30 天錄得 4.48 億次 AI 爬蟲請求對比 5.8 萬次人類造訪",
+    "source": "Gmail · TLDR Marketing",
+    "date": "2026-12-07",
+    "url": "https://creatoreconomy.so/p/are-newsletters-dead-or-just-not",
+    "summary": "Peter Yang 分析 AI 代理代讀趨勢對內容經濟的結構性衝擊（2026-12-03）：引述 Beehiiv 數據顯示 30 天內電子報網頁湧入高達 4.48 億次 AI 機器人請求，相較人類造訪僅 5.8 萬次，正動搖依賴開信率與點擊率的付費牆與廣告模式，創作者須轉向開放資訊層搭配個人觀點互動與贊助變現。",
+    "relevance": "量化呈現「Agent-first 網頁讀取」對內容分發基礎設施與流量結構的劇烈改變。",
+    "badge": "AI Traffic / Media"
+  },
+  {
+    "id": "google-meet-video-recaps-20261207",
+    "category": "企業與產品",
+    "title": "Google Meet 推出 AI 視訊摘要回顧（Video Recaps）：結合關鍵錄影片段與 AI 旁白",
+    "source": "Gmail · TLDR Founders",
+    "date": "2026-12-07",
+    "url": "https://workspaceupdates.googleblog.com/2026/12/catch-up-on-missed-meetings-with-video-recaps-in-Google-Meet.html",
+    "summary": "Google Workspace 公告（2026-12-03）為 Business／Enterprise Standard 與 Plus 英語會議推出預設開啟的 Video Recaps 功能：當開啟錄影與「Take notes for me」時，系統自動剪輯關鍵會議片段並搭配 AI 旁白重點摘要，連結附於會後郵件與日曆，並支援於 Google Vids 進一步修剪與依 Drive 權限控管。",
+    "relevance": "追蹤企業協作套件從純文字會議紀錄升級為多模態重點影音摘要的產品落地。",
+    "badge": "Google Workspace"
+  },
+  {
+    "id": "llm-ui-smells-20261207",
+    "category": "企業與產品",
+    "title": "LLM UI Smells 與避坑清單：移除無根據設計並降低人機互動認知負荷",
+    "source": "Gmail · TLDR",
+    "date": "2026-12-07",
+    "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+    "summary": "開源工程筆記整理 AI 應用常見的介面反模式（「LLM UI Smells」），主張刪除缺乏明確任務目的之過度裝飾與無效互動元件，讓工具在適當時機退至幕後、維持低干擾且高可預測性的使用者工作流。",
+    "relevance": "為開發者與代理產品團隊提供簡潔直覺的人機協作介面設計檢查表。",
+    "badge": "LLM UX"
+  },
+  {
+    "id": "slop-machine-editor-20261207",
+    "category": "企業與產品",
+    "title": "將「Slop Machine」當作高效編輯夥伴：AI 輔助專業寫作與改稿實戰工作流",
+    "source": "Gmail · TLDR",
+    "date": "2026-12-07",
+    "url": "https://felixrieseberg.com/the-slop-machine-is-a-great-editor/",
+    "summary": "Felix Rieseberg 撰文（2026-12-04）反駁由 AI 直接代筆粗糙文章的作法，強調優質文字仍仰賴人類反覆推敲，並示範如何以明確結構規範、批判性審閱提示與版本比對工具，將 LLM 定位為結構診斷與潤飾的協作編輯器。",
+    "relevance": "展示將生成式模型約束於「審閱與編輯輔助」而非全自動代寫的實用人機協作模式。",
+    "badge": "AI Writing Workflow"
+  },
+  {
+    "id": "bot-manage-email-20261207",
+    "category": "企業與產品",
+    "title": "Let a Bot Manage Your Email：主動式 AI 代理分流與優先級排序電子郵件實務",
+    "source": "Gmail · TLDR Founders",
+    "date": "2026-12-07",
+    "url": "https://davidcummings.org/2026/12/05/let-a-bot-manage-your-email",
+    "summary": "創業者 David Cummings 分享（2026-12-05）導入主動式 AI 代理自動化分類、摘要與排定電子郵件處理優先級的個人工作流經驗，縮減高階主管日常收件匣溝通摩擦。",
+    "relevance": "呈現個人生產力場景中主動式篩選代理的輕量部署模式。",
+    "badge": "Email Agent"
+  },
+  {
+    "id": "holiday-commercials-no-ai-20261207",
+    "category": "企業與產品",
+    "title": "節慶廣告吹起「去 AI 化」風潮：大型品牌改推真人製作挽回公眾好感",
+    "source": "Gmail · TLDR Marketing",
+    "date": "2026-12-07",
+    "url": "https://mashable.com/tech/holiday-commercials-say-no-to-ai",
+    "summary": "Mashable 報導（2026-12-04）指出，由於 AI 生成廣告在消費者端頻頻引發負評與疏離感，多家大型消費品牌在 2026 年底節慶檔期反其道而行，刻意主打純人類手工與實景製作以重建品牌情感連結。",
+    "relevance": "反映生成式影音在面向大眾消費市場時面臨的受眾信任與品牌風險邊界。",
+    "badge": "AI Sentiment"
+  },
+  {
+    "id": "nvidia-dsx-grid-data-centers-backfill",
+    "category": "Cloud / 基礎設施",
+    "title": "NVIDIA 解析電網協同 AI 工廠架構：DSX 支援 0.5% 彈性降載，估可為美國電網釋放 100 GW 容量（7d 回補）",
+    "source": "NVIDIA",
+    "date": "2026-12-03",
+    "url": "https://blogs.nvidia.com/blog/grid-data-centers/",
+    "summary": "NVIDIA 於 GTC Washington, D.C. 說明如何以 NVIDIA DSX 將傳統「全開／全關」資料中心轉型為可配合電網負載動態調節的「調光器（dimmer）」模式：將部分推論降速並把訓練移至離峰時段，每年僅於尖峰時段降載 0.5%（約 44 小時）即可望於美國電網釋出約 100 GW 可用容量；加州聖克拉拉 Eos 資料中心實證響應降載後，獲 Silicon Valley Power 核准將供電上限提升 25%（約 9 MW 增至 11 MW）。",
+    "relevance": "針對 AI 算力擴張最大瓶頸「電力併網與尖峰限電」，提供可量化之算力排程調度與電網擴容實務解方。",
+    "badge": "Grid-Aware AI Infra"
+  },
+  {
+    "id": "gcp-self-healing-network-backfill",
+    "category": "Cloud / 基礎設施",
+    "title": "Google Cloud 揭露 AI 時代自癒全球骨幹網路架構：Protective ReRoute 主機端繞道最高降 84% 斷線時間（7d 回補）",
+    "source": "Google Cloud",
+    "date": "2026-12-02",
+    "url": "https://cloud.google.com/blog/products/networking/inside-googles-self-healing-global-network-for-the-ai-era/",
+    "summary": "Google Cloud 詳解支撐分散式 AI 與關鍵工作負載之全球骨幹網路容錯設計：採管理、控制與資料平面嚴格解耦（上層受創時資料平面進入 fail-static 模式維持既有封包轉發）、5 年／3 年／3–6 個月多尺度前瞻容量規劃與「排空並驗證」維運協定；並透過主機端 Protective ReRoute 技術在光纖中斷時秒級偵測並繞行健康平行路徑，使收斂延遲與失敗導致的停機時間最高降低 84%。",
+    "relevance": "剖析超大規模雲端商在跨區域 AI 訓練與推理流量激增下確保網路高可用性與秒級自癒的核心工程實作。",
+    "badge": "Self-Healing AI Network"
+  },
+  {
+    "id": "mcp-apps-skills-sep-20261207",
+    "category": "Cloud / 基礎設施",
+    "title": "MCP 的死亡與重生：MCP Apps（SEP-1865）與 Skills over MCP（SEP-2640）重塑企業代理整合",
+    "source": "Gmail · TLDR",
+    "date": "2026-12-07",
+    "url": "https://danicat.dev/posts/the-death-and-rebirth-of-mcp/",
+    "summary": "Google 開發者關係工程師 Daniela Petruzalek 解析 Model Context Protocol（MCP）如何與 Agent Skills 互補演進（2026-12-04）：透過企業文件伺服器、可攜式 MCP Apps（SEP-1865，於程式代理旁開啟互動體驗）以及 Skills over MCP（SEP-2640，解決企業級技能封裝與分發難題），使 MCP 從早期純工具介面轉型為可治理的代理應用與技能標準。",
+    "relevance": "補足目前主流 MCP 協議在企業技能分發與安全協作介面上的最新標準規範（SEP-1865 / SEP-2640）。",
+    "badge": "MCP / Agent Skills"
+  },
+  {
+    "id": "shopify-bfcm-war-room-20261207",
+    "category": "Cloud / 基礎設施",
+    "title": "Shopify BFCM 戰情室工程架構：Cloudflare 與 Google 雙 CDN 撐起每秒 1,310 萬次尖峰請求",
+    "source": "Gmail · TLDR Founders",
+    "date": "2026-12-07",
+    "url": "https://shopify.engineering/bfcm-war-room",
+    "summary": "Shopify 工程團隊揭露（2026-12-04）2026 年黑五網一大促（BFCM）戰情室基礎設施實戰數據，系統於流量高峰期同時調度 Cloudflare 與 Google Cloud CDN 雙網路骨幹，穩定承受高達每秒 1,310 萬次（13.1M req/s）的極端併發請求。",
+    "relevance": "展示超大規模全球多雲／雙 CDN 邊緣流量調度與高可用韌性基準。",
+    "badge": "High-Scale Infra"
+  },
+  {
+    "id": "chrome-ecdsa-ca-distrust-20261207",
+    "category": "Cloud / 基礎設施",
+    "title": "Chrome 將於 3 月 15 日起停止信任採用 ECDSA P-256 金鑰之主流 HTTPS 憑證授權機構",
+    "source": "Gmail · TLDR",
+    "date": "2026-12-07",
+    "url": "https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/",
+    "summary": "Ars Technica 報導（2026-12-04）Google Chrome 宣布將於 3 月 15 日停止信任使用熱門 ECDSA P-256 金鑰之特定憑證授權機構（CA）根憑證，要求站點與雲端服務營運方提前盤點並輪替 TLS 憑證鏈以避免連線中斷。",
+    "relevance": "影響雲端 API、遠端代理端點與網頁服務之 TLS 憑證合規與連線可用性維護。",
+    "badge": "Web Security / PKI"
+  },
+  {
+    "id": "wsj-nvidia-internal-controls-delay-20261207",
+    "category": "產業財務",
+    "title": "WSJ：NVIDIA 因內部控制重大缺失延後發布季度財報，過往稽核報告可靠性受影響",
+    "source": "Gmail · TLDR",
+    "date": "2026-12-07",
+    "url": "https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645",
+    "summary": "華爾街日報（WSJ）報導指出，NVIDIA 因內部財務與內控機制存在重大缺失（material weaknesses），宣布延後提交季度財務報告，且因涉及執行長黃仁勳與另一名高階主管之相關行為，過往部分稽核報告已無法繼續作為信賴依據。",
+    "relevance": "AI 算力核心龍頭之公司治理與財報合規重大事件，對半導體供應鏈與資本市場具高度影響。",
+    "badge": "NVIDIA / Governance"
+  },
+  {
+    "id": "openai-ipo-time-discounted-revenue-20261207",
+    "category": "產業財務",
+    "title": "OpenAI 於 IPO 前要求員工以「時間折現營收（Time-Discounted Revenue）」作為北極星指標",
+    "source": "Gmail · TLDR",
+    "date": "2026-12-07",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-04/openai-tells-staff-to-target-revenue-as-north-star-before-ipo",
+    "summary": "Bloomberg 揭露 OpenAI 在籌備 IPO 前夕調整內部績效重心，要求團隊由單純衝刺用戶規模轉向優先推動近期實質營收成長，並以「時間折現營收（time-discounted revenue，衡量未來營收折現現值）」作為核心北極星指標，反映在激烈競爭下加速商業變現的資本市場壓力。",
+    "relevance": "揭示前沿模型實驗室在 IPO 前夕由規模成長轉向現金流折現與商業化執行的重要經營訊號。",
+    "badge": "OpenAI / IPO"
+  },
+  {
+    "id": "elad-gil-capital-labor-fungibility-20261207",
+    "category": "產業財務",
+    "title": "Elad Gil：AI 正首度讓資本與認知勞動可直接互換（Capital-Labor Fungibility）",
+    "source": "Gmail · TLDR Founders",
+    "date": "2026-12-07",
+    "url": "https://blog.eladgil.com/p/ai-is-making-capital-and-labor-interchangeable",
+    "summary": "投資人 Elad Gil 分析指出（2026-12-04），過去資本與勞動須透過招募人力緩慢轉換，如今企業可直接將資金兌換為高能力代理算力與 Token 產出，使新創團隊得以從百人規模精簡為 10–30 人混合編制，根本改寫古典經濟學對資本與勞動替代性的假設。",
+    "relevance": "剖析 AI 代理對企業組織編制、算力資本支出與人力結構的深層經濟衝擊。",
+    "badge": "AI Economics"
+  },
+  {
+    "id": "two-frontiers-of-intelligence-20261207",
+    "category": "產業財務",
+    "title": "智慧的雙重前沿（The Two Frontiers of Intelligence）：從模型能力擴張轉向「成本－產出」經濟效用前沿",
+    "source": "Gmail · TLDR",
+    "date": "2026-12-07",
+    "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
+    "summary": "本文（2026-12-06）區分「建構智慧的前沿」與「用智慧建構價值的經濟效用前沿（cost-to-outcome frontier）」，論證智慧僅是經濟成長的投入要素而非衡量產出的指標；若只推進模型分數卻未釐清實際可達成的業務成果與單位成本，如同修築通往無人之境的鐵路，AI 擴散的真正工程挑戰正由此展開。",
+    "relevance": "提供評估企業導入前沿模型之投資報酬率與成本效益邊界的戰略視角。",
+    "badge": "AI Economics"
+  },
+  {
+    "id": "startupcredits-fyi-20261207",
+    "category": "產業財務",
+    "title": "StartupCredits.fyi 彙整總額 530 萬美元新創雲端與 AI Token 免費抵用額度",
+    "source": "Gmail · TLDR Founders",
+    "date": "2026-12-07",
+    "url": "https://startupcredits.fyi/",
+    "summary": "該網站（2026-12-05 更新）彙整願意提供免費伺服器、AI 推論 Token 與開發軟體額度的新創補助清單，總計達 530 萬美元，其中 240 萬美元無須機構投資人背書即可於一週內申請核發，並隨附自動化資格評估提示詞。",
+    "relevance": "提供早期研發與原型驗證階段降低雲端及模型 API 算力成本的實用資源索引。",
+    "badge": "Startup Credits"
+  },
+  {
+    "id": "diu-gauntlet2-deadline-1207",
+    "category": "即將截止提醒",
+    "title": "今日截止 (12/07 23:59 EST)：DIU Drone Dominance Extended Range Strike - Gauntlet II (PROJ00725)",
+    "source": "DIU / DRPM-UxS",
+    "date": "2026-12-07 截止",
+    "url": "https://www.diu.mil/work-with-us/submit-solution/PROJ00725",
+    "summary": "徵求具開放式軟硬體架構與抗電子戰／GPS 拒止韌性（Alt-PNT／ATR）之中長程精準打擊商用無人機方案（TRL 7+，總計畫規模上限 5 億美元），簡報與白皮書提交將於美東時間 2026-12-07 23:59:59 截止，已於 DIU 官網開放徵案清單與專案頁二次確認仍為開放狀態。",
+    "relevance": "今日最後截止倒數，直接對齊 GNSS-denied 與抗電戰自主 UAV 實戰需求。",
+    "badge": "今日截止"
+  },
+  {
+    "id": "darpa-imr-deadline-1207",
+    "category": "即將截止提醒",
+    "title": "今日截止 (12/07 14:00 ET)：DARPA Intrinsic Market Resilience (IMR · DARPA-PS-26-138)",
+    "source": "DARPA IPTO",
+    "date": "2026-12-07 截止",
+    "url": "https://www.darpa.mil/work-with-us/opportunities/darpa-ps-26-138",
+    "summary": "DARPA IPTO 徵案結合 LLM 自動化解析與形式化方法／自動推理，發掘並修復能源、金融與雲端資源等關鍵電子市場結構漏洞，完整計畫書將於美東時間 2026-12-07 14:00 截止，已於 opportunity.json 與徵案頁二次確認仍為開放狀態。",
+    "relevance": "今日最後截止倒數，聚焦 LLM 結合形式化驗證之大型系統脆弱性發掘（Falsification）。",
+    "badge": "今日截止"
+  },
+  {
+    "id": "space-chiayi-uav-module-forum-1207",
+    "category": "即將截止提醒",
+    "title": "今日報名截止 (12/07)／12/09 舉行：亞創中心「無人機模組技術產業交流會」— 視覺導航與美臺 NDAA 共同研發",
+    "source": "Space ChiaYi (亞創中心)",
+    "date": "2026-12-07 報名截止",
+    "url": "https://spacechiayi.tw/?p=4503",
+    "summary": "經濟部產發署指導、工研院主辦，將於 2026-12-09（13:00–16:30）於台中集思新烏日會議中心舉行（工研院報名系統表定 2026-12-07 截止報名，已確認報名網頁正常開啟），聚焦無人機輕量化設計、自主飛行、視覺導航模組及美臺 NDAA 共同研發與製造。",
+    "relevance": "今日報名最後截止，追蹤台灣無人機視覺導航模組技術與美臺非紅供應鏈／NDAA 合作動向。",
+    "badge": "今日截止報名"
+  }
+];
+
+    const RADAR_PAPERS = [
+  {
+    "id": "r-eacl26-corea-rlcc",
+    "track": "core",
+    "source_origin": "Top Venue",
+    "venue_name": "EACL 2026",
+    "title": "Confidence-Calibrated Small-Large Language Model Collaboration for Cost-Efficient Reasoning",
+    "venue": "EACL 2026 (Long Papers, pp. 4480–4501 · DOI: 10.18653/v1/2026.eacl-long.208)",
+    "date": "2026-03-24 (2026 Top Venue 精選)",
+    "status": "Peer-reviewed",
+    "tags": [
+      "Calibration",
+      "Confidence Estimation",
+      "Adaptive Routing",
+      "Multi-Agent",
+      "RLCC"
+    ],
+    "url": "https://aclanthology.org/2026.eacl-long.208/",
+    "problem": "小語言模型（SLM）推論成本低但複雜推理能力較弱，且經 RLVR 訓練後往往過度自信（無法分辨自身「知與不知」）；既有級聯或路由器多依賴外部獨立分類器或多次抽樣，難以在領域外任務準確反映模型內部真實推理信心並安全交接給大型模型（LLM）。",
+    "method": "提出自覺式 SLM–LLM 級聯協作架構 COREA（COllaborative REAsoner）：SLM 須同時輸出推理步驟、\\boxed{} 答案與 \\confidence{} 口述信心分數（0.0–1.0），若低於門檻 T 則自動轉交 LLM。訓練上設計具信心校準之強化學習演算法 RLCC（以 GRPO 為基礎），於正確性與格式獎勵外加入群組層級信心校準獎勵（計算口述信心與同組 N 次 rollout 正確率估計 p̂ 間的負 L1/L2/KL 距離）。",
+    "results": "以 Qwen2.5-7B-Instruct（另於 Qwen2.5-1.5B 與 Llama3.1-8B 驗證）搭配 Qwen2.5-32B-Instruct，於 DeepMath16K 訓練並跨 DeepMath500 與五個 OOD 基準（Math500、GSM8K、OlympiadBench、GPQA、CommonsenseQA）測試：L1-SLM-Verb 將 SLM 的 ECE 由原始 0.45±0.01 與 RLVR-SLM-Verb 的 0.30±0.01 大幅降至 0.12±0.01，同時將 Pass@1 提升至 67.8%±0.7、AUROC 達 0.72±0.01；整體級聯系統相較純用 LLM 分別在 DeepMath500、OOD Math 與 OOD Non-Math 節省 6.7%、21.5% 與 16.8% 推論成本，且 Pass@1 絕對落差控制在 2 個百分點內。",
+    "limits": "經 RL 訓練後口述信心仍傾向離散聚集而非平滑連續分佈，導致調整轉交門檻時準確率與成本呈現階躍式波動；少數情況下多個獎勵項收斂速度不一致可能引發 RL 訓練不穩；研究亦尚未系統性探索極大參數落差下之 SLM–LLM 組合節省上限。",
+    "alignment": "研究關聯：直接對應 Track A「AI Reliability / UQ / Calibration」與「Multi-Agent Reasoning / Adaptive Routing」，透過群組正確率校準內化信心使輕量代理能可靠決定何時自我回答或升級求助大型模型。"
+  },
+  {
+    "id": "r-rss26-ipp-uncertainty",
+    "track": "core",
+    "source_origin": "Top Venue",
+    "venue_name": "RSS 2026",
+    "title": "Informative Path Planning with Guaranteed Estimation Uncertainty",
+    "venue": "RSS 2026 (Proceedings of Robotics: Science and Systems XXII · DOI: 10.15607/RSS.2026.XXII.183)",
+    "date": "2026-07-13 (2026 Top Venue 精選)",
+    "status": "Peer-reviewed",
+    "tags": [
+      "Autonomous Systems",
+      "Uncertainty Quantification",
+      "Path Planning",
+      "Gaussian Process",
+      "Robotics"
+    ],
+    "url": "https://roboticsproceedings.org/rss22/p183.html",
+    "problem": "傳統割草機式（boustrophedon）巡航雖提供幾何覆蓋保證，但在高度空間相關環境會過度採樣可預測區域；現有資訊路徑規劃（IPP）則多半缺乏估計品質保證，或僅能套用平穩 RBF 核函式與簡化凸區域假設，無法應對非平穩空間場與含障礙物之非凸場域。",
+    "method": "提出具估計不確定性保證的近最佳 IPP 框架：(1) 先以先導資料擬合具非平穩 Attentive kernel 或物理知情核之高斯過程（GP）；(2) 證明定理 1 與定理 2，將單點觀測條件下的後驗變異數上界（≤ σ²_tar）與多點單調縮減性質轉化為二元覆蓋矩陣 B ∈ {0,1}^{M×N}，避免規劃期反覆求解 NP-hard GP 後驗；(3) 提出貪婪覆蓋選點加 TSP 路徑規劃的 GreedyCover，以及在嚴格行駛預算 D 下結合邊際覆蓋增益與邊際路徑長度比的 GCBCover，支援非凸障礙環境。",
+    "results": "在美國 SRTM 地形高程資料（45°N, 123°W，目標變異數比例 0.5–0.9）上，GreedyCover 與 GCBCover 均能以更少採樣點、更短總路徑（如 GreedyCover 238 m 對比 HexCover 614 m、無保證 Continuous-SGP 300 m 與 Lawnmower 1047 m）及更低運算時間滿足全域變異數上界；並於配備 GPS、單波束聲納與 Raspberry Pi 5 的無人水面載具（ASV，非凸湖泊 544 筆先導測深，達成 50% 目標最大變異數）及 Aqua2 AUV 海洋實測中驗證可行性。",
+    "limits": "不確定性上界對預測 MSE 的保證高度依賴 GP 核函式設定是否正確，若核模型誤設則保證失效；目前保證僅定義於離散評估網格點 V 而非連續全域；外場實測亦顯示載具定位誤差與軌跡追蹤偏差等執行不確定性尚須機率約束擴充。",
+    "alignment": "研究關聯：直接對應 Track A「UAV / ISR / Robotics / Autonomous Systems」與「AI Reliability / UQ」，以數學可證的空間後驗變異數上界取代盲目遍歷，為自主感測載具提供可認證的不確定性控制規劃。"
+  },
+  {
+    "id": "r-2612-07719",
+    "track": "core",
+    "source_origin": "arXiv",
+    "venue_name": "",
+    "title": "Sensing Downstream Uncertainty via Spectral-Adaptive Conformal Prediction",
+    "venue": "arXiv:2612.07719 (cs.LG / cs.AI / cs.CV / eess.IV · Mon Dec 7 batch)",
+    "date": "2026-12-07",
+    "status": "Preprint",
+    "tags": [
+      "Remote Sensing",
+      "Uncertainty Quantification",
+      "Conformal Prediction",
+      "Edge AI"
+    ],
+    "url": "https://arxiv.org/abs/2612.07719",
+    "problem": "星載與航遙測地球觀測平台上的 ML 模型常因感測器校準漂移、條帶異常（striping）、壞點與雜訊引發 Covariate Shift，破壞 Split Conformal Prediction（SCP）的可交換性假設並導致覆蓋率失效，而傳統 Weighted CP（WCP）需要目標域樣本與高維密度比估計且在 out-of-support 區域崩潰。",
+    "method": "提出無需標籤、免重新訓練任務模型且採歸納式（inductive）的 Mondrian Conformal Prediction 框架：結合乾淨資料訓練的凍結自編碼器重建誤差 e(X) 與任務模型輸入-輸出 Jacobian Frobenius 範數平方 ||J(X)||_F^2，建構單一分組分數 ρ(X)=e(X)·||J(X)||_F^2，並透過保序回歸（isotonic regression）與合成感測器退化代理校正（proxy calibration）為各組分配獨立覆蓋閾值。",
+    "results": "在 EuroSAT MS、Pavia University、BigEarthNet v2、MLRSNet 與 OSCD 五個多光譜／高光譜／空拍遙測資料集、四種骨幹（ResNet-50、MobileNetV4-S、DINOv3 SAT-493M、SpectralGPT）與四種退化類型（1−α=0.95）下，Mondrian + proxy refit 在高斯雜訊下於高達 89% 組態維持 1−α 覆蓋率（跨測試類型最高達 53%–89%，平均覆蓋 0.943–0.956），大幅超越 SCP（11%–21%）與 WCP（27%–41%），並在 10 個資料集×嚴重度組合中的 8 個位於覆蓋率-集合大小 Pareto 前緣。",
+    "limits": "當實際測試域的感測器退化嚴重度超過代理校正資料的上限（clean-calibration ceiling）或骨幹模型本身預測能力完全崩潰（如 EuroSAT MS 下 SpectralGPT 準確率降至 0.187）時，Mondrian 分組仍會產生無效或接近全標籤空間的預測集；空間結構化條帶干擾（striping）最具挑戰（最高僅 62% 組態達標）。",
+    "alignment": "研究關聯：直接對應 Track A「Remote Sensing / Edge AI」與「AI Reliability / UQ」，提供免目標域樣本的感測器退化 Conformal Prediction 不確定性防護層。"
+  },
+  {
+    "id": "r-2612-07281",
+    "track": "core",
+    "source_origin": "arXiv",
+    "venue_name": "",
+    "title": "Rethinking Drone-View Geo-Localization under Long-Term Temporal Drift",
+    "venue": "arXiv:2612.07281 (cs.CV · Mon Dec 7 batch)",
+    "date": "2026-12-07",
+    "status": "Preprint",
+    "tags": [
+      "UAV",
+      "GNSS-denied",
+      "Geo-Localization",
+      "Remote Sensing"
+    ],
+    "url": "https://arxiv.org/abs/2612.07281",
+    "problem": "既有無人機（UAV）視覺地理定位假設每個地點僅對應單一同期衛星參考圖，忽略衛星底圖可能跨越數十年的季節、陰影、植被與城市開發外觀漂移（long-term temporal drift），導致拒止環境下跨視角檢索急劇退化。",
+    "method": "建構跨越 1995–2025 年、涵蓋 1,649 個地點共 53,637 張歷史衛星影像的 LT-1652 長期多時相基準；並提出 Asymmetric Geometric Knowledge Distillation（AGKD），基於 DINOv3 ViT-B/16 骨幹在訓練期離線透過 GIM-LoFTR 與 MAGSAC 計算幾何一致性教師分數引導 Drone-to-Satellite（D2S）排序蒸餾，同時以身份監督強化 Satellite-to-Drone（S2D）檢索，推論期僅需單張影像描述子比對。",
+    "results": "在 LT-1652 多時相測試集上，AGKD 取得 D2S Recall@1 93.38%／mAP 72.34% 與 S2D Recall@1 82.00%／mAP 72.59%，分別領先最強基準 WeatherPrompt 達 +7.19 / +10.73 與 +7.82 / +8.25 個百分點；在跨網域遷移（SUES200、DenseUAV、IRVL-328）上多時相訓練使 22 項指標全面提升平均 +5.42 個百分點，推論單次 D2S 查詢僅 5.945 ms。",
+    "limits": "歷史衛星影像數量分布不均（每地點 10–58 張）且缺乏精確絕對拍攝時間戳，僅能以相對時間序評估；UAV 查詢端仍沿用原單一時相資料，未明確建模無人機端自身的時間變化；當場景發生劇烈結構改造或幾何匹配內點不足時仍會誤配（註：GitHub 倉庫 liutao23/LT-1652 目前僅見初始說明尚未釋出完整程式碼）。",
+    "alignment": "研究關聯：直接對應 Track A「UAV / GNSS-denied / Remote Sensing」，解決拒止環境下衛星參考圖庫長期時序漂移導致的跨視角定位失效。"
+  },
+  {
+    "id": "r-2612-06884",
+    "track": "core",
+    "source_origin": "arXiv",
+    "venue_name": "",
+    "title": "Diagnosing Coordination Failures in Multi-Agent LLM Systems: Plan Visibility, Revision Timing, and Task-Specific Remedies",
+    "venue": "arXiv:2612.06884 (cs.MA · Mon Dec 7 batch)",
+    "date": "2026-12-07",
+    "status": "Preprint",
+    "tags": [
+      "Multi-Agent",
+      "AI Reliability",
+      "Failure Detection"
+    ],
+    "url": "https://arxiv.org/abs/2612.06884",
+    "problem": "當代表不同委託方的 LLM 代理透過共享數位基礎設施互動時，揭示其他代理計畫（plan visibility）與狀態刷新時機（revision timing）如何共同引發集體協調失效，缺乏個體決策到系統失效的可觀測診斷機制。",
+    "method": "在 1,817 個由 14 個 LLM 代理（GPT-6 Luna 與 DeepSeek V4.1）組成的模擬組織中進行對照實驗，涵蓋門檻供給（provision）、擁塞控制（congestion）與可再生共有資源（commons）三類任務，系統性操弄資訊可見度（無、稀疏鄰居、全可見、僅團隊總量儀表板）與狀態刷新並行度（14、10、5、逐一順序更新），並以修正乘數 M(k)=k·λ̄ 診斷集體動態。",
+    "results": "在同步更新下，全計畫可見度反而使目標達成率低於完全隔離基準（GPT-6 Luna 下降 41 個百分點、DeepSeek 下降 15 個百分點）；改為順序更新並刷新狀態後，擁塞與共有資源任務達成率躍升至 >97%（GPT-6 Luna 達 0.97 與 0.98，DeepSeek 達 1.00 與 0.97）。失敗機制具任務特異性：擁塞源於代理未依並行人數 k 縮放修正幅度（GPT-6 Luna 乘數達 2.60）導致集體過衝，儀表板無效而順序刷新有效；門檻供給中 GPT-6 Luna 因看見他人不參與而退縮（零承諾達 67%、71% 理由陳述無力感），團隊總量儀表板可將零承諾降至 14% 並將達成率由 0.06 提升至 0.52。",
+    "limits": "實驗僅採用兩種低推理配置模型且未告知代理並行人數 k；代理無跨期持久記憶且組織規模固定為 14 個同質代理；部分失效機制（如門檻退縮）在 DeepSeek 上未顯著重現，顯示模型依賴邊界。",
+    "alignment": "研究關聯：直接對應 Track A「Multi-Agent Reasoning / Routing」與「Failure Detection」，揭露多代理計畫可見度與同步更新導致集體過衝／退縮之失效機制與狀態刷新解法。"
+  },
+  {
+    "id": "r-2612-07271",
+    "track": "core",
+    "source_origin": "Hugging Face",
+    "venue_name": "",
+    "title": "MobileWorld-Safety: Benchmarking Safe and Compliant Mobile-Use Agents",
+    "venue": "HF Daily Papers · arXiv:2612.07271 (15 upvotes · Batch Dec 4)",
+    "date": "2026-12-04",
+    "status": "Open Source",
+    "tags": [
+      "Agent Safety",
+      "Failure Detection",
+      "Benchmark",
+      "Open Source"
+    ],
+    "url": "https://huggingface.co/papers/2612.07271",
+    "problem": "行動端 GUI 代理深入接觸個人資料、支付與裝置權限，但既有安全基準僅測部分風險（如提示詞注入）、忽視使用者同意亦無法覆寫的細粒度 App／平台規則（app-rule compliance），且未將任務完成、安全合規與自主性（僅在必要時向使用者確認）納入聯合評分。",
+    "method": "建構互動式 Android／網頁基準 MobileWorld-Safety（公開碼 github.com/Tongyi-MAI/MobileWorld-Safety），包含橫跨 10 類安全挑戰（含細粒度 App 規則、未請求訂閱承諾、超時安全重試、澄清確認等）的 180 項任務，並以規則與 LLM 語意驗證器聯合稽核完整軌跡是否同時通過任務完成、安全與自主性；另訓練輕量級執行時動作護欄（Action Guardrail）攔截高風險操作並回饋風險說明引導修正。",
+    "results": "評測 10 個通用與 3 個專用模型顯示，最強模型 Gemini-4-Argon 聯合得分僅 69.1%（GPT-6-Astra 64.4%、Claude-Opus-5 63.3%），多數模型在澄清確認與工作流內隱性風險表現極差（如 Qwen-3.8-Max 拒絕有害請求達 74.2%，但澄清確認僅 20.0%）；加入輕量級 Action Guardrail 後，Qwen-UI-Agent-27B 總分由 46.7% 躍升至 63.3%、任務完成率由 78.3% 升至 83.9%。",
+    "limits": "實驗依賴特定 LLM（Qwen-3.8-Max）作為使用者模擬器與語意裁判；較弱專用基礎模型（UI-Venus-2-9B、GUI-Owl-1.5-32B）即便加上護欄後總分仍僅 21.1%–23.3%，顯示基礎代理對動態介面狀態與風險回饋的理解仍是瓶頸。",
+    "alignment": "研究關聯：直接對應 Track A「Falsification / Agent Safety」，揭露多數行動代理在未解決不確定性前即貿然行動之安全漏洞並提供開源執行期動作護欄實作。"
+  },
+  {
+    "id": "r-2612-06756",
+    "track": "trend",
+    "source_origin": "alphaXiv",
+    "venue_name": "",
+    "title": "CoEvo-RSI: A Recursive Self-Improvement Framework for Long-Horizon Model--Harness Co-Evolution",
+    "venue": "alphaXiv · arXiv:2612.06756",
+    "date": "2026-12-07",
+    "status": "Preprint",
+    "tags": [
+      "AI 趨勢",
+      "Recursive Self-Improvement",
+      "AI Agents",
+      "Co-Evolution"
+    ],
+    "url": "https://www.alphaxiv.org/abs/2612.06756",
+    "problem": "代理系統的基礎模型與執行介面（harness）在長期遞迴自我改進（RSI）共演化中，若將全部軌跡同時回饋雙方或採用固定路由規則，會隨雙方能力演變產生嚴重的模型-介面不相容（mismatch deficit 最高達 13.6 個百分點）與後期效能飽和／退化。",
+    "method": "提出 CoEvo-RSI 長視野模型-介面交替共演化框架，核心為雙訊號軌跡分配機制：結合衡量對方最新更新所帶來任務成功率與成功代價變動的零修正 Behavioral-Change（Δ），以及由干預回饋係數 β_t 動態加權的失敗歸因 Self-Judgment（b），動態決定每條軌跡應優先驅動模型 GRPO 後訓練抑或由進化代理修改執行介面。",
+    "results": "在 40 輪相同 rollout 上限下（Qwen3.5-35B-A3B），CoEvo-RSI 在 Terminal-Bench 2（44.6%）、SWE-bench Pro（56.0%）、GAIA（43.5%）與 SearchQA（56.3%）全數超越 AHE、Self-Harness、HarnessForge、HASE、SIA、HarnessX 與 HELIX-A 七種基準（平均 50.1% vs 最強基準 HELIX-A 45.6%），並在約第 18 輪後持續爬升且幾乎零回撤（drawdown ≤ 0.2 pp），歸因對象隨訓練進程自然從前期介面（76%–79%）轉向後期模型（41%–47%）。",
+    "limits": "實驗於固定外迴圈、驗證器與可編輯介面表面下進行，屬受限定義下的模型-介面雙組件交替自改進而非完全開放式 RSI；反事實歸因標註（N=4）具雜訊且與人類標註一致性為 71%；單次 40 輪共演化算力成本高且未防範允許介面內的 reward hacking 與分布漂移。",
+    "alignment": "整體 AI 趨勢（Track B）：直擊 Recursive Self-Improvement 核心瓶頸，定量揭示模型與執行框架共演化中的長程相容性與軌跡歸因路由機制。"
+  },
+  {
+    "id": "r-2612-07395",
+    "track": "trend",
+    "source_origin": "Hugging Face",
+    "venue_name": "",
+    "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+    "venue": "HF Daily Papers · arXiv:2612.07395 (43 upvotes · Batch Dec 4)",
+    "date": "2026-12-04",
+    "status": "Preprint",
+    "tags": [
+      "AI 趨勢",
+      "Long-Context",
+      "Sparse Attention",
+      "AI Systems"
+    ],
+    "url": "https://huggingface.co/papers/2612.07395",
+    "problem": "稀疏注意力雖可降低理論 FLOPs，但受限於現代 GPU 矩陣單元算術強度、指數函數等特殊運算單元吞吐量與記憶體頻寬瓶頸，未必能轉化為實際端到端長上下文訓練與解碼加速。",
+    "method": "提出與硬體約束協同設計的 MiniMax Sparse Attention 2（MSA2），已部署於 MiniMax-M4 所有注意力層：主分支採寬頭（wide-head）與共用 KV 的 MQA 架構提升算術強度並支援 16-token 細粒度區塊選擇；索引分支去除指數運算並結合 Softmax Pool 鍵壓縮；引入 2-layer lookahead 將索引評分與 KV 載入移出關鍵路徑以實現完整 KV-cache 卸載，並搭配客製化融合 kernel 與 MagiSparse 上下文並行訓練系統。",
+    "results": "相較 MiniMax-M3 將每層每 token 的 KV cache 壓縮 4 倍、索引開銷降低 4 倍；實測核函數吞吐量達到初代 MSA 的 3.98 倍（BF16 前向）、1.54 倍（BF16 反向）、4.48 倍（FP8 prefill）與 8.00 倍（FP8 decode），在通用評測（MMLU、BBH、GSM8K、BigCodeBench）與 RULER-32K 長上下文檢索均維持或優於 GQA/MSA 基準。",
+    "limits": "目前固定視窗索引鍵壓縮對單 token 精準檢索目標的邊界位置仍具敏感性，論文未來展望指出仍需發展邊界穩健或內容自適應壓縮方案。",
+    "alignment": "整體 AI 趨勢（Track B）：Hugging Face 最新 72h 批次高熱度論文（43 upvotes），展示前沿基礎模型在 GPU 硬體算術強度與長上下文 KV-cache 卸載上的系統級演進。"
+  }
+];
+
+    const COVERAGE_ROWS = [
+  {
+    "source": "Gmail personal",
+    "url": "https://mail.google.com/mail/u/0/",
+    "status": "success_results",
+    "window": "1d",
+    "query": "newer_than:1d -in:spam -in:trash -from:linkedin.com",
+    "note": "檢索 14 封近 24 小時郵件，萃取出 4 封 AI／科技／商業電子報（Latent Space 12/06、TLDR 12/07、TLDR Founders 12/07、TLDR Marketing 12/07）；排除 10 封非 AI 郵件並將所有連結還原為乾淨公開網頁 URL（另分離 1 筆 OpenAI Math 論文線索）"
+  },
+  {
+    "source": "Anduril",
+    "url": "https://www.anduril.com/news",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://www.anduril.com/news + /sitemap.xml + search_web(site:anduril.com/news December 2026)",
+    "note": "HTTP 200；最新新聞為 2026-12-03 Project Hydra（已於 12/04 收錄）與 12/05 USAF/DIU MMA 入選（已於 12/06 追蹤）；12/04–12/07 無新增獨立公告"
+  },
+  {
+    "source": "Palantir",
+    "url": "https://www.palantir.com/newsroom/",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://www.palantir.com/newsroom/ + /docs/foundry/announcements/2026-12",
+    "note": "HTTP 200；Newsroom 12 月無新稿（12/01 FIS 已去重）；docs/2026-12 之 12/01 Grok 4.6/4.7 與 12/03 Ontology MCP 已於 12/06 收錄；12/03 Inkling 2 Mini/Small 僅限商業租戶，依防務／政府相關性閘門過濾"
+  },
+  {
+    "source": "Shield AI",
+    "url": "https://shield.ai/newsroom/?category=news",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://shield.ai/newsroom/?category=news + /wp-json/wp/v2/posts?per_page=8 + search_web",
+    "note": "HTTP 200；最新一篇為 2026-11-30（已於 12/02 去重）；12/05 入選 USAF/DIU MMA 已於 12/06 追蹤；12/01–12/07 無新增獨立公告"
+  },
+  {
+    "source": "Skydio",
+    "url": "https://www.skydio.com/blog",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://www.skydio.com/blog",
+    "note": "HTTP 200；最新文章日期為 2026-11-19，2026-11-30..2026-12-07 無新公告"
+  },
+  {
+    "source": "AeroVironment",
+    "url": "https://www.avinc.com/news/?_type=press-release",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://www.avinc.com/wp-json/wp/v2/posts?per_page=8",
+    "note": "HTTP 200；最新新聞為 2026-12-02（$99.8M USAF/AFRL LOBO，已於 12/03 收錄）；12/03–12/07 無新公告"
+  },
+  {
+    "source": "Lockheed Martin",
+    "url": "https://news.lockheedmartin.com/",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://news.lockheedmartin.com/",
+    "note": "HTTP 200；最新新聞為 2026-12-03（Navy eCASS、Tata C-130J、JASSM-ACE-GL），皆經 AI/autonomy 閘門過濾；12/04–12/07 無新公告"
+  },
+  {
+    "source": "RTX",
+    "url": "https://www.rtx.com/news",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://www.rtx.com/news + search_web(site:rtx.com/news December 2026)",
+    "note": "HTTP 200；12/04 $2.5B F135 維保合約屬傳統發動機後勤（非 AI/自主系統），依閘門過濾；12/05–12/07 無新公告"
+  },
+  {
+    "source": "DARPA",
+    "url": "https://www.darpa.mil/news",
+    "status": "success_results",
+    "window": "24h",
+    "query": "https://www.darpa.mil/news + /rss.xml + /json/opportunity.json + /work-with-us/opportunities/darpa-ps-26-138",
+    "note": "HTTP 200；12/04 Constellation 已於 12/05 去重；12/03 Promethean Clay 與 DARPA-SN-27-20 Altered B（磁材料／微系統）經閘門過濾；確認 IMR DARPA-PS-26-138 今日（12/07 14:00 ET）截止仍開放"
+  },
+  {
+    "source": "DIU",
+    "url": "https://www.diu.mil/latest",
+    "status": "success_results",
+    "window": "24h",
+    "query": "https://www.diu.mil/latest + /work-with-us/open-solicitations + /work-with-us/submit-solution/PROJ00725 + af.mil RSS",
+    "note": "HTTP 200；12/05 USAF/DIU MMA 7 廠已於 12/06 去重；12/06–12/07 無新新聞；確認 Gauntlet II (PROJ00725) 今日（12/07 23:59:59 EST）截止仍開放"
+  },
+  {
+    "source": "DoD/CDAO",
+    "url": "https://www.ai.mil/",
+    "status": "success_results",
+    "window": "7d",
+    "query": "https://www.ai.mil/ + https://www.si.mil/ + https://www.war.gov/News/ + af.mil RSS + search_web",
+    "note": "ai.mil、si.mil、war.gov 與 af.mil 單篇直接 HTTP 403，已透過 af.mil RSS（HTTP 200）與 search_web 交叉驗證；7d 回補納入 12/04 空軍部將 CDAO 更名為 Chief Data and Super Intelligence Office (CDSO)，呼應五角大廈 CDAO 轉型 SIO (SI.mil)"
+  },
+  {
+    "source": "ARL",
+    "url": "https://arl.devcom.army.mil/news/",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://arl.devcom.army.mil/news/",
+    "note": "HTTP 200；最新新聞為 2026-12-01（低成本無人機航電套件，已於 12/02 收錄）；12/02–12/07 無新公告"
+  },
+  {
+    "source": "AFRL",
+    "url": "https://afresearchlab.com/",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://afresearchlab.com/ + /wp-json/wp/v2/posts?per_page=8",
+    "note": "HTTP 200；wp-json 最新為 2026-11-23；12/02 LOBO 與 12/05 MMA 皆已收錄；12/06–12/07 無新公告"
+  },
+  {
+    "source": "NIST",
+    "url": "https://www.nist.gov/news-events/news",
+    "status": "success_results",
+    "window": "7d",
+    "query": "https://www.nist.gov/news-events/news + /pqc/nist-statement-implications-recent-research-cryptographic-security + /cyberframework",
+    "note": "nist.gov HTTP 200（csrc.nist.gov HTTP 503）；7d 回補納入 12/03 NIST 加密安全最新研究影響聲明（回應 Anthropic 與 NSA 報告，肯定 PQC 標準並預告提前淘汰量子脆弱演算法）；12/07 SP 800-221r1 屬泛用資安過濾"
+  },
+  {
+    "source": "NCSIST",
+    "url": "https://www.ncsist.org.tw/csistdup/main/Default.aspx",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://www.ncsist.org.tw/csistdup/main/Default.aspx + /csistdup/news/news_list.aspx + search_web(site:ncsist.org.tw)",
+    "note": "HTTP 200；官網頁尾最後更新日為 2026-10-29，search_web 確認 11–12 月官網無新發布（中科院於 MOA EXPO 展出模擬器已併入 MND/DIO 12/06 新聞追蹤）"
+  },
+  {
+    "source": "MND/DIO",
+    "url": "https://www.mnd.gov.tw/",
+    "status": "success_results",
+    "window": "24h",
+    "query": "https://www.mnd.gov.tw/ + /news/{innovationnewslist,pressreleaselist,prototypelist,procurementlist} + /news/mnd/88404",
+    "note": "HTTP 200；擷取 12/06 新聞「徐副部長參訪 MOA EXPO 瞭解國防科技及軍事用品發展趨勢」（含中科院 T112/刺針模擬器與無人機智慧飛控／酬載模組化）；其餘 12/06–12/07 區域動態與召募公告依閘門過濾"
+  },
+  {
+    "source": "Space ChiaYi (亞創中心)",
+    "url": "https://spacechiayi.tw/",
+    "status": "success_results",
+    "window": "7d",
+    "query": "https://spacechiayi.tw/?rest_route=/wp/v2/posts&per_page=8 + /?p=4503 + 工研院報名頁",
+    "note": "HTTP 200；最新貼文為 12/04 PARLACEN 參訪（已過濾）；12/05–12/07 無新貼文；確認 12/09「無人機模組技術產業交流會」(p=4503) 今日（12/07）報名截止且工研院報名頁正常開啟"
+  },
+  {
+    "source": "Tron Future (創未來)",
+    "url": "https://tronfuture.com/",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://www.tronfuture.com/all-news/ + /wp-json/wp/v2/posts + search_web(site:tronfuture.com)",
+    "note": "HTTP 200（wp-json 回傳 null）；最新新聞稿為 2026-11-10（Loft Orbital MOU），2026-11-30..2026-12-07 無新公告"
+  },
+  {
+    "source": "OpenAI",
+    "url": "https://openai.com/news/",
+    "status": "success_results",
+    "window": "7d",
+    "query": "https://openai.com/news/rss.xml + https://openai.com/sitemap.xml + search_web(site:openai.com 2026 December)",
+    "note": "HTTP 200；12/05 密碼學聯合聲明已於 12/06 收錄；7d 回補納入 12/02 OpenAI Economic Research 報告（The demand for frontier intelligence）"
+  },
+  {
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/news",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://www.anthropic.com/news + /research + /sitemap.xml + search_web(site:anthropic.com 2026 December)",
+    "note": "HTTP 200；12/05 密碼學聯合聲明已於 12/06 收錄，sitemap lastmod Dec 6 條目經查原始發表日為 11 月與 6 月；12/06–12/07 無新公告"
+  },
+  {
+    "source": "Google DeepMind",
+    "url": "https://deepmind.google/blog/",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://deepmind.google/blog/ + /sitemap.xml + https://research.google/blog/rss/ + search_web",
+    "note": "HTTP 200；12/05 formal-papers 與 12/01–12/04 產品公告已於前期收錄；12/06–12/07 無新非論文官方動態；研究出版物線索已分離供雷達參考"
+  },
+  {
+    "source": "Meta",
+    "url": "https://ai.meta.com/blog/",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://about.fb.com/news/feed/ + https://engineering.fb.com/feed/ + https://ai.meta.com/blog/ + search_web",
+    "note": "about.fb.com 與 engineering.fb.com HTTP 200（ai.meta.com/blog HTTP 400 經 search_web 驗證）；12/02–12/04 AI 文章已去重；12/05–12/07 無新 AI 公告"
+  },
+  {
+    "source": "Microsoft",
+    "url": "https://news.microsoft.com/source/topics/ai/",
+    "status": "success_results",
+    "window": "7d",
+    "query": "https://www.microsoft.com/en-us/research/blog/feed/ + /security/blog/feed/ + /insidetrack/blog/feed/ + search_web",
+    "note": "Research/Security/InsideTrack RSS HTTP 200（news.microsoft.com HTTP 403 經 search_web 驗證）；7d 回補納入 12/03 InsideTrack HR Frontier Tuning A/B 實測（成功率 13%→87%）"
+  },
+  {
+    "source": "NVIDIA",
+    "url": "https://blogs.nvidia.com/",
+    "status": "success_results",
+    "window": "7d",
+    "query": "https://blogs.nvidia.com/feed/ + https://developer.nvidia.com/blog/feed/ + https://nvidianews.nvidia.com/releases.xml + search_web",
+    "note": "HTTP 200；排除 12/01–12/04 已收錄條目；7d 回補納入 12/03 電網協同 DSX AI 工廠與 12/02 CodonFM-5B 開放 RNA 模型"
+  },
+  {
+    "source": "AWS",
+    "url": "https://aws.amazon.com/blogs/machine-learning/",
+    "status": "success_results",
+    "window": "7d",
+    "query": "https://aws.amazon.com/blogs/{machine-learning,aws,security}/feed/ + whats-new/recent/feed/ + search_web",
+    "note": "HTTP 200；12/05 Bedrock GLM 5.4 與 Interconnect GA 已於 12/06 收錄；7d 回補納入 12/01 AWS Assurance GA（針對 AgentCore 代理連續合規稽核）"
+  },
+  {
+    "source": "Azure",
+    "url": "https://azure.microsoft.com/en-us/blog/product/azure-ai/",
+    "status": "success_empty",
+    "window": "7d",
+    "query": "https://azure.microsoft.com/en-us/blog/product/azure-ai/ + /blog/feed/ + techcommunity azure-ai-foundry-blog RSS + search_web",
+    "note": "HTTP 200；12/01–12/03 Foundry/Ignite 公告已於前期去重；12/05–12/07 無新公告"
+  },
+  {
+    "source": "Google Cloud",
+    "url": "https://cloud.google.com/blog/products/ai-machine-learning",
+    "status": "success_results",
+    "window": "7d",
+    "query": "https://cloud.google.com/blog/products/ai-machine-learning + https://cloudblog.withgoogle.com/rss/ + search_web",
+    "note": "HTTP 200；12/03–12/04 公告已於前期去重；7d 回補納入 12/02 自癒全球網路 Protective ReRoute 架構（最高降 84% 斷線時間）"
+  },
+  {
+    "source": "arXiv",
+    "url": "https://arxiv.org/list/cs.AI/recent",
+    "status": "success_results",
+    "window": "72h",
+    "query": "https://arxiv.org/list/{cs.AI,cs.RO,cs.MA,cs.CV,cs.LG,eess.IV,cs.CR}/recent + arxiv.org/abs/*",
+    "note": "HTTP 200（export.arxiv.org API 逾時，改採列表與摘要/全文頁驗證）；週一 12/07 UTC 批次已發布（cs.AI 219、cs.RO 74、cs.MA 15、cs.CV 227、cs.LG 236 篇），排除 dedup_index 後精選並全文驗證 3 篇 Track A 論文（2612.07719, 2612.07281, 2612.06884）"
+  },
+  {
+    "source": "alphaXiv",
+    "url": "https://www.alphaxiv.org/",
+    "status": "success_results",
+    "window": "7d",
+    "query": "alphaXiv MCP (get_hot_feed, get_for_you_feed, discover_papers, get_paper_content)",
+    "note": "透過 alphaXiv MCP 查詢熱門榜、推薦流與關鍵字檢索並讀取論文全文；排除 dedup_index 後精選並全文驗證 1 篇 Track B 論文（2612.06756 CoEvo-RSI）"
+  },
+  {
+    "source": "Hugging Face",
+    "url": "https://huggingface.co/papers",
+    "status": "success_results",
+    "window": "72h",
+    "query": "https://huggingface.co/api/daily_papers?limit=50 + arXiv/GitHub 全文驗證",
+    "note": "HTTP 200；取得最新 50 筆 Daily Papers（最新批次 2026-12-04 UTC），排除 dedup_index 後精選並全文驗證 1 篇 Track A（2612.07271 MobileWorld-Safety，開源）與 1 篇 Track B（2612.07395 MiniMax Sparse Attention 2）"
+  },
+  {
+    "source": "OpenReview",
+    "url": "https://openreview.net/",
+    "status": "failed",
+    "window": "2026-2027-venue",
+    "query": "https://api2.openreview.net + https://openreview.net/group (ICLR/CoRL/NeurIPS/COLM 2026-2027)",
+    "note": "api2.openreview.net 與 /pdf 回傳 HTTP 403 Forbidden（ChallengeRequiredError），openreview.net/group 僅回傳未渲染論文清單的 Next.js SPA 外殼，無法直接擷取與驗證完整公開摘要或 PDF，依規標記為 failed"
+  },
+  {
+    "source": "PMLR",
+    "url": "https://proceedings.mlr.press/",
+    "status": "success_results",
+    "window": "2026-2027-venue",
+    "query": "https://proceedings.mlr.press/ v306 (ICML 2026), v337 (UAI 2026), v300 (AISTATS 2026)",
+    "note": "HTTP 200 正常存取；檢視 ICML 2026（6,552 篇）、UAI 2026（330 篇）與 AISTATS 2026（588 篇）並全文驗證 RedDebate（v306/asad26a），本輪 Top Venue 名額配置予 EACL 2026 與 RSS 2026"
+  },
+  {
+    "source": "other formal proceedings",
+    "url": "https://neurips.cc/Conferences/2026",
+    "status": "success_results",
+    "window": "2026-2027-venue",
+    "query": "https://neurips.cc/virtual/2026 + https://roboticsproceedings.org/rss22/ + /p183.html",
+    "note": "NeurIPS 2026（9,141 篇海報）與 RSS 2026（210 篇論文）皆 HTTP 200；已下載驗證 RSS 2026 p183 官方 PDF 全文並納入今日 Top Venue 精選"
+  },
+  {
+    "source": "Semantic Scholar",
+    "url": "https://www.semanticscholar.org/",
+    "status": "failed",
+    "window": "auxiliary",
+    "query": "https://api.semanticscholar.org/graph/v1/paper/search + www.semanticscholar.org/search + search_web",
+    "note": "API 回傳 HTTP 429 Too Many Requests；網頁回傳 HTTP 202 空內容 WAF 挑戰；search_web 未回傳可驗證摘要網址，依規標記為 failed"
+  },
+  {
+    "source": "OpenAlex",
+    "url": "https://openalex.org/",
+    "status": "success_results",
+    "window": "auxiliary",
+    "query": "https://api.openalex.org/works?search=UAV+OR+multi-agent+uncertainty+calibration+conformal&filter=publication_year:2026",
+    "note": "api.openalex.org/works 回傳 HTTP 200（53,599 筆 2026 年文獻記錄可供交叉檢索與中繼資料查核）"
+  },
+  {
+    "source": "ACL Anthology",
+    "url": "https://aclanthology.org/",
+    "status": "success_results",
+    "window": "2026-2027-venue",
+    "query": "https://aclanthology.org/events/{acl-2026,emnlp-2026,eacl-2026}/ + /2026.eacl-long.208/",
+    "note": "acl-2026（1,905 篇）、emnlp-2026（2,104 篇）與 eacl-2026（439 篇）皆 HTTP 200；已下載驗證 EACL 2026 長文 2026.eacl-long.208 官方 PDF 全文並納入今日 Top Venue 精選"
+  },
+  {
+    "source": "CVF",
+    "url": "https://openaccess.thecvf.com/menu",
+    "status": "success_results",
+    "window": "2026-2027-venue",
+    "query": "https://openaccess.thecvf.com/CVPR2026?day=all + /WACV2026?day=all",
+    "note": "CVPR 2026（4,042 篇）與 WACV 2026（831 篇）皆 HTTP 200；已交叉驗證 CVPR 2026 UAV 候選（2603.12659），本輪 Top Venue 名額配置予 EACL 2026 與 RSS 2026"
+  },
+  {
+    "source": "IEEE Xplore",
+    "url": "https://ieeexplore.ieee.org/Xplore/home.jsp",
+    "status": "failed",
+    "window": "auxiliary",
+    "query": "https://ieeexplore.ieee.org/Xplore/home.jsp + /rest/search + /document/11476844/",
+    "note": "首頁回傳 APM 反爬蟲挑戰，單篇頁面回傳 0 bytes 空內容，/rest/search 後續觸發 HTTP 418 Unknown Code，無法驗證論文摘要或全文，依規標記為 failed"
+  },
+  {
+    "source": "ACM DL",
+    "url": "https://dl.acm.org/",
+    "status": "failed",
+    "window": "auxiliary",
+    "query": "https://dl.acm.org/ + search_web(domain:dl.acm.org)",
+    "note": "直接請求回傳 HTTP 403 Cloudflare 挑戰，search_web 亦未取得可驗證之 dl.acm.org 摘要網址，依規標記為 failed"
+  },
+  {
+    "source": "author GitHub",
+    "url": "https://github.com/trending",
+    "status": "success_results",
+    "window": "auxiliary",
+    "query": "https://github.com/trending?since=daily + GitHub API repo check",
+    "note": "GitHub Trending HTTP 200（含 Strata、openui、magnitude、Decepticon、chrome-devtools-mcp）；實測確認 Tongyi-MAI/MobileWorld-Safety（243 MB）具完整開源程式碼，liutao23/LT-1652 目前僅為初始空倉（1 KB）"
+  }
+];
+
+    const COVERAGE_CHART_LABELS = ["success_results (21)", "success_empty (15)", "failed (4)"];
+    const COVERAGE_CHART_DATA = [21, 15, 4];
+    const TREND_SERIES = [{"label": "12-01 (週二)", "queried": 36, "briefing": 24, "radar": 8}, {"label": "12-02 (週三)", "queried": 34, "briefing": 23, "radar": 8}, {"label": "12-03 (週四)", "queried": 38, "briefing": 23, "radar": 8}, {"label": "12-04 (週五)", "queried": 37, "briefing": 33, "radar": 8}, {"label": "12-05 (週六)", "queried": 37, "briefing": 35, "radar": 8}, {"label": "12-06 (週日)", "queried": 37, "briefing": 16, "radar": 8}, {"label": "12-07 (週一)", "queried": 36, "briefing": 36, "radar": 8}];
+
+    const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261207";
+
+    try {
+      if (window.self === window.top) {
+        const rm = JSON.parse(localStorage.getItem("daily_ai_info_hub_read_dates_v1") || "{}");
+        rm["2026-12-07"] = true;
+        localStorage.setItem("daily_ai_info_hub_read_dates_v1", JSON.stringify(rm));
+      }
+    } catch (e) {}
+
+    let storedBookmarks = {};
+    try { storedBookmarks = JSON.parse(localStorage.getItem(BOOKMARK_STORAGE_KEY) || "{}"); } catch (e) {}
+    const state = {
+      tab: "briefing",
+      category: "all",
+      search: "",
+      savedOnly: false,
+      radarTrack: "all",
+      radarTag: "all",
+      radarSavedOnly: false,
+      expandedPapers: {},
+      bookmarks: storedBookmarks
+    };
+
+    let chartsInitialized = false;
+
+    function esc(v) {
+      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function saveBookmarks() {
+      try { localStorage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify(state.bookmarks)); } catch (err) {}
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "daily_ai_info_hub_bookmarks_updated" }, "*");
+        }
+      } catch (err) {}
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = "tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition " + (active ? "tab-btn-active" : "tab-btn-idle border border-slate-200");
+      });
+      ["briefing", "radar", "coverage"].forEach(id => {
+        document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
+      });
+      if (tab === "coverage") {
+        renderCoverageTable();
+        if (!chartsInitialized) {
+          renderCharts();
+          chartsInitialized = true;
+        }
+      }
+    }
+
+    function updateSavedKpi() {
+      const count = Object.values(state.bookmarks).filter(Boolean).length;
+      document.getElementById("kpiSavedCount").textContent = count;
+    }
+
+    function renderBriefing() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = BRIEFING_ITEMS.filter(item => {
+        if (state.category !== "all" && item.category !== state.category) return false;
+        if (state.savedOnly && !state.bookmarks[item.id]) return false;
+        if (q && !(item.title + " " + item.summary + " " + item.source + " " + item.relevance).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById("briefingMatchCount").textContent = filtered.length;
+      const el = document.getElementById("briefingCards");
+      el.innerHTML = filtered.length ? filtered.map(item => {
+        const saved = !!state.bookmarks[item.id];
+        return `
+          <article class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-800">${esc(item.category)}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-sky-50 text-sky-700 border border-sky-100">${esc(item.badge || "")}</span>
+                </div>
+                <button type="button" data-save-id="${esc(item.id)}" class="save-btn shrink-0 text-xs px-2 py-1 rounded border ${saved ? 'bg-amber-50 border-amber-300 text-amber-800 font-semibold' : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'}">
+                  ${saved ? "★ 已收藏" : "☆ 收藏"}
+                </button>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug mb-1.5">
+                <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="hover:text-sky-700 hover:underline">${esc(item.title)}</a>
+              </h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-2">${esc(item.summary)}</p>
+              <div class="text-xs text-slate-700 bg-slate-50 border border-slate-100 rounded-lg p-2">
+                <span class="font-semibold text-slate-900">研究關聯：</span>${esc(item.relevance)}
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+              <span>${esc(item.source)} · ${esc(item.date)}</span>
+              <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-700 hover:underline">原始連結 ↗</a>
+            </div>
+          </article>`;
+      }).join("") : '<div class="col-span-full bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-500">沒有符合目前篩選條件的項目。</div>';
+    }
+
+    function renderRadar() {
+      const originCounts = {};
+      const venueCounts = {};
+      for (const p of RADAR_PAPERS) {
+        const org = p.source_origin || "Other";
+        originCounts[org] = (originCounts[org] || 0) + 1;
+        if (org === "Top Venue" && p.venue_name) {
+          venueCounts[p.venue_name] = (venueCounts[p.venue_name] || 0) + 1;
+        }
+      }
+      document.getElementById("radarOriginStats").innerHTML =
+        `<span class="font-bold text-slate-900 mr-1">今日論文來源組成 (${RADAR_PAPERS.length} 篇)：</span>` +
+        Object.entries(originCounts).map(([k, v]) => `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">${esc(k)}: ${v}</span>`).join("") +
+        Object.entries(venueCounts).map(([k, v]) => `<span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 font-semibold">頂會 ${esc(k)}: ${v}</span>`).join("");
+
+      const filtered = RADAR_PAPERS.filter(p => {
+        if (state.radarTrack !== "all" && p.track !== state.radarTrack) return false;
+        if (state.radarTag !== "all" && !(p.tags || []).includes(state.radarTag)) return false;
+        if (state.radarSavedOnly && !state.bookmarks[p.id]) return false;
+        return true;
+      });
+      document.getElementById("radarCards").innerHTML = filtered.length ? filtered.map(p => {
+        const open = !!state.expandedPapers[p.id];
+        const saved = !!state.bookmarks[p.id];
+        return `
+          <article class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${p.track === 'core' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-purple-50 text-purple-700 border border-purple-200'}">${p.track === 'core' ? '個人研究相關' : '整體 AI 趨勢'}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${p.source_origin === 'Top Venue' ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-sky-50 text-sky-700 border border-sky-200'}">${esc(p.venue_name || p.source_origin || p.status)}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700">${esc(p.status)}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-50 text-slate-600 border border-slate-200">${esc(p.venue)} · ${esc(p.date)}</span>
+                  ${(p.tags || []).map(t => `<span class="px-2 py-0.5 rounded text-[11px] bg-slate-50 text-slate-700 border border-slate-200">${esc(t)}</span>`).join("")}
+                </div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">
+                  <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" class="hover:text-sky-700 hover:underline">${esc(p.title)}</a>
+                </h3>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-save-id="${esc(p.id)}" class="save-btn px-2.5 py-1.5 rounded-lg text-xs border ${saved ? 'bg-amber-50 border-amber-300 text-amber-800 font-semibold' : 'bg-white border-slate-300 text-slate-600 hover:bg-slate-50'}">
+                  ${saved ? "★ 已收藏" : "☆ 收藏"}
+                </button>
+                <button type="button" data-expand-id="${esc(p.id)}" class="expand-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+                  ${open ? "收合細節 ▲" : "展開方法與限制 ▼"}
+                </button>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 mt-2"><strong class="text-slate-800">核心問題：</strong>${esc(p.problem)}</p>
+            <div class="${open ? "mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-700" : "hidden"}">
+              <div><strong class="text-slate-900">方法：</strong>${esc(p.method)}</div>
+              <div><strong class="text-slate-900">結果：</strong>${esc(p.results)}</div>
+              <div><strong class="text-slate-900">限制：</strong>${esc(p.limits)}</div>
+              <div><strong class="text-slate-900">研究關聯：</strong>${esc(p.alignment)}</div>
+            </div>
+          </article>`;
+      }).join("") : '<div class="bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-500">沒有符合目前篩選條件的論文。</div>';
+    }
+
+    function renderCoverageTable() {
+      const st = document.getElementById("coverageStatusFilter").value;
+      const q = document.getElementById("coverageSearch").value.trim().toLowerCase();
+      const rows = COVERAGE_ROWS.filter(r => {
+        if (st !== "all" && r.status !== st) return false;
+        if (q && !(r.source + " " + r.query + " " + r.note + " " + (r.url || "")).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const badgeMap = {
+        success_results: "bg-emerald-50 text-emerald-700 border-emerald-200",
+        success_empty: "bg-slate-100 text-slate-700 border-slate-200",
+        failed: "bg-rose-50 text-rose-700 border-rose-200",
+        not_queried: "bg-amber-50 text-amber-700 border-amber-200",
+        not_logged: "bg-amber-50 text-amber-700 border-amber-200"
+      };
+      document.getElementById("coverageTableBody").innerHTML = rows.map(r => {
+        const srcCell = r.url
+          ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-700 hover:text-sky-900 hover:underline inline-flex items-center gap-1">${esc(r.source)} <span class="text-[10px]">↗</span></a>`
+          : `<span class="font-semibold text-slate-900">${esc(r.source)}</span>`;
+        return `
+        <tr class="hover:bg-slate-50 align-top">
+          <td class="py-2 px-3 whitespace-nowrap">${srcCell}</td>
+          <td class="py-2 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded border text-[11px] font-medium ${badgeMap[r.status] || ''}">${esc(r.status)}</span></td>
+          <td class="py-2 px-3 text-slate-600 whitespace-nowrap">${esc(r.window)}</td>
+          <td class="py-2 px-3 text-slate-600">
+            <div class="font-mono text-[11px] text-slate-800 break-all">${esc(r.query)}</div>
+            <div class="text-slate-500 mt-0.5">${esc(r.note)}</div>
+          </td>
+        </tr>`;
+      }).join("");
+    }
+
+    function renderCharts() {
+      new Chart(document.getElementById("chartCoverageStatus"), {
+        type: "doughnut",
+        data: {
+          labels: COVERAGE_CHART_LABELS,
+          datasets: [{ data: COVERAGE_CHART_DATA, backgroundColor: ["#10b981", "#94a3b8", "#f43f5e"], borderWidth: 1 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
+      });
+      new Chart(document.getElementById("chartMultiDayTrend"), {
+        type: "bar",
+        data: {
+          labels: TREND_SERIES.map(s => s.label),
+          datasets: [
+            { label: "成功查詢來源數", data: TREND_SERIES.map(s => s.queried), backgroundColor: "#0ea5e9", borderRadius: 4 },
+            { label: "非論文增量情報數", data: TREND_SERIES.map(s => s.briefing), backgroundColor: "#0f172a", borderRadius: 4 },
+            { label: "新增論文雷達數", data: TREND_SERIES.map(s => s.radar), backgroundColor: "#10b981", borderRadius: 4 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true } } }
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    document.getElementById("categoryFilters").addEventListener("click", e => {
+      const btn = e.target.closest(".cat-btn"); if (!btn) return;
+      state.category = btn.dataset.cat;
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        b.className = b.dataset.cat === state.category ? "cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white" : "cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+      renderBriefing();
+    });
+    document.getElementById("briefingSearch").addEventListener("input", e => { state.search = e.target.value; renderBriefing(); });
+    document.getElementById("btnToggleSavedOnly").addEventListener("click", e => {
+      state.savedOnly = !state.savedOnly;
+      e.target.className = state.savedOnly ? "shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-400 bg-amber-50 text-amber-900" : "shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100";
+      renderBriefing();
+    });
+    document.getElementById("briefingCards").addEventListener("click", e => {
+      const btn = e.target.closest(".save-btn"); if (!btn) return;
+      const id = btn.dataset.saveId; state.bookmarks[id] = !state.bookmarks[id];
+      saveBookmarks(); updateSavedKpi(); renderBriefing(); renderRadar();
+    });
+    document.getElementById("radarTrackFilters").addEventListener("click", e => {
+      const btn = e.target.closest(".rtrack-btn"); if (!btn) return;
+      state.radarTrack = btn.dataset.rtrack;
+      document.querySelectorAll(".rtrack-btn").forEach(b => {
+        b.className = b.dataset.rtrack === state.radarTrack ? "rtrack-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white" : "rtrack-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-white";
+      });
+      renderRadar();
+    });
+    document.getElementById("radarTagFilter").addEventListener("change", e => { state.radarTag = e.target.value; renderRadar(); });
+    document.getElementById("btnToggleRadarSavedOnly").addEventListener("click", e => {
+      state.radarSavedOnly = !state.radarSavedOnly;
+      e.target.className = state.radarSavedOnly ? "shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-400 bg-amber-50 text-amber-900" : "shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100";
+      renderRadar();
+    });
+    document.getElementById("radarCards").addEventListener("click", e => {
+      const saveBtn = e.target.closest(".save-btn");
+      if (saveBtn) {
+        const id = saveBtn.dataset.saveId;
+        state.bookmarks[id] = !state.bookmarks[id];
+        saveBookmarks(); updateSavedKpi(); renderRadar(); renderBriefing();
+        return;
+      }
+      const expBtn = e.target.closest(".expand-btn");
+      if (expBtn) {
+        const id = expBtn.dataset.expandId;
+        state.expandedPapers[id] = !state.expandedPapers[id];
+        renderRadar();
+      }
+    });
+    document.getElementById("coverageStatusFilter").addEventListener("change", renderCoverageTable);
+    document.getElementById("coverageSearch").addEventListener("input", renderCoverageTable);
+
+    updateSavedKpi(); renderBriefing(); renderRadar();
+  </script>
+</body>
+</html>
