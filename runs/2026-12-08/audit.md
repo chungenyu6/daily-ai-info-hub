@@ -1,0 +1,18 @@
+# Live Execution Coverage Audit (`daily-ai-info-hub` v1.4 / AOS v1.5)
+- **Status**: `DEGRADED_33_OF_40` (33/40 active registry units queried successfully, including all 4 Taiwan defense/UAV sources; `Gmail personal` failed due to expired/missing Google OAuth authorization; `Shield AI` and `DoD/CDAO` returned HTTP 403; `OpenReview`, `Semantic Scholar`, `IEEE Xplore`, and `ACM DL` marked `failed` due to ChallengeRequiredError/SPA-only rendering/rate-limit/anti-bot blocking; 5 parallel worker subagents executed via `invoke_subagent`).
+- **Execution Timestamp (Actual Cutoff)**: `2026-12-08T08:00:10-06:00` (`2026-12-08T14:00:10+00:00` UTC).
+- **Configuration Read**: `AGENTS.md` (`v1.4`), `config/AOS.md` (`v1.5`), `config/SOURCES.yaml` (40 registry units), `config/RESEARCH_PROFILE.md`, `config/venues.json`, `state/dedup_index.jsonl` (78 prior records across 80 lines).
+- **Venue Tracker Status**: Live check of `https://raw.githubusercontent.com/chungenyu6/venue-tracker/main/conference_tracker.md` succeeded (`HTTP 200`), confirming `Last updated: 2026-11-01` matches local `config/venues.json` (26 whitelisted venues).
+- **Gmail Personal Connector**:
+  - `google-workspace` MCP returned `ACTION REQUIRED: Google Authentication Needed for Google Gmail` (browser OAuth re-authorization required).
+  - Strictly marked `failed` in `coverage.csv` (never marked `success_empty`) and surfaced in dashboard Degraded Banner; no personal email addresses, private Gmail query parameters, or OAuth tokens logged.
+- **Query Execution Breakdown (40 Registry Units)**:
+  - `success_results`: 19 (Official Defense/Gov 3 [AeroVironment, DARPA, DIU], Official Tech/Cloud 7 [OpenAI, Meta, Microsoft, NVIDIA, AWS, Azure, Google Cloud], Academic Core 5 [arXiv, alphaXiv, Hugging Face, PMLR, other formal proceedings], Auxiliary 4 [OpenAlex, ACL Anthology, CVF, author GitHub])
+  - `success_empty`: 14 (Official Defense/Gov 12 [Anduril, Palantir, Skydio, Lockheed Martin, RTX, ARL, AFRL, NIST, NCSIST, MND/DIO, Space ChiaYi, Tron Future], Official Tech/Cloud 2 [Anthropic, Google DeepMind])
+  - `failed`: 7 (`Gmail personal` OAuth required; `Shield AI` HTTP 403; `DoD/CDAO` `www.ai.mil` HTTP 403; `OpenReview` `api2.openreview.net` HTTP 403 `ChallengeRequiredError` & SPA shell without abstracts/PDF; `Semantic Scholar` API HTTP 429 & web 202 WAF; `IEEE Xplore` APM bot challenge & empty responses; `ACM DL` HTTP 403 Cloudflare)
+  - `not_queried`: 0
+  - **Query Execution Rate**: `33/40` (`82.5%`).
+- **Deduplication & Radar Accounting**:
+  - Prior records in `state/dedup_index.jsonl`: 78
+  - New papers added to `state/dedup_index.jsonl`: 8 (`CVPR2026:PiLoT-Cheng2026`, `EMNLP2026:2026.emnlp-main.1005`, `arXiv:2612.11671`, `arXiv:2612.11599`, `alphaXiv:2612.11321`, `alphaXiv:2612.10746`, `alphaXiv:2612.10354`, `HF:2612.11533`), bringing total to 86 records.
+  - Cross-source & multi-day duplicates excluded: all `2026-12-01`–`2026-12-07` briefing items (except `DIU PROJ00725` Gauntlet II which materially extended its deadline from 12/07 to 2026-12-09 23:59 EST), pure research posts separated from `briefing_items` (Anthropic `social-science-rct` / `arXiv:2605.24180`, Google Research `Commitment tuning` / `arXiv:2604.25907`), Space ChiaYi 12/09 event verified closed on ITRI registration page, and all 78 prior `dedup_index.jsonl` papers.
