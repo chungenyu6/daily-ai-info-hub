@@ -94,3 +94,12 @@
 {"id": "alphaXiv:2612.09954", "url": "https://www.alphaxiv.org/abs/2612.09954", "title": "More Than Just a Model: Evaluating the Effect of Agent Harnesses on Safety", "first_seen": "2026-12-09", "status": "preprint"}
 {"id": "alphaXiv:2612.12838", "url": "https://www.alphaxiv.org/abs/2612.12838", "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research", "first_seen": "2026-12-09", "status": "preprint"}
 {"id": "HF:2612.11567", "url": "https://huggingface.co/papers/2612.11567", "title": "Armil: Verifiable Recursive Self-Improvement of AI Infrastructure", "first_seen": "2026-12-09", "status": "preprint"}
+
+{"id": "ICML2026:v306-tang26n", "url": "https://proceedings.mlr.press/v306/tang26n.html", "title": "The Value of Variance: Mitigating Debate Collapse in Multi-Agent Systems via Uncertainty-Driven Policy Optimization", "first_seen": "2026-12-10", "status": "peer-reviewed"}
+{"id": "RSS2026:p146", "url": "https://roboticsproceedings.org/rss22/p146.html", "title": "EigenSafe: A Spectral Framework for Learning-Based Probabilistic Safety Assessment", "first_seen": "2026-12-10", "status": "peer-reviewed"}
+{"id": "arXiv:2612.14752", "url": "https://arxiv.org/abs/2612.14752", "title": "Topology-Aware Hidden-Branch Beliefs and Counterfactual Active Perception for Risk-Constrained UAV Navigation in Dense Forests", "first_seen": "2026-12-10", "status": "preprint"}
+{"id": "arXiv:2612.15437", "url": "https://arxiv.org/abs/2612.15437", "title": "Sketch First, Details Later: Reliability-Guided Self-Supervised Cross-View Geo-Localization", "first_seen": "2026-12-10", "status": "preprint"}
+{"id": "arXiv:2612.14846", "url": "https://arxiv.org/abs/2612.14846", "title": "Monitorability Is Not Portability: Directed Evidence for Runtime Monitor Reuse", "first_seen": "2026-12-10", "status": "preprint"}
+{"id": "alphaXiv:2612.12373", "url": "https://www.alphaxiv.org/abs/2612.12373", "title": "Uncertainty Quantification is a Means, Not an End: Evaluating and Enhancing Intervention Utility in Large Language Models", "first_seen": "2026-12-10", "status": "preprint"}
+{"id": "alphaXiv:2612.13552", "url": "https://www.alphaxiv.org/abs/2612.13552", "title": "Training Language Models to Orchestrate Their Own Exploration", "first_seen": "2026-12-10", "status": "preprint"}
+{"id": "HF:2612.11463", "url": "https://huggingface.co/papers/2612.11463", "title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale", "first_seen": "2026-12-10", "status": "preprint"}

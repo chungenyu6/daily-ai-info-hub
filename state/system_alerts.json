@@ -1,18 +1,18 @@
 {
-  "checked_at": "2026-12-09T14:10:55.994064+00:00",
+  "checked_at": "2026-12-10T14:12:47.485698+00:00",
   "oauth": {
     "status": "ok",
-    "age_days": 2.0,
-    "testing_days_left": 5.0
+    "age_days": 3.0,
+    "testing_days_left": 4.0
   },
   "privacy_passed": true,
-  "public_files_scanned": 61,
+  "public_files_scanned": 66,
   "alerts": [
     {
-      "id": "coverage-failed-2026-12-09",
+      "id": "coverage-failed-2026-12-10",
       "level": "warning",
-      "title": "2026-12-09 來源查詢出現降級（6 項失敗）",
-      "detail": "失敗來源：Gmail personal, Shield AI, DoD/CDAO, OpenReview, IEEE Xplore, ACM DL。請檢查對應連接器與執行日誌。"
+      "title": "2026-12-10 來源查詢出現降級（7 項失敗）",
+      "detail": "失敗來源：Gmail personal, Shield AI, DoD/CDAO, OpenReview, Semantic Scholar, IEEE Xplore, ACM DL。請檢查對應連接器與執行日誌。"
     }
   ]
 }
