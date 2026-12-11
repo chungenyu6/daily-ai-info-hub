@@ -12,7 +12,6 @@
 {"id": "arXiv:2611.26023", "url": "https://arxiv.org/abs/2611.26023", "title": "Detecting Formation-Preserving GNSS Spoofing of UAV Swarms through Transmitter Parallax in Pseudorange and Doppler", "first_seen": "2026-11-30", "status": "preprint"}
 {"id": "arXiv:2611.27407", "url": "https://arxiv.org/abs/2611.27407", "title": "BladeR: Scalable, Shape-Guided 3D Reconstruction of Wind Turbine Blades from UAV Imagery", "first_seen": "2026-11-30", "status": "preprint"}
 {"id": "arXiv:2611.05417", "url": "https://arxiv.org/abs/2611.05417", "title": "Organizing Intelligence: The Economics of Intelligence", "first_seen": "2026-11-30", "status": "preprint"}
-
 {"id": "arXiv:2611.37888", "url": "https://arxiv.org/abs/2611.37888", "title": "Localization Is Sufficient for GPS-Denied Aerial Navigation", "first_seen": "2026-11-30", "status": "preprint"}
 {"id": "arXiv:2611.35547", "url": "https://arxiv.org/abs/2611.35547", "title": "Collective Intelligence or Collective Error? Social-Epistemic Dynamics in Diverse Multi-Agent Societies", "first_seen": "2026-11-30", "status": "preprint"}
 {"id": "arXiv:2611.35642", "url": "https://arxiv.org/abs/2611.35642", "title": "Guardrails Between Agents: Enforcing Rules in a Simulated Society of AI Agents", "first_seen": "2026-11-30", "status": "preprint"}
@@ -21,7 +20,6 @@
 {"id": "HF:2611.35081", "url": "https://arxiv.org/abs/2611.35081", "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World", "first_seen": "2026-11-30", "status": "preprint"}
 {"id": "ACL2026:2026.acl-long.737", "url": "https://aclanthology.org/2026.acl-long.737/", "title": "Every Response Counts: Quantifying Uncertainty of LLM-based Multi-Agent Systems through Tensor Decomposition", "first_seen": "2026-11-30", "status": "peer-reviewed"}
 {"id": "UAI2026:v337-kostka26a", "url": "https://proceedings.mlr.press/v337/kostka26a.html", "title": "Controlling Uncertainty and Hallucination Risk in Multi-Agent Fact Verification", "first_seen": "2026-11-30", "status": "peer-reviewed"}
-
 {"id": "CVPR2026:bearing-uav-2603.22153", "url": "https://arxiv.org/abs/2603.22153", "title": "Beyond Matching to Tiles: Bridging Unaligned Aerial and Satellite Views for Vision-Only UAV Navigation", "first_seen": "2026-12-01", "status": "peer-reviewed"}
 {"id": "EMNLP2026:2026.emnlp-main.76", "url": "https://aclanthology.org/2026.emnlp-main.76/", "title": "Efficient LLM Safety Evaluation through Multi-Agent Debate", "first_seen": "2026-12-01", "status": "peer-reviewed"}
 {"id": "arXiv:2611.37149", "url": "https://arxiv.org/abs/2611.37149", "title": "RELAY: Readout-Driven Early Stopping and Visual Relay for Multimodal Multi-Agent Reasoning", "first_seen": "2026-12-01", "status": "preprint"}
@@ -94,7 +92,6 @@
 {"id": "alphaXiv:2612.09954", "url": "https://www.alphaxiv.org/abs/2612.09954", "title": "More Than Just a Model: Evaluating the Effect of Agent Harnesses on Safety", "first_seen": "2026-12-09", "status": "preprint"}
 {"id": "alphaXiv:2612.12838", "url": "https://www.alphaxiv.org/abs/2612.12838", "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research", "first_seen": "2026-12-09", "status": "preprint"}
 {"id": "HF:2612.11567", "url": "https://huggingface.co/papers/2612.11567", "title": "Armil: Verifiable Recursive Self-Improvement of AI Infrastructure", "first_seen": "2026-12-09", "status": "preprint"}
-
 {"id": "ICML2026:v306-tang26n", "url": "https://proceedings.mlr.press/v306/tang26n.html", "title": "The Value of Variance: Mitigating Debate Collapse in Multi-Agent Systems via Uncertainty-Driven Policy Optimization", "first_seen": "2026-12-10", "status": "peer-reviewed"}
 {"id": "RSS2026:p146", "url": "https://roboticsproceedings.org/rss22/p146.html", "title": "EigenSafe: A Spectral Framework for Learning-Based Probabilistic Safety Assessment", "first_seen": "2026-12-10", "status": "peer-reviewed"}
 {"id": "arXiv:2612.14752", "url": "https://arxiv.org/abs/2612.14752", "title": "Topology-Aware Hidden-Branch Beliefs and Counterfactual Active Perception for Risk-Constrained UAV Navigation in Dense Forests", "first_seen": "2026-12-10", "status": "preprint"}
@@ -103,3 +100,11 @@
 {"id": "alphaXiv:2612.12373", "url": "https://www.alphaxiv.org/abs/2612.12373", "title": "Uncertainty Quantification is a Means, Not an End: Evaluating and Enhancing Intervention Utility in Large Language Models", "first_seen": "2026-12-10", "status": "preprint"}
 {"id": "alphaXiv:2612.13552", "url": "https://www.alphaxiv.org/abs/2612.13552", "title": "Training Language Models to Orchestrate Their Own Exploration", "first_seen": "2026-12-10", "status": "preprint"}
 {"id": "HF:2612.11463", "url": "https://huggingface.co/papers/2612.11463", "title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale", "first_seen": "2026-12-10", "status": "preprint"}
+{"id": "NeurIPS2026:poster-153776", "url": "https://neurips.cc/virtual/2026/poster/153776", "title": "M²E-UAV: A Benchmark and Analysis for Onboard Motion-on-Motion Event-Based Tiny UAV Detection", "first_seen": "2026-12-11", "status": "peer-reviewed"}
+{"id": "UAI2026:v337-javanmardi26a", "url": "https://proceedings.mlr.press/v337/javanmardi26a.html", "title": "Optimal Conformal Prediction under Epistemic Uncertainty", "first_seen": "2026-12-11", "status": "peer-reviewed"}
+{"id": "arXiv:2612.16950", "url": "https://arxiv.org/abs/2612.16950", "title": "Scenic: Real-Time Open-Set 3D Scene Graphs from Overhead UAVs", "first_seen": "2026-12-11", "status": "preprint"}
+{"id": "alphaXiv:2612.15896", "url": "https://www.alphaxiv.org/abs/2612.15896", "title": "Beyond Debate Collapse: Evidential Aggregation in Multi-Agent Debate under Epistemic Uncertainty", "first_seen": "2026-12-11", "status": "preprint"}
+{"id": "arXiv:2612.14080", "url": "https://arxiv.org/abs/2612.14080", "title": "GAIT: Verifying AI Agents' Conduct Against Their Declared Intent with Goal-Conditioned World Models and Anytime-Valid Tests", "first_seen": "2026-12-11", "status": "preprint"}
+{"id": "HF:2612.16118", "url": "https://huggingface.co/papers/2612.16118", "title": "Towards Trustworthy Change Captioning: A Semantic-Guided Framework for Hallucination Suppression in Remote Sensing Images", "first_seen": "2026-12-11", "status": "preprint"}
+{"id": "HF:2612.15230", "url": "https://huggingface.co/papers/2612.15230", "title": "Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement", "first_seen": "2026-12-11", "status": "preprint"}
+{"id": "HF:2612.17172", "url": "https://huggingface.co/papers/2612.17172", "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent", "first_seen": "2026-12-11", "status": "preprint"}

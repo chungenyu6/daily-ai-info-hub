@@ -1,0 +1,18 @@
+# Live Execution Coverage Audit (`daily-ai-info-hub` v1.4 / AOS v1.5)
+- **Status**: `DEGRADED_32_OF_40` (32/40 active registry units queried successfully, including all 4 Taiwan defense/UAV sources; `Gmail personal` failed due to missing/expired Google OAuth authorization; `Shield AI` & `DoD/CDAO` direct access returned HTTP 403; `OpenReview`, `Semantic Scholar`, `OpenAlex`, `IEEE Xplore`, and `ACM DL` marked `failed` due to HTTP 403 / SPA-only rendering / HTTP 429 rate limiting / HTTP 503 & DNS resolution failure / APM anti-bot / Cloudflare 403; 6 parallel worker subagents executed via `invoke_subagent`).
+- **Execution Timestamp (Actual Cutoff)**: `2026-12-11T08:00:10-06:00` (`2026-12-11T14:00:10+00:00` UTC).
+- **Configuration Read**: `AGENTS.md` (`v1.4`), `config/AOS.md` (`v1.5`), `config/SOURCES.yaml` (40 registry units), `config/RESEARCH_PROFILE.md`, `config/venues.json`, `state/dedup_index.jsonl` (102 prior records).
+- **Venue Tracker Status**: Live check of `https://raw.githubusercontent.com/chungenyu6/venue-tracker/main/conference_tracker.md` succeeded (`HTTP 200`), confirming `Last updated: 2026-11-01` matches local `config/venues.json` (26 whitelisted venues).
+- **Gmail Personal Connector**:
+  - `google-workspace` MCP returned `ACTION REQUIRED: Google Authentication Needed` (browser OAuth re-authorization required).
+  - Strictly marked `failed` in `coverage.csv` (never marked `success_empty`) and surfaced in dashboard Degraded Banner; no personal email addresses, private Gmail query parameters, or OAuth tokens logged.
+- **Query Execution Breakdown (40 Registry Units)**:
+  - `success_results`: 23 (Official Defense/Gov 6 [Anduril, Skydio, Lockheed Martin, DARPA, DIU, MND/DIO], Official Tech/Cloud 9 [OpenAI, Anthropic, Google DeepMind, Meta, Microsoft, NVIDIA, AWS, Azure, Google Cloud], Academic Core 5 [arXiv, alphaXiv, Hugging Face, PMLR, other formal proceedings], Auxiliary 3 [ACL Anthology, CVF, author GitHub])
+  - `success_empty`: 9 (Official Defense/Gov 9 [Palantir, AeroVironment, RTX, ARL, AFRL, NIST, NCSIST, Space ChiaYi, Tron Future])
+  - `failed`: 8 (`Gmail personal` OAuth required; `Shield AI` HTTP 403 WAF; `DoD/CDAO` `ai.mil`/`si.mil`/`war.gov` HTTP 403; `OpenReview` HTTP 403 & SPA shell; `Semantic Scholar` API HTTP 429 & SPA shell; `OpenAlex` API HTTP 503 & web DNS error; `IEEE Xplore` APM bot challenge; `ACM DL` HTTP 403)
+  - `not_queried`: 0
+  - **Query Execution Rate**: `32/40` (`80.0%`).
+- **Deduplication & Radar Accounting**:
+  - Prior records in `state/dedup_index.jsonl`: 102
+  - New papers added to `state/dedup_index.jsonl`: 8 (`NeurIPS2026:poster-153776`, `UAI2026:v337-javanmardi26a`, `arXiv:2612.16950`, `alphaXiv:2612.15896`, `arXiv:2612.14080`, `HF:2612.16118`, `HF:2612.15230`, `HF:2612.17172`), bringing total to 110 records.
+  - Cross-source & multi-day duplicates excluded: all `2026-12-04`–`2026-12-10` briefing items (including `12/05` USAF/DIU MMA 7 vendors covered on `12/06`, `12/10` Lockheed Martin×OpenAI & Palantir AIPCon 12 covered on `12/10`, `12/09` NIST SI RMF 2.0, `12/09` Anthropic Multi-Agent Gov / Async Tools / Security Center, `12/09` NVIDIA NCCL 2.32, `12/09` AWS AgentCore Payments / Transform .NET / Quick, `12/09` Azure Foundry RL / PG19, `12/10` ADK Decision Models & AlphaFold Kinome, `12/08` MND MQ-9B, `12/08` Shield AI Netherlands MoU, plus Nov 30 backdated Claude changelog items), `DIU Gauntlet II` confirmed closed, and all 102 prior `dedup_index.jsonl` papers. Active deadlines within 7 days (`DIU PROJ00667` 12/15, `DARPA-SN-27-04` 12/17, `DARPA-PA-27-03` 12/18) placed in `即將截止提醒`.
