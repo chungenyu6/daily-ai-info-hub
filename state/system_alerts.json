@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-13T14:08:44.914186+00:00",
+  "checked_at": "2026-12-13T14:23:21.732178+00:00",
   "oauth": {
     "status": "ok",
     "age_days": 6.0,
     "testing_days_left": 1.0
   },
   "privacy_passed": true,
-  "public_files_scanned": 81,
+  "public_files_scanned": 83,
   "alerts": [
     {
       "id": "oauth-expiring-soon",
