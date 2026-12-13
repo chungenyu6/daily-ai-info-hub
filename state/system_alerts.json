@@ -1,23 +1,23 @@
 {
-  "checked_at": "2026-12-12T14:09:15.919183+00:00",
+  "checked_at": "2026-12-13T14:08:44.914186+00:00",
   "oauth": {
     "status": "ok",
-    "age_days": 5.0,
-    "testing_days_left": 2.0
+    "age_days": 6.0,
+    "testing_days_left": 1.0
   },
   "privacy_passed": true,
-  "public_files_scanned": 76,
+  "public_files_scanned": 81,
   "alerts": [
     {
       "id": "oauth-expiring-soon",
       "level": "warning",
-      "title": "Gmail OAuth 授權即將滿 7 天（預計剩餘約 2.0 天）",
-      "detail": "目前授權憑證已使用 5.0 天；若您的 Google Cloud OAuth App 處於 Testing 模式，請留意於第 7 天前更新授權，以免每日電子報排程中斷。"
+      "title": "Gmail OAuth 授權即將滿 7 天（預計剩餘約 1.0 天）",
+      "detail": "目前授權憑證已使用 6.0 天；若您的 Google Cloud OAuth App 處於 Testing 模式，請留意於第 7 天前更新授權，以免每日電子報排程中斷。"
     },
     {
-      "id": "coverage-failed-2026-12-12",
+      "id": "coverage-failed-2026-12-13",
       "level": "warning",
-      "title": "2026-12-12 來源查詢出現降級（7 項失敗）",
+      "title": "2026-12-13 來源查詢出現降級（7 項失敗）",
       "detail": "失敗來源：Gmail personal, Shield AI, DoD/CDAO, OpenReview, Semantic Scholar, IEEE Xplore, ACM DL。請檢查對應連接器與執行日誌。"
     }
   ]
