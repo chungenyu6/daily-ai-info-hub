@@ -1,23 +1,23 @@
 {
-  "checked_at": "2026-12-15T14:10:24.132925+00:00",
+  "checked_at": "2026-12-16T14:09:08.223070+00:00",
   "oauth": {
     "status": "ok",
-    "age_days": 8.0,
+    "age_days": 9.0,
     "testing_days_left": 0.0
   },
   "privacy_passed": true,
-  "public_files_scanned": 93,
+  "public_files_scanned": 98,
   "alerts": [
     {
       "id": "oauth-expiring-urgent",
       "level": "error",
       "title": "緊急提醒：Gmail OAuth Refresh Token 可能即將到期（Testing 模式 7 天限制）",
-      "detail": "目前授權憑證已使用 8.0 天。若 Google Cloud App 仍為 Testing 狀態，第 7 天後自動排程將無法讀信，建議立即重新授權或於 Google Cloud Console 將 App 切換發布狀態。"
+      "detail": "目前授權憑證已使用 9.0 天。若 Google Cloud App 仍為 Testing 狀態，第 7 天後自動排程將無法讀信，建議立即重新授權或於 Google Cloud Console 將 App 切換發布狀態。"
     },
     {
-      "id": "coverage-failed-2026-12-15",
+      "id": "coverage-failed-2026-12-16",
       "level": "warning",
-      "title": "2026-12-15 來源查詢出現降級（8 項失敗）",
+      "title": "2026-12-16 來源查詢出現降級（8 項失敗）",
       "detail": "失敗來源：Gmail personal, Anduril, Shield AI, DoD/CDAO, OpenReview, Semantic Scholar, IEEE Xplore, ACM DL。請檢查對應連接器與執行日誌。"
     }
   ]
