@@ -16,13 +16,13 @@
    - `scripts/run_worker.sh` 預設以 `--output-format json` 執行並在取回結果後自動執行 `agy conversations clean -y <conversation_id>`，避免大量一次性的抓取任務殘留在 CLI Project 對話清單中或膨脹歷史摘要庫。
    - **排程 Orchestrator 自動清理**：每日／每週／每月排程（`run_daily.sh`、`run_weekly_digest.sh`、`run_monthly_audit.sh`）一律透過 `scripts/run_scheduled_agy.py` 呼叫 `agy -p --output-format json`，結束後讀取該 Orchestrator 及其 `invoke_subagent` 子對話 ID 並執行 `agy conversations clean -y`，只保留乾淨文本 log 於 `logs/`，不污染交互式對話列表。
 4. **程式化日報版型生成（`scripts/build_daily_dashboard.py`）**：
-   - 代理每次只需產出結構化 `runs/YYYY-MM-DD/run_data.json` 與 `coverage.csv`，由 `python3 scripts/build_daily_dashboard.py --date YYYY-MM-DD` 自動套用固定公版 HTML、驗證 `briefing_items` 不含學術論文重疊、注入 `Research Radar` 收藏按鈕，並從 `config/SOURCES.yaml` (`source_urls`) 帶入全 40 項來源固定超連結。
+   - 代理每次只需產出結構化 `runs/YYYY-MM-DD/run_data.json` 與 `coverage.csv`，由 `python3 scripts/build_daily_dashboard.py --date YYYY-MM-DD` 自動套用固定公版 HTML、驗證 `briefing_items` 不含學術論文重疊、注入 `Research Radar` 收藏按鈕，並從 `config/SOURCES.yaml` (`source_urls`) 帶入全 38 項來源固定超連結。
 5. **OAuth Token 儲存一致性規範（防止 Remote Control 斷線）**：
    - `agy remote-control serve` 與 SSH 互動階段皆使用檔案型 OAuth 憑證（`~/.gemini/antigravity-cli/antigravity-oauth-token`），而本機 / `systemd` 直接呼叫 `agy -p` 預設會改用 GNOME Keyring，兩套儲存同時刷新會導致彼此 refresh token 衝突而使 Remote Control 斷線。
    - **強制規定**：所有排程與背景腳本（`run_daily.sh`、`run_weekly_digest.sh`、`run_monthly_audit.sh`、`run_worker.sh`）呼叫 `agy` 前**必須**設定 `export SSH_CONNECTION="${SSH_CONNECTION:-127.0.0.1 0 127.0.0.1 22}"`，強制 `agy` 統一走檔案型 token 儲存，禁止無保護地混用 Keyring。
 
 ## 2. 來源、Top Venue 與視覺化規則
-1. **40 項來源**：依 `SOURCES.yaml` 逐一查詢，不可用者一律標為 `failed`。若官網屬純前端 SPA 或受 WAF 擋爬（例如 `Anduril`、`Palantir`、`Shield AI`、`DoD/CDAO`），改採合法公開官方替代端點（`sitemap.xml`、`war.gov/DesktopModules/ArticleCS/RSS.ashx` 或 `search_web` 驗證官方新聞）並取得明確結果時，可依實際查核結果標為 `success_results` / `success_empty` 並於 `note` 寫明替代路徑。
+1. **38 項來源**：依 `SOURCES.yaml` 逐一查詢，不可用者一律標為 `failed`。若官網屬純前端 SPA 或受 WAF 擋爬（例如 `Anduril`、`Palantir`、`Shield AI`、`DoD/CDAO`），改採合法公開官方替代端點（`sitemap.xml`、`war.gov/DesktopModules/ArticleCS/RSS.ashx` 或 `search_web` 驗證官方新聞）並取得明確結果時，可依實際查核結果標為 `success_results` / `success_empty` 並於 `note` 寫明替代路徑。
 2. **Top Venue 跨期收錄**：arXiv / Hugging Face / alphaXiv 嚴守 72h–7d 視窗；`venues.json` 白名單之 **2026／已公開 2027 年 Top Venue 論文**不受 7 天視窗限制，每日目標挑選 **1–2 篇** 與 Track A 高度相關且未重複者（寧缺勿濫）。
 3. **組成統計與健康提醒**：
    - 單日儀表板、週報與總覽首頁 `index.html` 須顯示論文之 **來源組成（arXiv / HF / alphaXiv / Top Venue）** 與 **具體 Top Venue 分類統計**。

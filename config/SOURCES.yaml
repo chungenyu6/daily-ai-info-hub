@@ -37,7 +37,7 @@
     "alphaXiv_days": 7,
     "Hugging_Face_hours": 72,
     "core": ["arXiv", "alphaXiv", "Hugging Face", "OpenReview", "PMLR", "other formal proceedings"],
-    "auxiliary": ["Semantic Scholar", "OpenAlex", "ACL Anthology", "CVF", "IEEE Xplore", "ACM DL", "author GitHub"],
+    "auxiliary": ["Semantic Scholar", "OpenAlex", "ACL Anthology", "CVF", "author GitHub"],
     "formal_venues_only": true
   },
   "source_urls": {
@@ -78,8 +78,6 @@
     "OpenAlex": "https://openalex.org/",
     "ACL Anthology": "https://aclanthology.org/",
     "CVF": "https://openaccess.thecvf.com/menu",
-    "IEEE Xplore": "https://ieeexplore.ieee.org/Xplore/home.jsp",
-    "ACM DL": "https://dl.acm.org/",
     "author GitHub": "https://github.com/trending"
   },
   "venue_tracker": {

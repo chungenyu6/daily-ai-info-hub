@@ -80,10 +80,10 @@ def extract_coverage_summary(run_dir: Path, html_text: str) -> tuple[str, int, i
         queried = ok_res + ok_emp
         return f"{queried} / {total}", ok_res, ok_emp, failed
     m = re.search(r"來源查詢率</div>\s*<div[^>]*>([^<]+)</div>", html_text)
-    rate = m.group(1).strip() if m else "40 / 40"
+    rate = m.group(1).strip() if m else "38 / 38"
     parts = re.findall(r"\d+", rate)
-    queried = int(parts[0]) if len(parts) >= 1 else 40
-    total = int(parts[1]) if len(parts) >= 2 else 40
+    queried = int(parts[0]) if len(parts) >= 1 else 38
+    total = int(parts[1]) if len(parts) >= 2 else 38
     return rate, 0, queried, max(0, total - queried)
 
 
@@ -456,16 +456,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
         <button type="button" id="btnCloseSyncModal" class="text-slate-400 hover:text-slate-700 text-lg leading-none px-1">✕</button>
       </div>
-      <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-600 space-y-1">
-        <div class="font-semibold text-slate-800">一次性設定步驟：</div>
-        <div>1. 前往 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">GitHub Fine-grained Token ↗</a>，僅勾選帳戶權限 <code>Gists: Read and write</code> 產生 Token。</div>
-        <div>2. 第一台裝置只需貼上 Token 後點擊「首次建立私人 Gist 並同步」，就會自動生成 Gist ID。</div>
+      <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-600 space-y-1.5">
+        <div class="font-semibold text-slate-800">一次性設定步驟（請勿使用僅授權單一 Repo 的 Token，會回傳 403）：</div>
+        <div>1. 點此建立 <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=daily-ai-info-hub-sync" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline font-semibold">GitHub Classic Token（已自動勾選 gist 權限）↗</a> 並產生 Token（若改用 Fine-grained Token，須到最下方 <strong>Account permissions → Gists: Read and write</strong>，不要設在 Repository permissions）。</div>
+        <div>2. 第一台裝置只需貼上 Token 後點擊「首次建立私人 Gist 並同步」，就會自動生成專屬 Secret Gist ID。</div>
         <div>3. 第二台裝置（例如手機）貼上同一組 Gist ID 與 Token 即可雙向自動同步。</div>
       </div>
       <div class="space-y-3 text-xs">
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">GitHub Token（僅需 Gists Read &amp; Write）</label>
-          <input id="inputSyncToken" type="password" autocomplete="off" placeholder="貼上 github_pat_...（只存在此瀏覽器本機）" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900" />
+          <label class="block font-semibold text-slate-700 mb-1">GitHub Token（須具 gist / Account→Gists 權限）</label>
+          <input id="inputSyncToken" type="password" autocomplete="off" placeholder="貼上 ghp_...（Classic）或含 Account Gists 權限的 Token" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900" />
         </div>
         <div>
           <div class="flex items-center justify-between mb-1">
