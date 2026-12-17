@@ -33,6 +33,7 @@ jobs:
             cp "$LATEST_HTML" _site/index.html
           fi
           cp -r runs _site/runs
+          chmod -R a+rX _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
