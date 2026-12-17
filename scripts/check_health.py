@@ -50,6 +50,9 @@ def check_oauth_health() -> tuple[dict, list[dict]]:
     return {"status": "ok", "age_days": age_days, "testing_days_left": days_left}, alerts
 
 
+WAF_AUX_SOURCES = {"IEEE Xplore", "ACM DL"}
+
+
 def check_latest_coverage() -> list[dict]:
     alerts: list[dict] = []
     cov_files = sorted(ROOT.glob("runs/????-??-??/coverage.csv"))
@@ -58,16 +61,22 @@ def check_latest_coverage() -> list[dict]:
     latest = cov_files[-1]
     run_date = latest.parent.name
     failed_sources = []
+    waf_skipped = []
     with latest.open(encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
             if row.get("status") == "failed":
-                failed_sources.append(row.get("source", "unknown"))
+                src = row.get("source", "unknown")
+                if src in WAF_AUX_SOURCES:
+                    waf_skipped.append(src)
+                else:
+                    failed_sources.append(src)
     if failed_sources:
+        extra = f"（另有付費牆/WAF 次要來源略過警告：{', '.join(waf_skipped)}）" if waf_skipped else ""
         alerts.append({
             "id": f"coverage-failed-{run_date}",
             "level": "warning",
             "title": f"{run_date} 來源查詢出現降級（{len(failed_sources)} 項失敗）",
-            "detail": f"失敗來源：{', '.join(failed_sources)}。請檢查對應連接器與執行日誌。",
+            "detail": f"失敗來源：{', '.join(failed_sources)}。請檢查對應連接器與執行日誌。{extra}",
         })
     return alerts
 

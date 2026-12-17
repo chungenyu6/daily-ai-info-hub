@@ -5,8 +5,11 @@ import csv
 import json
 import re
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gist_sync import GIST_SYNC_JS  # noqa: E402
 
 WEEKDAYS_ZH = ["週一", "週二", "週三", "週四", "週五", "週六", "週日"]
 KNOWN_VENUES = [
@@ -260,10 +263,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           📊 來源統計與月度稽核
         </button>
       </div>
-      <a id="btnOpenLatestTab" href="__LATEST_PATH__" target="_blank" rel="noopener noreferrer"
-         class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-200 transition">
-        獨立分頁開啟最新日報 ↗
-      </a>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="btnOpenSyncModal"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition">
+          <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-slate-300"></span>
+          <span id="syncStatusLabel">☁ 跨裝置同步</span>
+        </button>
+        <a id="btnOpenLatestTab" href="__LATEST_PATH__" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-200 transition">
+          獨立分頁開啟最新日報 ↗
+        </a>
+      </div>
     </div>
   </nav>
 
@@ -437,8 +447,49 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </footer>
 
+  <div id="syncModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">☁ 跨裝置同步（Private GitHub Gist）</h3>
+          <p class="text-xs text-slate-500 mt-0.5">在手機與 Mac 同步「已讀／未讀狀態」與「所有收藏卡片」，憑證僅存於各裝置瀏覽器本機。</p>
+        </div>
+        <button type="button" id="btnCloseSyncModal" class="text-slate-400 hover:text-slate-700 text-lg leading-none px-1">✕</button>
+      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-600 space-y-1">
+        <div class="font-semibold text-slate-800">一次性設定步驟：</div>
+        <div>1. 前往 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline">GitHub Fine-grained Token ↗</a>，僅勾選帳戶權限 <code>Gists: Read and write</code> 產生 Token。</div>
+        <div>2. 第一台裝置只需貼上 Token 後點擊「首次建立私人 Gist 並同步」，就會自動生成 Gist ID。</div>
+        <div>3. 第二台裝置（例如手機）貼上同一組 Gist ID 與 Token 即可雙向自動同步。</div>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">GitHub Token（僅需 Gists Read &amp; Write）</label>
+          <input id="inputSyncToken" type="password" autocomplete="off" placeholder="貼上 github_pat_...（只存在此瀏覽器本機）" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="font-semibold text-slate-700">Private Gist ID</label>
+            <button type="button" id="btnCopyGistId" class="hidden text-[11px] font-semibold text-sky-700 hover:underline">複製 Gist ID</button>
+          </div>
+          <input id="inputSyncGistId" type="text" autocomplete="off" placeholder="首次設定可留空，點下方「自動建立」；第二台裝置請貼上" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+        <div id="syncModalFeedback" class="hidden rounded-lg px-3 py-2 text-xs"></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <button type="button" id="btnClearSync" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-700 hover:bg-rose-50 border border-rose-200">清除本機設定</button>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btnCreateAndSync" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-50">首次建立私人 Gist 並同步</button>
+          <button type="button" id="btnSaveAndSync" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800">儲存並立即同步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const PORTAL_RUNS = __PORTAL_RUNS_JSON__;
+    const ALL_BOOKMARK_KEYS = PORTAL_RUNS.map(r => r.bookmark_key).filter(Boolean);
+__GIST_SYNC_JS__
     const WEEKLY_DIGESTS = __WEEKLY_DIGESTS_JSON__;
     const MONTHLY_AUDITS = __MONTHLY_AUDITS_JSON__;
     const SYSTEM_HEALTH = __SYSTEM_HEALTH_JSON__;
@@ -574,6 +625,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
       }
       try { localStorage.setItem(item.bookmarkKey, JSON.stringify(map)); } catch (e) {}
+      if (window.HubGistSync) {
+        window.HubGistSync.recordBookmarkChange(item.bookmarkKey, item.id, next);
+        window.HubGistSync.schedulePush(ALL_BOOKMARK_KEYS);
+      }
       refreshBookmarkCounts();
       renderSavedHub();
       renderGlobalSearch();
@@ -651,6 +706,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     function markDateRead(dateStr, isRead = true) {
       if (!dateStr) return;
+      if (window.HubGistSync) {
+        window.HubGistSync.recordReadChange(dateStr, isRead);
+        window.HubGistSync.schedulePush(ALL_BOOKMARK_KEYS);
+        return;
+      }
       const map = readReadDates();
       if (isRead) map[dateStr] = true;
       else delete map[dateStr];
@@ -1095,6 +1155,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     document.getElementById("btnExportSavedJson").addEventListener("click", () => {
       const payload = {
         exported_at: new Date().toISOString(),
+        read_dates: readReadDates(),
         items: getSavedItems().map(i => ({ runDate: i.runDate, kind: i.kind, id: i.id, bookmarkKey: i.bookmarkKey, title: i.title, url: i.url }))
       };
       downloadTextFile(`daily-ai-info-hub-bookmarks-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(payload, null, 2), "application/json");
@@ -1116,14 +1177,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       if (!file) return;
       try {
         const parsed = JSON.parse(await file.text());
+        if (parsed.read_dates && typeof parsed.read_dates === "object") {
+          for (const [d, v] of Object.entries(parsed.read_dates)) {
+            if (v) markDateRead(d, true);
+          }
+        }
         const items = Array.isArray(parsed.items) ? parsed.items : [];
         for (const it of items) {
           if (it.bookmarkKey && it.id) {
             const m = readBookmarksForKey(it.bookmarkKey);
             m[it.id] = true;
             localStorage.setItem(it.bookmarkKey, JSON.stringify(m));
+            if (window.HubGistSync) window.HubGistSync.recordBookmarkChange(it.bookmarkKey, it.id, true);
           }
         }
+        if (window.HubGistSync) window.HubGistSync.schedulePush(ALL_BOOKMARK_KEYS);
+        renderArchiveList();
         refreshBookmarkCounts();
         renderSavedHub();
       } catch (err) {
@@ -1132,15 +1201,106 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       e.target.value = "";
     });
 
+    function showSyncFeedback(msg, isError = false) {
+      const fb = document.getElementById("syncModalFeedback");
+      fb.textContent = msg;
+      fb.className = "rounded-lg px-3 py-2 text-xs " + (isError ? "bg-rose-50 text-rose-800 border border-rose-200" : "bg-emerald-50 text-emerald-800 border border-emerald-200");
+      fb.classList.remove("hidden");
+    }
+
+    function updateSyncBadge(ev) {
+      const cfg = (ev && ev.config) || window.HubGistSync.getConfig();
+      const dot = document.getElementById("syncStatusDot");
+      const label = document.getElementById("syncStatusLabel");
+      if (!cfg.token || !cfg.gistId) {
+        dot.className = "w-2 h-2 rounded-full bg-slate-300";
+        label.textContent = "☁ 跨裝置同步";
+        return;
+      }
+      if (ev && ev.status === "syncing") {
+        dot.className = "w-2 h-2 rounded-full bg-sky-500 animate-pulse";
+        label.textContent = "☁ 同步中...";
+        return;
+      }
+      if (cfg.lastError) {
+        dot.className = "w-2 h-2 rounded-full bg-rose-500";
+        label.textContent = "☁ 同步異常";
+        return;
+      }
+      dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+      const tStr = cfg.lastSyncAt ? new Date(cfg.lastSyncAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+      label.textContent = tStr ? `☁ 已同步 ${tStr}` : "☁ 已連線";
+    }
+
+    const syncModal = document.getElementById("syncModal");
+    document.getElementById("btnOpenSyncModal").addEventListener("click", () => {
+      const cfg = window.HubGistSync.getConfig();
+      document.getElementById("inputSyncToken").value = cfg.token || "";
+      document.getElementById("inputSyncGistId").value = cfg.gistId || "";
+      document.getElementById("btnCopyGistId").classList.toggle("hidden", !cfg.gistId);
+      if (cfg.lastError) showSyncFeedback(cfg.lastError, true);
+      else document.getElementById("syncModalFeedback").classList.add("hidden");
+      syncModal.classList.remove("hidden");
+    });
+    document.getElementById("btnCloseSyncModal").addEventListener("click", () => syncModal.classList.add("hidden"));
+    syncModal.addEventListener("click", e => { if (e.target === syncModal) syncModal.classList.add("hidden"); });
+    document.getElementById("btnCopyGistId").addEventListener("click", async () => {
+      const id = document.getElementById("inputSyncGistId").value.trim();
+      if (!id) return;
+      try { await navigator.clipboard.writeText(id); showSyncFeedback("已複製 Gist ID：" + id); } catch (e) {}
+    });
+    document.getElementById("btnCreateAndSync").addEventListener("click", async () => {
+      const token = document.getElementById("inputSyncToken").value.trim();
+      if (!token) { showSyncFeedback("請先貼上 GitHub Token（僅需 Gists Read/Write 權限）。", true); return; }
+      try {
+        showSyncFeedback("正在建立 Private Gist 並上傳目前裝置狀態...");
+        const gid = await window.HubGistSync.createPrivateGist(token, ALL_BOOKMARK_KEYS);
+        document.getElementById("inputSyncGistId").value = gid;
+        document.getElementById("btnCopyGistId").classList.remove("hidden");
+        showSyncFeedback(`建立並同步成功！Gist ID：${gid}（第二台裝置請貼上此 ID 與同一組 Token）`);
+      } catch (err) {
+        showSyncFeedback(String(err && err.message ? err.message : err), true);
+      }
+    });
+    document.getElementById("btnSaveAndSync").addEventListener("click", async () => {
+      const token = document.getElementById("inputSyncToken").value.trim();
+      const gistId = document.getElementById("inputSyncGistId").value.trim();
+      if (!token || !gistId) { showSyncFeedback("請填寫 Token 與 Gist ID（首次設定請改按「首次建立私人 Gist 並同步」）。", true); return; }
+      window.HubGistSync.saveConfig({ token, gistId, lastError: "" });
+      const res = await window.HubGistSync.syncNow(ALL_BOOKMARK_KEYS);
+      if (res.ok) {
+        syncBookmarksLive();
+        document.getElementById("btnCopyGistId").classList.remove("hidden");
+        showSyncFeedback("已完成雙向同步！已讀與收藏狀態已與 Gist 一致。");
+      } else {
+        const cfg = window.HubGistSync.getConfig();
+        showSyncFeedback(cfg.lastError || "同步失敗，請確認 Token 與 Gist ID。", true);
+      }
+    });
+    document.getElementById("btnClearSync").addEventListener("click", () => {
+      window.HubGistSync.clearConfig();
+      document.getElementById("inputSyncToken").value = "";
+      document.getElementById("inputSyncGistId").value = "";
+      document.getElementById("btnCopyGistId").classList.add("hidden");
+      showSyncFeedback("已清除此裝置的 Gist 同步設定（本地資料仍保留）。");
+    });
+
     function syncBookmarksLive() {
       refreshBookmarkCounts();
       renderArchiveList();
       if (portalState.activeTab === "saved") renderSavedHub();
       if (portalState.activeTab === "search") renderGlobalSearch();
     }
+    window.HubGistSync.subscribe(ev => {
+      updateSyncBadge(ev);
+      if (ev && ev.localChanged) syncBookmarksLive();
+    });
     window.addEventListener("storage", syncBookmarksLive);
-    window.addEventListener("focus", syncBookmarksLive);
-    window.addEventListener("pageshow", syncBookmarksLive);
+    window.addEventListener("focus", () => { syncBookmarksLive(); if (window.HubGistSync.isConfigured()) window.HubGistSync.syncNow(ALL_BOOKMARK_KEYS); });
+    window.addEventListener("pageshow", () => { syncBookmarksLive(); if (window.HubGistSync.isConfigured()) window.HubGistSync.syncNow(ALL_BOOKMARK_KEYS); });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && window.HubGistSync.isConfigured()) window.HubGistSync.syncNow(ALL_BOOKMARK_KEYS);
+    });
     window.addEventListener("message", e => {
       if (e && e.data && e.data.type === "daily_ai_info_hub_bookmarks_updated") {
         syncBookmarksLive();
@@ -1150,7 +1310,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     renderSystemHealth();
     refreshBookmarkCounts();
     renderMonthlyAudits();
+    updateSyncBadge();
     if (PORTAL_RUNS.length) selectArchiveDate(PORTAL_RUNS[0].date);
+    if (window.HubGistSync.isConfigured()) window.HubGistSync.syncNow(ALL_BOOKMARK_KEYS);
   </script>
 </body>
 </html>
@@ -1177,6 +1339,7 @@ def main() -> None:
         .replace("__WEEKLY_DIGESTS_JSON__", weekly_json)
         .replace("__MONTHLY_AUDITS_JSON__", audits_json)
         .replace("__SYSTEM_HEALTH_JSON__", health_json)
+        .replace("__GIST_SYNC_JS__", GIST_SYNC_JS)
     )
     out = ROOT / "index.html"
     out.write_text(html, encoding="utf-8")

@@ -24,6 +24,7 @@
           <a href="../../index.html" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
             ← 返回總覽主頁
           </a>
+          <span id="dailyGistStatus" class="hidden px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"></span>
           <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
             v1.4 (AOS v1.5) · Local &amp; GitHub Pages
           </span>
@@ -209,6 +210,266 @@
   </main>
 
   <script>
+
+    window.HubGistSync = (() => {
+      const SYNC_CFG_KEY = "daily_ai_info_hub_gist_sync_v1";
+      const READ_KEY = "daily_ai_info_hub_read_dates_v1";
+      const TS_KEY = "daily_ai_info_hub_sync_ts_v1";
+      const GIST_FILENAME = "daily_ai_info_hub_state.json";
+      let pushTimer = null;
+      let syncInFlight = false;
+      const listeners = new Set();
+
+      function readJson(k, fallback) {
+        try {
+          const raw = localStorage.getItem(k);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function writeJson(k, val) {
+        try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {}
+      }
+
+      function getConfig() { return readJson(SYNC_CFG_KEY, { gistId: "", token: "", lastSyncAt: "", lastError: "" }); }
+      function saveConfig(patch) {
+        const next = { ...getConfig(), ...patch };
+        writeJson(SYNC_CFG_KEY, next);
+        notify();
+        return next;
+      }
+      function clearConfig() {
+        try { localStorage.removeItem(SYNC_CFG_KEY); } catch (e) {}
+        notify();
+      }
+      function isConfigured() {
+        const c = getConfig();
+        return Boolean(c.gistId && c.token);
+      }
+
+      function getTsState() {
+        const ts = readJson(TS_KEY, { read_dates: {}, bookmarks: {} });
+        if (!ts.read_dates) ts.read_dates = {};
+        if (!ts.bookmarks) ts.bookmarks = {};
+        return ts;
+      }
+
+      function recordReadChange(dateStr, isRead) {
+        if (!dateStr) return;
+        const map = readJson(READ_KEY, {});
+        if (isRead) map[dateStr] = true;
+        else delete map[dateStr];
+        writeJson(READ_KEY, map);
+        const ts = getTsState();
+        ts.read_dates[dateStr] = Date.now();
+        writeJson(TS_KEY, ts);
+      }
+
+      function recordBookmarkChange(storageKey, itemId, isSaved) {
+        if (!storageKey || !itemId) return;
+        const ts = getTsState();
+        ts.bookmarks[`${storageKey}::${itemId}`] = Date.now();
+        writeJson(TS_KEY, ts);
+      }
+
+      function collectLocalSnapshot(knownKeys) {
+        const readMap = readJson(READ_KEY, {});
+        const ts = getTsState();
+        const readOut = {};
+        for (const [d, val] of Object.entries(readMap)) {
+          if (val) readOut[d] = { v: true, t: ts.read_dates[d] || 1 };
+        }
+        for (const [d, t] of Object.entries(ts.read_dates)) {
+          if (!(d in readOut) && t) readOut[d] = { v: false, t };
+        }
+
+        const keySet = new Set(knownKeys || []);
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && (k.includes("bookmarks_") || k.startsWith("ai_hub_bookmarks"))) keySet.add(k);
+          }
+        } catch (e) {}
+
+        const bmOut = {};
+        for (const bKey of keySet) {
+          const bmMap = readJson(bKey, {});
+          bmOut[bKey] = bmOut[bKey] || {};
+          for (const [id, val] of Object.entries(bmMap)) {
+            if (val) bmOut[bKey][id] = { v: true, t: ts.bookmarks[`${bKey}::${id}`] || 1 };
+          }
+        }
+        for (const [comp, t] of Object.entries(ts.bookmarks)) {
+          const sep = comp.indexOf("::");
+          if (sep <= 0) continue;
+          const bKey = comp.slice(0, sep);
+          const id = comp.slice(sep + 2);
+          bmOut[bKey] = bmOut[bKey] || {};
+          if (!(id in bmOut[bKey]) && t) bmOut[bKey][id] = { v: false, t };
+        }
+
+        return { version: 1, updated_at: new Date().toISOString(), read_dates: readOut, bookmarks: bmOut };
+      }
+
+      function normEntry(raw) {
+        if (raw && typeof raw === "object" && "v" in raw) return { v: Boolean(raw.v), t: Number(raw.t || 1) };
+        return { v: Boolean(raw), t: 1 };
+      }
+
+      function mergeSnapshots(localSnap, remoteSnap) {
+        const merged = { version: 1, updated_at: new Date().toISOString(), read_dates: {}, bookmarks: {} };
+        let localChanged = false;
+        let remoteChanged = false;
+
+        const rDates = (remoteSnap && remoteSnap.read_dates) || {};
+        const lDates = localSnap.read_dates || {};
+        for (const d of new Set([...Object.keys(lDates), ...Object.keys(rDates)])) {
+          const le = d in lDates ? normEntry(lDates[d]) : { v: false, t: 0 };
+          const re = d in rDates ? normEntry(rDates[d]) : { v: false, t: 0 };
+          if (re.t > le.t) {
+            merged.read_dates[d] = re;
+            if (re.v !== le.v || le.t !== re.t) localChanged = true;
+          } else {
+            merged.read_dates[d] = le;
+            if (le.v !== re.v || le.t !== re.t) remoteChanged = true;
+          }
+        }
+
+        const rBms = (remoteSnap && remoteSnap.bookmarks) || {};
+        const lBms = localSnap.bookmarks || {};
+        for (const bKey of new Set([...Object.keys(lBms), ...Object.keys(rBms)])) {
+          const lm = lBms[bKey] || {};
+          const rm = rBms[bKey] || {};
+          merged.bookmarks[bKey] = {};
+          for (const id of new Set([...Object.keys(lm), ...Object.keys(rm)])) {
+            const le = id in lm ? normEntry(lm[id]) : { v: false, t: 0 };
+            const re = id in rm ? normEntry(rm[id]) : { v: false, t: 0 };
+            if (re.t > le.t) {
+              merged.bookmarks[bKey][id] = re;
+              if (re.v !== le.v || le.t !== re.t) localChanged = true;
+            } else {
+              merged.bookmarks[bKey][id] = le;
+              if (le.v !== re.v || le.t !== re.t) remoteChanged = true;
+            }
+          }
+        }
+        return { merged, localChanged, remoteChanged };
+      }
+
+      function applyMergedLocally(merged) {
+        const readMap = {};
+        const ts = { read_dates: {}, bookmarks: {} };
+        for (const [d, e] of Object.entries(merged.read_dates || {})) {
+          if (e.v) readMap[d] = true;
+          if (e.t > 0) ts.read_dates[d] = e.t;
+        }
+        writeJson(READ_KEY, readMap);
+
+        for (const [bKey, entries] of Object.entries(merged.bookmarks || {})) {
+          const bmMap = {};
+          for (const [id, e] of Object.entries(entries || {})) {
+            if (e.v) bmMap[id] = true;
+            if (e.t > 0) ts.bookmarks[`${bKey}::${id}`] = e.t;
+          }
+          writeJson(bKey, bmMap);
+        }
+        writeJson(TS_KEY, ts);
+      }
+
+      async function ghFetch(url, token, opts = {}) {
+        const res = await fetch(url, {
+          ...opts,
+          headers: {
+            Accept: "application/vnd.github+json",
+            Authorization: `Bearer ${token}`,
+            "X-GitHub-Api-Version": "2022-11-28",
+            ...(opts.headers || {}),
+          },
+        });
+        if (!res.ok) {
+          const msg = await res.text().catch(() => "");
+          throw new Error(`GitHub API ${res.status}: ${msg.slice(0, 120)}`);
+        }
+        return res.json();
+      }
+
+      async function createPrivateGist(token, knownKeys) {
+        const snap = collectLocalSnapshot(knownKeys);
+        const data = await ghFetch("https://api.github.com/gists", token, {
+          method: "POST",
+          body: JSON.stringify({
+            description: "daily-ai-info-hub cross-device read/unread & bookmarks sync state",
+            public: false,
+            files: { [GIST_FILENAME]: { content: JSON.stringify(snap, null, 2) } },
+          }),
+        });
+        saveConfig({ gistId: data.id, token, lastSyncAt: new Date().toISOString(), lastError: "" });
+        return data.id;
+      }
+
+      async function syncNow(knownKeys) {
+        const cfg = getConfig();
+        if (!cfg.gistId || !cfg.token || syncInFlight) return { ok: false, skipped: true };
+        syncInFlight = true;
+        notify("syncing");
+        try {
+          const gist = await ghFetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`, cfg.token, { cache: "no-store" });
+          const fileObj = gist.files && (gist.files[GIST_FILENAME] || Object.values(gist.files)[0]);
+          let remoteSnap = null;
+          if (fileObj && fileObj.content) {
+            try { remoteSnap = JSON.parse(fileObj.content); } catch (e) {}
+          }
+          const localSnap = collectLocalSnapshot(knownKeys);
+          const { merged, localChanged, remoteChanged } = mergeSnapshots(localSnap, remoteSnap);
+          if (localChanged) applyMergedLocally(merged);
+          if (remoteChanged || !fileObj) {
+            await ghFetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`, cfg.token, {
+              method: "PATCH",
+              body: JSON.stringify({
+                files: { [GIST_FILENAME]: { content: JSON.stringify(merged, null, 2) } },
+              }),
+            });
+          }
+          saveConfig({ lastSyncAt: new Date().toISOString(), lastError: "" });
+          notify("ok", localChanged);
+          return { ok: true, localChanged, remoteChanged };
+        } catch (err) {
+          saveConfig({ lastError: String(err && err.message ? err.message : err) });
+          notify("error");
+          return { ok: false, error: err };
+        } finally {
+          syncInFlight = false;
+        }
+      }
+
+      function schedulePush(knownKeys) {
+        if (!isConfigured()) return;
+        clearTimeout(pushTimer);
+        pushTimer = setTimeout(() => { syncNow(knownKeys); }, 350);
+      }
+
+      function subscribe(fn) { listeners.add(fn); }
+      function notify(status = "idle", localChanged = false) {
+        for (const fn of listeners) {
+          try { fn({ status, localChanged, config: getConfig() }); } catch (e) {}
+        }
+      }
+
+      return {
+        getConfig,
+        saveConfig,
+        clearConfig,
+        isConfigured,
+        recordReadChange,
+        recordBookmarkChange,
+        createPrivateGist,
+        syncNow,
+        schedulePush,
+        subscribe,
+      };
+    })();
+
     const BRIEFING_ITEMS = [
   {
     "id": "avinc-locust-x3-20261207",
@@ -691,7 +952,7 @@
   },
   {
     "source": "DoD/CDAO",
-    "url": "https://www.ai.mil/",
+    "url": "https://www.war.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=20",
     "status": "failed",
     "window": "7d",
     "query": "https://www.ai.mil/ + search_web(site:ai.mil OR \"CDAO\" \"December 2026\" AI)",
@@ -933,15 +1194,21 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (19)", "success_empty (14)", "failed (7)"];
     const COVERAGE_CHART_DATA = [19, 14, 7];
-    const TREND_SERIES = [{"label": "12-02 (週三)", "queried": 34, "briefing": 23, "radar": 8}, {"label": "12-03 (週四)", "queried": 38, "briefing": 23, "radar": 8}, {"label": "12-04 (週五)", "queried": 37, "briefing": 33, "radar": 8}, {"label": "12-05 (週六)", "queried": 37, "briefing": 35, "radar": 8}, {"label": "12-06 (週日)", "queried": 37, "briefing": 16, "radar": 8}, {"label": "12-07 (週一)", "queried": 36, "briefing": 36, "radar": 8}, {"label": "12-08 (週二)", "queried": 33, "briefing": 19, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-11 (週五)", "queried": 32, "briefing": 43, "radar": 8}, {"label": "12-12 (週六)", "queried": 33, "briefing": 38, "radar": 8}, {"label": "12-13 (週日)", "queried": 33, "briefing": 12, "radar": 8}, {"label": "12-14 (週一)", "queried": 32, "briefing": 21, "radar": 8}, {"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261208";
+    const CURRENT_RUN_DATE = "2026-12-08";
 
     try {
       if (window.self === window.top) {
-        const rm = JSON.parse(localStorage.getItem("daily_ai_info_hub_read_dates_v1") || "{}");
-        rm["2026-12-08"] = true;
-        localStorage.setItem("daily_ai_info_hub_read_dates_v1", JSON.stringify(rm));
+        if (window.HubGistSync) {
+          window.HubGistSync.recordReadChange(CURRENT_RUN_DATE, true);
+          window.HubGistSync.schedulePush([BOOKMARK_STORAGE_KEY]);
+        } else {
+          const rm = JSON.parse(localStorage.getItem("daily_ai_info_hub_read_dates_v1") || "{}");
+          rm[CURRENT_RUN_DATE] = true;
+          localStorage.setItem("daily_ai_info_hub_read_dates_v1", JSON.stringify(rm));
+        }
       }
     } catch (e) {}
 
@@ -965,8 +1232,12 @@
       return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function saveBookmarks() {
+    function saveBookmarks(changedId) {
       try { localStorage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify(state.bookmarks)); } catch (err) {}
+      if (window.HubGistSync && changedId) {
+        window.HubGistSync.recordBookmarkChange(BOOKMARK_STORAGE_KEY, changedId, Boolean(state.bookmarks[changedId]));
+        window.HubGistSync.schedulePush([BOOKMARK_STORAGE_KEY]);
+      }
       try {
         if (window.parent && window.parent !== window) {
           window.parent.postMessage({ type: "daily_ai_info_hub_bookmarks_updated" }, "*");
@@ -1169,7 +1440,7 @@
     document.getElementById("briefingCards").addEventListener("click", e => {
       const btn = e.target.closest(".save-btn"); if (!btn) return;
       const id = btn.dataset.saveId; state.bookmarks[id] = !state.bookmarks[id];
-      saveBookmarks(); updateSavedKpi(); renderBriefing(); renderRadar();
+      saveBookmarks(id); updateSavedKpi(); renderBriefing(); renderRadar();
     });
     document.getElementById("radarTrackFilters").addEventListener("click", e => {
       const btn = e.target.closest(".rtrack-btn"); if (!btn) return;
@@ -1190,7 +1461,7 @@
       if (saveBtn) {
         const id = saveBtn.dataset.saveId;
         state.bookmarks[id] = !state.bookmarks[id];
-        saveBookmarks(); updateSavedKpi(); renderRadar(); renderBriefing();
+        saveBookmarks(id); updateSavedKpi(); renderRadar(); renderBriefing();
         return;
       }
       const expBtn = e.target.closest(".expand-btn");
@@ -1204,6 +1475,21 @@
     document.getElementById("coverageSearch").addEventListener("input", renderCoverageTable);
 
     updateSavedKpi(); renderBriefing(); renderRadar();
+    if (window.HubGistSync && window.HubGistSync.isConfigured()) {
+      const stEl = document.getElementById("dailyGistStatus");
+      window.HubGistSync.subscribe(ev => {
+        if (!stEl) return;
+        stEl.classList.remove("hidden");
+        if (ev.status === "syncing") stEl.textContent = "☁ 同步中...";
+        else if (ev.config && ev.config.lastError) stEl.textContent = "☁ 同步異常";
+        else stEl.textContent = "☁ 跨裝置已同步";
+        if (ev.localChanged) {
+          try { state.bookmarks = JSON.parse(localStorage.getItem(BOOKMARK_STORAGE_KEY) || "{}"); } catch (e) {}
+          updateSavedKpi(); renderBriefing(); renderRadar();
+        }
+      });
+      if (window.self === window.top) window.HubGistSync.syncNow([BOOKMARK_STORAGE_KEY]);
+    }
   </script>
 </body>
 </html>

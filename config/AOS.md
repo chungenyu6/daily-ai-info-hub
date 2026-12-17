@@ -22,7 +22,7 @@
    - **強制規定**：所有排程與背景腳本（`run_daily.sh`、`run_weekly_digest.sh`、`run_monthly_audit.sh`、`run_worker.sh`）呼叫 `agy` 前**必須**設定 `export SSH_CONNECTION="${SSH_CONNECTION:-127.0.0.1 0 127.0.0.1 22}"`，強制 `agy` 統一走檔案型 token 儲存，禁止無保護地混用 Keyring。
 
 ## 2. 來源、Top Venue 與視覺化規則
-1. **40 項來源**：依 `SOURCES.yaml` 逐一查詢，不可用者一律標為 `failed`。
+1. **40 項來源**：依 `SOURCES.yaml` 逐一查詢，不可用者一律標為 `failed`。若官網屬純前端 SPA 或受 WAF 擋爬（例如 `Anduril`、`Palantir`、`Shield AI`、`DoD/CDAO`），改採合法公開官方替代端點（`sitemap.xml`、`war.gov/DesktopModules/ArticleCS/RSS.ashx` 或 `search_web` 驗證官方新聞）並取得明確結果時，可依實際查核結果標為 `success_results` / `success_empty` 並於 `note` 寫明替代路徑。
 2. **Top Venue 跨期收錄**：arXiv / Hugging Face / alphaXiv 嚴守 72h–7d 視窗；`venues.json` 白名單之 **2026／已公開 2027 年 Top Venue 論文**不受 7 天視窗限制，每日目標挑選 **1–2 篇** 與 Track A 高度相關且未重複者（寧缺勿濫）。
 3. **組成統計與健康提醒**：
    - 單日儀表板、週報與總覽首頁 `index.html` 須顯示論文之 **來源組成（arXiv / HF / alphaXiv / Top Venue）** 與 **具體 Top Venue 分類統計**。

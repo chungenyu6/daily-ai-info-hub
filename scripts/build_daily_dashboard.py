@@ -11,6 +11,8 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gist_sync import GIST_SYNC_JS  # noqa: E402
 WEEKDAYS_ZH = ["週一", "週二", "週三", "週四", "週五", "週六", "週日"]
 PAPER_BADGES = {"preprint", "top venue paper", "peer-reviewed", "research core"}
 PAPER_SOURCE_RE = re.compile(r"^(?:arXiv|alphaXiv|Hugging Face(?:\s+Papers)?|HF\s+(?:Daily\s+)?Papers|OpenReview|PMLR)\b", re.I)
@@ -276,6 +278,7 @@ def build_html(date_str: str, allow_paper_overlap: bool = False) -> Path:
           <a href="../../index.html" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
             ← 返回總覽主頁
           </a>
+          <span id="dailyGistStatus" class="hidden px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"></span>
           <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
             {html.escape(version)} · Local &amp; GitHub Pages
           </span>
@@ -427,6 +430,7 @@ def build_html(date_str: str, allow_paper_overlap: bool = False) -> Path:
   </main>
 
   <script>
+__GIST_SYNC_JS__
     const BRIEFING_ITEMS = {json.dumps(briefing_items, ensure_ascii=False, indent=2)};
 
     const RADAR_PAPERS = {json.dumps(radar_papers, ensure_ascii=False, indent=2)};
@@ -438,12 +442,18 @@ def build_html(date_str: str, allow_paper_overlap: bool = False) -> Path:
     const TREND_SERIES = {json.dumps(trend_series, ensure_ascii=False)};
 
     const BOOKMARK_STORAGE_KEY = {json.dumps(bookmark_key)};
+    const CURRENT_RUN_DATE = {json.dumps(date_str)};
 
     try {{
       if (window.self === window.top) {{
-        const rm = JSON.parse(localStorage.getItem("daily_ai_info_hub_read_dates_v1") || "{{}}");
-        rm[{json.dumps(date_str)}] = true;
-        localStorage.setItem("daily_ai_info_hub_read_dates_v1", JSON.stringify(rm));
+        if (window.HubGistSync) {{
+          window.HubGistSync.recordReadChange(CURRENT_RUN_DATE, true);
+          window.HubGistSync.schedulePush([BOOKMARK_STORAGE_KEY]);
+        }} else {{
+          const rm = JSON.parse(localStorage.getItem("daily_ai_info_hub_read_dates_v1") || "{{}}");
+          rm[CURRENT_RUN_DATE] = true;
+          localStorage.setItem("daily_ai_info_hub_read_dates_v1", JSON.stringify(rm));
+        }}
       }}
     }} catch (e) {{}}
 
@@ -467,8 +477,12 @@ def build_html(date_str: str, allow_paper_overlap: bool = False) -> Path:
       return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }}
 
-    function saveBookmarks() {{
+    function saveBookmarks(changedId) {{
       try {{ localStorage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify(state.bookmarks)); }} catch (err) {{}}
+      if (window.HubGistSync && changedId) {{
+        window.HubGistSync.recordBookmarkChange(BOOKMARK_STORAGE_KEY, changedId, Boolean(state.bookmarks[changedId]));
+        window.HubGistSync.schedulePush([BOOKMARK_STORAGE_KEY]);
+      }}
       try {{
         if (window.parent && window.parent !== window) {{
           window.parent.postMessage({{ type: "daily_ai_info_hub_bookmarks_updated" }}, "*");
@@ -671,7 +685,7 @@ def build_html(date_str: str, allow_paper_overlap: bool = False) -> Path:
     document.getElementById("briefingCards").addEventListener("click", e => {{
       const btn = e.target.closest(".save-btn"); if (!btn) return;
       const id = btn.dataset.saveId; state.bookmarks[id] = !state.bookmarks[id];
-      saveBookmarks(); updateSavedKpi(); renderBriefing(); renderRadar();
+      saveBookmarks(id); updateSavedKpi(); renderBriefing(); renderRadar();
     }});
     document.getElementById("radarTrackFilters").addEventListener("click", e => {{
       const btn = e.target.closest(".rtrack-btn"); if (!btn) return;
@@ -692,7 +706,7 @@ def build_html(date_str: str, allow_paper_overlap: bool = False) -> Path:
       if (saveBtn) {{
         const id = saveBtn.dataset.saveId;
         state.bookmarks[id] = !state.bookmarks[id];
-        saveBookmarks(); updateSavedKpi(); renderRadar(); renderBriefing();
+        saveBookmarks(id); updateSavedKpi(); renderRadar(); renderBriefing();
         return;
       }}
       const expBtn = e.target.closest(".expand-btn");
@@ -706,11 +720,27 @@ def build_html(date_str: str, allow_paper_overlap: bool = False) -> Path:
     document.getElementById("coverageSearch").addEventListener("input", renderCoverageTable);
 
     updateSavedKpi(); renderBriefing(); renderRadar();
+    if (window.HubGistSync && window.HubGistSync.isConfigured()) {{
+      const stEl = document.getElementById("dailyGistStatus");
+      window.HubGistSync.subscribe(ev => {{
+        if (!stEl) return;
+        stEl.classList.remove("hidden");
+        if (ev.status === "syncing") stEl.textContent = "☁ 同步中...";
+        else if (ev.config && ev.config.lastError) stEl.textContent = "☁ 同步異常";
+        else stEl.textContent = "☁ 跨裝置已同步";
+        if (ev.localChanged) {{
+          try {{ state.bookmarks = JSON.parse(localStorage.getItem(BOOKMARK_STORAGE_KEY) || "{{}}"); }} catch (e) {{}}
+          updateSavedKpi(); renderBriefing(); renderRadar();
+        }}
+      }});
+      if (window.self === window.top) window.HubGistSync.syncNow([BOOKMARK_STORAGE_KEY]);
+    }}
   </script>
 </body>
 </html>
 """
 
+    out_html = out_html.replace("__GIST_SYNC_JS__", GIST_SYNC_JS)
     out_path = run_dir / "daily_ai_info_hub.html"
     out_path.write_text(out_html, encoding="utf-8")
     return out_path
