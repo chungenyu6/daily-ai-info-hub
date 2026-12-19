@@ -1,17 +1,17 @@
 {
-  "checked_at": "2026-12-18T14:11:34.427488+00:00",
+  "checked_at": "2026-12-19T14:10:09.912067+00:00",
   "oauth": {
     "status": "ok",
     "age_days": 0.0,
     "testing_days_left": 7.0
   },
   "privacy_passed": true,
-  "public_files_scanned": 108,
+  "public_files_scanned": 113,
   "alerts": [
     {
-      "id": "coverage-failed-2026-12-18",
+      "id": "coverage-failed-2026-12-19",
       "level": "warning",
-      "title": "2026-12-18 來源查詢出現降級（3 項失敗）",
+      "title": "2026-12-19 來源查詢出現降級（3 項失敗）",
       "detail": "失敗來源：Shield AI, OpenReview, Semantic Scholar。請檢查對應連接器與執行日誌。"
     }
   ]
