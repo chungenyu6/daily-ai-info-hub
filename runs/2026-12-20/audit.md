@@ -1,0 +1,20 @@
+# Live Execution Coverage Audit (`daily-ai-info-hub` v1.4 / AOS v1.5)
+- **Status**: `DEGRADED_35_OF_38` (35/38 active registry units in `config/SOURCES.yaml` v1.8 queried successfully, including `Gmail personal` OAuth via `google-workspace` MCP and all 4 Taiwan defense/UAV sources; `Anduril`, `Palantir`, and `Microsoft` verified via legal public `sitemap.xml` + `search_web` per `AOS.md` §2.1; 3 sources marked `failed` due to Cloudflare/anti-bot/rate-limit: `Shield AI` HTTP 403 + no verified Dec 2026 posts, `OpenReview` `api2.openreview.net/notes` HTTP 403, `Semantic Scholar` Graph API HTTP 429; 6 parallel `self` subagents using `Gemini Hydrogen (Low)` executed via `invoke_subagent`).
+- **Execution Timestamp (Actual Cutoff)**: `2026-12-20T08:00:41-06:00` (`2026-12-20T14:00:41+00:00` UTC).
+- **Configuration Read**: `AGENTS.md` (`v1.4`), `config/AOS.md` (`v1.5`), `config/SOURCES.yaml` (38 registry units), `config/RESEARCH_PROFILE.md`, `config/venues.json`, `state/dedup_index.jsonl` (174 prior records).
+- **Venue Tracker Status**: Live check of `https://raw.githubusercontent.com/chungenyu6/venue-tracker/main/conference_tracker.md` succeeded (`HTTP 200`, `Last updated: 2026-11-01`, SHA `d845d8000025e2e03d1e02b66b0bdf529c4a9000`), matching local `config/venues.json` (26 whitelisted venues).
+- **Gmail Personal Connector**:
+  - `google-workspace` MCP `search_gmail_messages` (`newer_than:1d -in:spam -in:trash -from:linkedin.com`) succeeded: 4 messages matched, 3 non-AI/account/job/marketing emails filtered out, 1 newsletter (`Marktechpost AI`) extracted (11 items; 3 deduplicated against 12/18–19 runs, 8 delta items retained).
+  - All personal email addresses, message/thread IDs, user-authenticated Gmail query URLs, and newsletter tracking/unsubscribe tokens stripped; public web-version or canonical URLs used exclusively.
+- **Query Execution Breakdown (38 Registry Units)**:
+  - `success_results`: 14 (`Gmail personal`, `Palantir`, `DARPA`, `DIU`, `MND/DIO`, `Anthropic`, `AWS`, `arXiv`, `alphaXiv`, `Hugging Face`, `PMLR`, `OpenAlex`, `CVF`, `author GitHub`)
+  - `success_empty`: 21 (`Anduril`, `Skydio`, `AeroVironment`, `Lockheed Martin`, `RTX`, `DoD/CDAO`, `ARL`, `AFRL`, `NIST`, `NCSIST`, `Space ChiaYi (亞創中心)`, `Tron Future (創未來)`, `OpenAI`, `Google DeepMind`, `Meta`, `Microsoft`, `NVIDIA`, `Azure`, `Google Cloud`, `other formal proceedings`, `ACL Anthology`)
+  - `failed`: 3 (`Shield AI` Cloudflare HTTP 403 + no Dec 2026 posts; `OpenReview` `api2.openreview.net/notes` HTTP 403; `Semantic Scholar` Graph API HTTP 429)
+  - `not_queried`: 0
+  - **Query Execution Rate**: `35/38` (`92.1%`).
+- **Deduplication, Paper Isolation & Deadline Accounting**:
+  - Prior records in `state/dedup_index.jsonl`: 174
+  - New papers added to `state/dedup_index.jsonl`: 8 (`CVPR2026:CMAC-Li2026`, `AISTATS2026:lamb26a`, `alphaXiv:2612.28644`, `alphaXiv:2612.26895`, `arXiv:2612.29418`, `arXiv:2612.29399`, `HF:2612.28290`, `HF:2612.29367`), bringing total to 182 records.
+  - Top Venue deduplication caught and rejected 2 worker candidates already in `dedup_index.jsonl` (`CVPR2026:bearing-uav-2603.22153` and `IJCAI2026:7`), replacing them with full-PDF and GitHub-verified `CVPR2026:CMAC-Li2026` and `AISTATS2026:lamb26a`.
+  - Newsletter/official deduplication excluded `Mistral 5 Flash/Nano`, `Meta Muse Realtime Voice`, `EmbeddingGemma for Biomedicine`, `AWS ARTEX`, `Anthropic Agent Proxy`, and `12/13–18` official posts already captured in prior runs.
+  - Active Deadlines (`2026-12-20` to `2026-12-27`, 7 items): `mnd-usmc-usv-public-review-1221` (1 day left), `mnd-navy-vtol-uav-tender-1223` (3 days left), `mnd-armaments-321b-uav-briefing-1223` (3 days left), `darpa-photonic-computing-rfi-deadline-1223` (3 days left), `diu-bridge-class-act-maritime-cuas-1224` (4 days left), `mnd-navy-suicide-usv-feedback-1225` (5 days left), and newly entering window `darpa-lift-challenge-2-sn2716-1227` (7 days left).
