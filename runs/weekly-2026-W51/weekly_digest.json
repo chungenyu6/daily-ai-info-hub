@@ -1,0 +1,72 @@
+{
+  "week_id": "weekly-2026-W51",
+  "title": "2026-W51 每週 AI 情報與研究精選週報",
+  "window": "2026-12-14（週一）至 2026-12-20（週日）",
+  "generated_at": "2026-12-20T08:25:00-06:00",
+  "total_briefing_items": 208,
+  "total_radar_papers": 56,
+  "track_breakdown": {
+    "Track A (Core)": 42,
+    "Track B (Trends)": 14
+  },
+  "source_breakdown": {
+    "arXiv": 16,
+    "Top Venue": 14,
+    "alphaXiv": 13,
+    "Hugging Face": 13
+  },
+  "venue_breakdown": {
+    "ICML 2026": 2,
+    "RSS 2026": 2,
+    "IJCAI 2026": 2,
+    "CVPR 2026": 2,
+    "WACV 2026": 1,
+    "ICLR 2026": 1,
+    "EMNLP 2026": 1,
+    "UAI 2026": 1,
+    "NeurIPS 2026": 1,
+    "AISTATS 2026": 1
+  },
+  "meta_trends": [
+    "多代理校準、軌跡保證與監控從「單點分數」邁向「序列與可稽核因果邊界」，並實證揭露無效潛在通道與雙重監控盲區：本週頂會與預印本全面重構不確定性與安全基礎——EMNLP 2026 實證單步 Conformal Prediction 於 BrowserGym (T=15) 軌跡失覆蓋率飆至 83.5%，須改以 anytime-valid TC-WRAPPER 收斂至 9.3%；arXiv:2612.27189 揭露校準資料外洩使覆蓋率自 90.0% 驟降至 44.1%–59.1%；To Fool a Judge 與 CRISP 證明 GRPO 動機式推理使 CoT 與白箱激活監控雙雙漏判、未過濾因果有效性將高估忠實度 45%；Lossless but Meaningless 更證實免訓練潛在多代理通道多耗 1.3–2.0× FLOPs 卻輸給單代理。相對地，解方聚焦 NeurIPS 2026 Conformal Agent Error Attribution（省 64% NFE、自動回滾修復 68%–77%）、FABLoc（14.7 ms/step、Exact-F1 74.33% 且較 AgentForesight-7B 快 70×）、ICML 2026 UMAD 不確定性分解、AISTATS 2026 Token-Level Temperature Scaling、IJCAI 2026 ACSE、UAI 2026 MC-MAS（熵壓縮至 0.026）、HF More Agents, More Echo（8-byte 指紋於 17 代理達 >91% 並省 9× token）、MetaGrail（AgentDojo ASR 2.01%）與 LOKI 拓撲核；產業端則同步落地零生成 Token 決策模型（Gemini Decision 2、NVIDIA 8B Nemotron 3.5 Decision、.NET IDecisionClient）與形式驗證工具鏈（Meta LHL/proofcert、Anthropic Rattle、Google Cloud Gemini+Z3）。",
+    "GNSS-Denied UAV 與反無人機（C-UAS）突破「無成對實飛／熱影像／雜訊對應」限制，與美台實彈自主協同及百億非紅標案同步共振：本週 4 篇頂會與多篇前沿研究推進拒止導航與多機安全——ICLR 2026 AutoFly 達成 15 FPS 機載運行與 200 次實飛驗證（戶外樹林 55% SR、Sim-to-Real 落差僅 5 pp）；IJCAI 2026 SCOPE 以線上動力學預覽＋嚴格 CBF 將多機反制圍捕靜態成功率拉升至 83.10%、安全成本降 71.9%；CVPR 2026 PAUL 與 WACV 2026 CAEVL 分別突破 30%–60% 雜訊對應（58.70%/52.61% R@1）與免成對實飛訓練（1.42 GFLOPs）；RSS 2026 When to Act, Ask, or Learn 與 Optimal UGV–UAV Partitioning 補齊序列 CP 策略引導與空地協同邊界；預印本則深化極限實戰條件，涵蓋熱像 ±180° 航向不失鎖（RotSTHN）、Crazyflie SE(3) 2–4 cm 協同定位、0.37%–0.64% 封包遺失反轉機載/地面卸載閾值、AntiUAV3D 75.4 萬幀單目 3D 基準及 Jetson Orin NX LWIR 高速失鎖界限。防務現場同步放量：美軍 F-15EX 首度於 Emerald Flag 指揮搭載 Shield AI Hivemind 之 Anduril YFQ-44A 實彈擊落靶機、Lockheed Martin 獲 $90M NGC2 與 $135M 關島 GDS BMS 合約、DIU 擴增 Hermeus HyCAT 至 $11.5 億、DoD 揭露 $117.2 億 Elite 8 產品線；台灣則集中啟動軍備局 321.94 億元（2,299 套、含 710 套濱海 ISR 並強制非紅供應鏈）、海軍 359.73 億元遠鴞無人機、296.6 億元自殺式無人艇與陸戰隊 19.86 億元 USV 招標／公開閱覽。",
+    "Agentic RL、遞迴自我改進（RSI）與邊緣／兆級推論基建邁向「巢狀隔離去偽」與「全雙工超低延遲系統工程」：學術端明確區分真實演進與基準過擬合——Recurva（Harness²）驗證嚴格隔離校準與留出評估於 CyberGym L1 提升 1.51×（42.87%），但飽和基準無統計顯著；RSI-Compass 揭露程式碼搜尋負遷移對比純文字經驗蒸餾 5/5 正遷移；ArtRL、VEL、NavRSI 與 Capability Frontier Task Synthesis 以動態課程重寫與 Pareto Hook 持續拉升能力上限；具身世界模型藉由 AuxGeoWAM（HF #1、純訓練期 3D 幾何監督零推論延遲、LIBERO 99.25%）、Narcissus（NVIDIA Real-to-Sim 5 條規則零急停遷移）、DriveRSI（NAVSIM 92.1 PDMS）與 DangerWorld（降近 80% 危險事件）突破長尾模擬，同時 ARC-AGI-3D（人類 88.1% vs. 最強代理 45.8%）界定 3D 抽象推理落差。系統工程與財經端亦迎來密集突破：ESPA 實現 24 GB 筆電與 12 GB 手機本地運行 748B–1.6T MoE；OpenAI × Etched 28 小時寫出 97% roofline 核心；NVIDIA Vera Rubin 刷新 MLPerf 2× 速度並推 Dynamo 1.8.0；GKE 28 秒啟動百萬 RL 沙盒；全雙工視聽模型（GPT-Live-1.2、Gemini Live Duplex 1、Muse Realtime Voice、Inworld STT-1.5 58 ms）全面落地；《財報狗》揭露美光 FY27 Q1 營收年增 366.3% 至 636.1 億美元（2027 HBM 全數售罄）及緯創在台千億資本支出。"
+  ],
+  "top_papers": [
+    {
+      "signal": "EMNLP 2026 · Top Venue · Track A (UQ / Calibration / Agent Safety)",
+      "title": "Per-Step Conformal Calibration Does Not Transfer to Agent Trajectories",
+      "url": "https://aclanthology.org/2026.emnlp-main.1808/",
+      "reason": "理論證明並於 5 項代理基準實證單步 Conformal Prediction 隨軌跡長度複合崩潰（BrowserGym T=15 失覆蓋率飆至 83.5%）；所提 anytime-valid 軌跡包裝器 TC-WRAPPER 將失覆蓋率全面收斂至 8.9%–9.7%（平均 9.3%）並提供 93.8% 平均認證前綴。"
+    },
+    {
+      "signal": "ICLR 2026 · Top Venue · Track A (UAV / Autonomous Navigation / Edge AI)",
+      "title": "AutoFly: Vision-Language-Action Model for UAV Autonomous Navigation in the Wild",
+      "url": "https://iclr.cc/virtual/2026/poster/10011229",
+      "reason": "結合 Depth Anything V2 偽深度編碼與視覺-LLM 重疊並行推論將單幀延遲壓低至 85 ms（約 15 FPS），於 AirSim 動態障礙成功率超越 OpenVLA +9.9 pp，並完成 200 次實機飛行（戶外未結構化樹林達 55% SR、Sim-to-Real 落差僅 5 pp）。"
+    },
+    {
+      "signal": "IJCAI 2026 · Top Venue · Track A (Counter-UAS / Multi-UAV Safety)",
+      "title": "SCOPE: Safety-Constrained Online Preview Enforcement for Efficient Encirclement in Multi-UAV Pursuit–Evasion",
+      "url": "https://ijcai.org/proceedings/2026/7",
+      "reason": "結合線上動力學預覽模型與嚴格 CBF 分層安全強制（HSE），於連續空間多機反制圍捕將靜態障礙物成功率由次佳 47.10% 推升至 83.10%、安全成本大降 71.9%（動態成本降 65.6%），為兼具攔截效率與硬性安全約束之開源頂會工作。"
+    },
+    {
+      "signal": "NeurIPS 2026 · Top Venue · Track A (Error Attribution / Conformal Prediction)",
+      "title": "Conformal Agent Error Attribution",
+      "url": "https://neurips.cc/virtual/2026/poster/150722",
+      "reason": "提出基於過濾機制的序列軌跡 Conformal 錯誤歸因（LF/RF/TWF）與 Conformal Agent Rollback，於 Who&When 及多代理基準嚴格滿足 80% 覆蓋保證，大幅削減 64% 函數評估次數（8.50→3.08）並實現 68%–77% 自動回滾修復成功率。"
+    },
+    {
+      "signal": "CVPR 2026 · Top Venue · Track A (UAV / GNSS-Denied / Evidential UQ)",
+      "title": "PAUL: Uncertainty-Guided Partition and Augmentation for Robust Cross-View Geo-Localization under Noisy Correspondence",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Li_PAUL_Uncertainty-Guided_Partition_and_Augmentation_for_Robust_Cross-View_Geo-Localization_under_CVPR_2026_paper.html",
+      "reason": "結合雙成分 GMM Co-partition 與證據深度學習（EDL）顯著性遮罩克服真實飛行 GPS 漂移造成的雜訊對應，於 GTA-UAV 30% 與 60% 雜訊下分別維持 58.70% 與 52.61% R@1，並於實飛 UAV-VisLoc 基準驗證強健定位。"
+    }
+  ],
+  "industry_signals": [
+    "美台防務自主與百億無人載具招標：美國 F-15EX 於 Emerald Flag 首度指揮搭載 Shield AI Hivemind 之 Anduril YFQ-44A 實彈擊落靶機；Lockheed Martin 獲 $90M 陸軍 NGC2 部署管理商與 $135M 關島 GDS BMS 合約；DIU 擴增 Hermeus HyCAT 合約至 $11.5 億美元；DoD Project Agincourt 揭露 $117.2 億「Elite 8」自主與反無人機計畫；AeroVironment P550 通過 MOSA 開放架構驗證；Anduril 簽署 AEye Apollo LiDAR 5 年供應合約；ARL 發表微米級 ECRAM 戰術邊緣晶片。台灣則於單週集中進入百億級標案高峰：軍備局 321.94 億元「沉浸式無人機等 5 項」（2,299 套、含 710 套濱海 ISR 與 ISO 27001 / 非紅供應鏈規範）、海軍 359.73 億元「遠鴞」垂直起降無人機、海軍「小型自殺式無人艇」（296.6 億／1,320 艘規劃）及陸戰隊 19.86 億元 USV 公開閱覽（台船 × HavocAI 發表「鎧戈」備戰），立法院亦二輪通過 116 年度逾 5 億元 DIO 斷訊 AI 自主攻擊與反無人機預算。",
+    "前沿全雙工模型、零生成 Token 決策層與代理安全硬體隔離：OpenAI 發表全雙工視聽 GPT-Live-1.2 與電腦操作 Skydive（提速 >10×）；Google DeepMind 推出 Gemini Live Duplex 1、Gemini Helium（成本降逾 6 成）與網路防禦模型 Gemini Titanium；Meta 釋出 30B Apache 2.0 離線代理 Muse Glimmer 1.5 與 Muse Realtime Voice；Anthropic 發布 MCP Skills GA、Claude Code 自託管 Agent Proxy Beta 與 1 億美元「Claude Conjectures」生物學驗證計畫；Google Antigravity 上線 /swarm 與 Gemini Orchestrator（省 24% 配額並提速 19%）。可靠度與合規工程呈現兩大新典範：「零生成 Token 校準決策層」（Gemini Decision 2、NVIDIA 8B Nemotron 3.5 Decision ECE <0.55%、Microsoft .NET IDecisionClient）與「形式化＋硬體邊界隔離」（Meta LHL/proofcert、Anthropic Rattle、Google Cloud Gemini+Z3、AWS Greenlight/AgentCore Policy、Microsoft 三重權杖委派與 AWS/Microsoft 2027 PQC 加速藍圖）。",
+    "算力基建壓縮、連接器復原與高階記憶體供應鏈爆發：推論端由 OpenAI × Etched 28 小時寫出 97% roofline 核心、NVIDIA Vera Rubin 刷新 MLPerf 2× 效能與 Dynamo 1.8.0（+20% 吞吐）、Google Cloud GKE 28 秒啟動百萬 RL 沙盒及 SpannerCG MCP（省 50% Token）、SemiAnalysis 實測 GB300 NVL72 啟用 FP4 Dynamo SGLang 反超 TPU7x 2.2× 引領降本。財經面上，Databricks 完成 40 億美元融資（估值 2,360 億美元）；自 12/18 Gmail OAuth 恢復後《財報狗》等電子報補齊台美供應鏈訊號——美光（MU）FY27 Q1 營收年增 366.3% 至 636.1 億美元（毛利率 87%，2027 HBM 全數售罄並簽 6 億美元 Wolfspeed 合約）、緯創（3231）今明兩年在台維持千億級資本支出、耐特（8058）掛牌切入 AI BBU 與無人機複材，鴻海赴波蘭建 6 億歐元 EV 軟體廠。"
+  ]
+}
