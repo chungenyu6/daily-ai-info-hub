@@ -289,6 +289,7 @@
           </div>
           <input id="inputSyncGistId" type="text" autocomplete="off" placeholder="首次設定可留空，點下方「自動建立」；第二台裝置請貼上" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900" />
         </div>
+        <div id="syncDiagBox" class="hidden rounded-lg px-3 py-2 text-[11px] bg-slate-100 text-slate-700 border border-slate-200 font-mono break-all"></div>
         <div id="syncModalFeedback" class="hidden rounded-lg px-3 py-2 text-xs"></div>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
@@ -312,6 +313,8 @@
       const GIST_FILENAME = "daily_ai_info_hub_state.json";
       let pushTimer = null;
       let syncInFlight = false;
+      let pendingSync = false;
+      const pendingKeys = new Set();
       const listeners = new Set();
 
       function readJson(k, fallback) {
@@ -326,7 +329,19 @@
         try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {}
       }
 
-      function getConfig() { return readJson(SYNC_CFG_KEY, { gistId: "", token: "", lastSyncAt: "", lastError: "" }); }
+      function extractGistId(raw) {
+        const s = String(raw || "").trim();
+        if (!s) return "";
+        const m = s.match(/([0-9a-f]{20,})/i);
+        return m ? m[1] : s.split("/").pop().split("?")[0].split("#")[0].trim();
+      }
+
+      function getConfig() {
+        return readJson(SYNC_CFG_KEY, {
+          gistId: "", token: "", lastSyncAt: "", lastError: "",
+          lastReadCount: null, lastBookmarkCount: null,
+        });
+      }
       function saveConfig(patch) {
         const next = { ...getConfig(), ...patch };
         writeJson(SYNC_CFG_KEY, next);
@@ -406,6 +421,20 @@
         return { version: 1, updated_at: new Date().toISOString(), read_dates: readOut, bookmarks: bmOut };
       }
 
+      function countSnapshot(snap) {
+        let readCount = 0;
+        let bookmarkCount = 0;
+        for (const e of Object.values((snap && snap.read_dates) || {})) {
+          if (normEntry(e).v) readCount++;
+        }
+        for (const entries of Object.values((snap && snap.bookmarks) || {})) {
+          for (const e of Object.values(entries || {})) {
+            if (normEntry(e).v) bookmarkCount++;
+          }
+        }
+        return { readCount, bookmarkCount };
+      }
+
       function normEntry(raw) {
         if (raw && typeof raw === "object" && "v" in raw) return { v: Boolean(raw.v), t: Number(raw.t || 1) };
         return { v: Boolean(raw), t: 1 };
@@ -472,24 +501,28 @@
       }
 
       async function ghFetch(url, token, opts = {}) {
-        const res = await fetch(url, {
-          ...opts,
-          headers: {
-            Accept: "application/vnd.github+json",
-            Authorization: `Bearer ${token}`,
-            "X-GitHub-Api-Version": "2022-11-28",
-            ...(opts.headers || {}),
-          },
-        });
+        const headers = {
+          Accept: "application/vnd.github+json",
+          Authorization: `Bearer ${token}`,
+          "X-GitHub-Api-Version": "2022-11-28",
+          ...(opts.body ? { "Content-Type": "application/json" } : {}),
+          ...(opts.headers || {}),
+        };
+        const res = await fetch(url, { ...opts, headers });
         if (!res.ok) {
           const msg = await res.text().catch(() => "");
-          throw new Error(`GitHub API ${res.status}: ${msg.slice(0, 120)}`);
+          let hint = "";
+          if (res.status === 401) hint = "（Token 無效或已過期）";
+          else if (res.status === 403) hint = "（請確認 Token 含 gist 或 Account→Gists 讀寫權限）";
+          else if (res.status === 404) hint = "（找不到此 Gist ID，請確認手機與 Mac 填寫同一組 ID）";
+          throw new Error(`GitHub API ${res.status}${hint}: ${msg.slice(0, 120)}`);
         }
         return res.json();
       }
 
       async function createPrivateGist(token, knownKeys) {
         const snap = collectLocalSnapshot(knownKeys);
+        const counts = countSnapshot(snap);
         const data = await ghFetch("https://api.github.com/gists", token, {
           method: "POST",
           body: JSON.stringify({
@@ -498,49 +531,88 @@
             files: { [GIST_FILENAME]: { content: JSON.stringify(snap, null, 2) } },
           }),
         });
-        saveConfig({ gistId: data.id, token, lastSyncAt: new Date().toISOString(), lastError: "" });
+        saveConfig({
+          gistId: data.id,
+          token,
+          lastSyncAt: new Date().toISOString(),
+          lastError: "",
+          lastReadCount: counts.readCount,
+          lastBookmarkCount: counts.bookmarkCount,
+        });
         return data.id;
       }
 
       async function syncNow(knownKeys) {
         const cfg = getConfig();
-        if (!cfg.gistId || !cfg.token || syncInFlight) return { ok: false, skipped: true };
+        const gid = extractGistId(cfg.gistId);
+        if (!gid || !cfg.token) return { ok: false, skipped: true };
+        if (gid !== cfg.gistId) saveConfig({ gistId: gid });
+        if (syncInFlight) {
+          pendingSync = true;
+          for (const k of (knownKeys || [])) pendingKeys.add(k);
+          return { ok: false, queued: true };
+        }
         syncInFlight = true;
         notify("syncing");
         try {
-          const gist = await ghFetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`, cfg.token, { cache: "no-store" });
+          const gist = await ghFetch(
+            `https://api.github.com/gists/${encodeURIComponent(gid)}?t=${Date.now()}`,
+            cfg.token,
+            { cache: "no-store" }
+          );
           const fileObj = gist.files && (gist.files[GIST_FILENAME] || Object.values(gist.files)[0]);
           let remoteSnap = null;
-          if (fileObj && fileObj.content) {
-            try { remoteSnap = JSON.parse(fileObj.content); } catch (e) {}
+          if (fileObj) {
+            let contentText = fileObj.content || "";
+            if (fileObj.truncated && fileObj.raw_url) {
+              const rawRes = await fetch(`${fileObj.raw_url}?t=${Date.now()}`, { cache: "no-store" });
+              if (rawRes.ok) contentText = await rawRes.text();
+            }
+            if (contentText) {
+              try { remoteSnap = JSON.parse(contentText); } catch (e) {}
+            }
           }
           const localSnap = collectLocalSnapshot(knownKeys);
           const { merged, localChanged, remoteChanged } = mergeSnapshots(localSnap, remoteSnap);
           if (localChanged) applyMergedLocally(merged);
           if (remoteChanged || !fileObj) {
-            await ghFetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`, cfg.token, {
+            const bodyStr = JSON.stringify({
+              files: { [GIST_FILENAME]: { content: JSON.stringify(merged, null, 2) } },
+            });
+            await ghFetch(`https://api.github.com/gists/${encodeURIComponent(gid)}`, cfg.token, {
               method: "PATCH",
-              body: JSON.stringify({
-                files: { [GIST_FILENAME]: { content: JSON.stringify(merged, null, 2) } },
-              }),
+              body: bodyStr,
+              keepalive: bodyStr.length < 60000,
             });
           }
-          saveConfig({ lastSyncAt: new Date().toISOString(), lastError: "" });
+          const counts = countSnapshot(merged);
+          saveConfig({
+            lastSyncAt: new Date().toISOString(),
+            lastError: "",
+            lastReadCount: counts.readCount,
+            lastBookmarkCount: counts.bookmarkCount,
+          });
           notify("ok", localChanged);
-          return { ok: true, localChanged, remoteChanged };
+          return { ok: true, localChanged, remoteChanged, counts };
         } catch (err) {
           saveConfig({ lastError: String(err && err.message ? err.message : err) });
           notify("error");
           return { ok: false, error: err };
         } finally {
           syncInFlight = false;
+          if (pendingSync) {
+            pendingSync = false;
+            const retryKeys = Array.from(pendingKeys);
+            pendingKeys.clear();
+            setTimeout(() => { syncNow(retryKeys); }, 50);
+          }
         }
       }
 
       function schedulePush(knownKeys) {
         if (!isConfigured()) return;
         clearTimeout(pushTimer);
-        pushTimer = setTimeout(() => { syncNow(knownKeys); }, 350);
+        pushTimer = setTimeout(() => { syncNow(knownKeys); }, 250);
       }
 
       function subscribe(fn) { listeners.add(fn); }
@@ -551,6 +623,7 @@
       }
 
       return {
+        extractGistId,
         getConfig,
         saveConfig,
         clearConfig,
@@ -1282,25 +1355,49 @@
       fb.classList.remove("hidden");
     }
 
+    function updateSyncDiagBox() {
+      const box = document.getElementById("syncDiagBox");
+      if (!box) return;
+      const cfg = window.HubGistSync.getConfig();
+      if (!cfg.gistId || !cfg.token) {
+        box.classList.add("hidden");
+        return;
+      }
+      const rc = typeof cfg.lastReadCount === "number" ? cfg.lastReadCount : "—";
+      const bc = typeof cfg.lastBookmarkCount === "number" ? cfg.lastBookmarkCount : "—";
+      const ts = cfg.lastSyncAt ? new Date(cfg.lastSyncAt).toLocaleString() : "尚未同步";
+      box.textContent = `Gist: ${cfg.gistId} | 雲端已讀: ${rc} 天 · 收藏: ${bc} 筆 | 最後同步: ${ts}`;
+      box.classList.remove("hidden");
+    }
+
     function updateSyncBadge(ev) {
       const cfg = (ev && ev.config) || window.HubGistSync.getConfig();
+      const btn = document.getElementById("btnOpenSyncModal");
       const dot = document.getElementById("syncStatusDot");
       const label = document.getElementById("syncStatusLabel");
+      updateSyncDiagBox();
       if (!cfg.token || !cfg.gistId) {
+        btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition";
+        btn.title = "點擊設定 Private GitHub Gist 跨裝置同步";
         dot.className = "w-2 h-2 rounded-full bg-slate-300";
         label.textContent = "☁ 跨裝置同步";
         return;
       }
       if (ev && ev.status === "syncing") {
+        btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200 transition";
         dot.className = "w-2 h-2 rounded-full bg-sky-500 animate-pulse";
         label.textContent = "☁ 同步中...";
         return;
       }
       if (cfg.lastError) {
+        btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 transition";
+        btn.title = cfg.lastError;
         dot.className = "w-2 h-2 rounded-full bg-rose-500";
-        label.textContent = "☁ 同步異常";
+        label.textContent = "☁ 同步異常（點此查看）";
         return;
       }
+      btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition";
+      btn.title = `Gist ID: ${cfg.gistId}`;
       dot.className = "w-2 h-2 rounded-full bg-emerald-500";
       const tStr = cfg.lastSyncAt ? new Date(cfg.lastSyncAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
       label.textContent = tStr ? `☁ 已同步 ${tStr}` : "☁ 已連線";
@@ -1338,14 +1435,16 @@
     });
     document.getElementById("btnSaveAndSync").addEventListener("click", async () => {
       const token = document.getElementById("inputSyncToken").value.trim();
-      const gistId = document.getElementById("inputSyncGistId").value.trim();
+      const gistId = window.HubGistSync.extractGistId(document.getElementById("inputSyncGistId").value);
       if (!token || !gistId) { showSyncFeedback("請填寫 Token 與 Gist ID（首次設定請改按「首次建立私人 Gist 並同步」）。", true); return; }
+      document.getElementById("inputSyncGistId").value = gistId;
       window.HubGistSync.saveConfig({ token, gistId, lastError: "" });
       const res = await window.HubGistSync.syncNow(ALL_BOOKMARK_KEYS);
       if (res.ok) {
         syncBookmarksLive();
         document.getElementById("btnCopyGistId").classList.remove("hidden");
-        showSyncFeedback("已完成雙向同步！已讀與收藏狀態已與 Gist 一致。");
+        const c = res.counts || {};
+        showSyncFeedback(`已完成雙向同步！目前雲端共有已讀 ${c.readCount ?? 0} 天、收藏 ${c.bookmarkCount ?? 0} 筆。`);
       } else {
         const cfg = window.HubGistSync.getConfig();
         showSyncFeedback(cfg.lastError || "同步失敗，請確認 Token 與 Gist ID。", true);

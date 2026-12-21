@@ -474,6 +474,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           </div>
           <input id="inputSyncGistId" type="text" autocomplete="off" placeholder="首次設定可留空，點下方「自動建立」；第二台裝置請貼上" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono text-xs focus:outline-none focus:ring-2 focus:ring-slate-900" />
         </div>
+        <div id="syncDiagBox" class="hidden rounded-lg px-3 py-2 text-[11px] bg-slate-100 text-slate-700 border border-slate-200 font-mono break-all"></div>
         <div id="syncModalFeedback" class="hidden rounded-lg px-3 py-2 text-xs"></div>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
@@ -1208,25 +1209,49 @@ __GIST_SYNC_JS__
       fb.classList.remove("hidden");
     }
 
+    function updateSyncDiagBox() {
+      const box = document.getElementById("syncDiagBox");
+      if (!box) return;
+      const cfg = window.HubGistSync.getConfig();
+      if (!cfg.gistId || !cfg.token) {
+        box.classList.add("hidden");
+        return;
+      }
+      const rc = typeof cfg.lastReadCount === "number" ? cfg.lastReadCount : "—";
+      const bc = typeof cfg.lastBookmarkCount === "number" ? cfg.lastBookmarkCount : "—";
+      const ts = cfg.lastSyncAt ? new Date(cfg.lastSyncAt).toLocaleString() : "尚未同步";
+      box.textContent = `Gist: ${cfg.gistId} | 雲端已讀: ${rc} 天 · 收藏: ${bc} 筆 | 最後同步: ${ts}`;
+      box.classList.remove("hidden");
+    }
+
     function updateSyncBadge(ev) {
       const cfg = (ev && ev.config) || window.HubGistSync.getConfig();
+      const btn = document.getElementById("btnOpenSyncModal");
       const dot = document.getElementById("syncStatusDot");
       const label = document.getElementById("syncStatusLabel");
+      updateSyncDiagBox();
       if (!cfg.token || !cfg.gistId) {
+        btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition";
+        btn.title = "點擊設定 Private GitHub Gist 跨裝置同步";
         dot.className = "w-2 h-2 rounded-full bg-slate-300";
         label.textContent = "☁ 跨裝置同步";
         return;
       }
       if (ev && ev.status === "syncing") {
+        btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200 transition";
         dot.className = "w-2 h-2 rounded-full bg-sky-500 animate-pulse";
         label.textContent = "☁ 同步中...";
         return;
       }
       if (cfg.lastError) {
+        btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 transition";
+        btn.title = cfg.lastError;
         dot.className = "w-2 h-2 rounded-full bg-rose-500";
-        label.textContent = "☁ 同步異常";
+        label.textContent = "☁ 同步異常（點此查看）";
         return;
       }
+      btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition";
+      btn.title = `Gist ID: ${cfg.gistId}`;
       dot.className = "w-2 h-2 rounded-full bg-emerald-500";
       const tStr = cfg.lastSyncAt ? new Date(cfg.lastSyncAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
       label.textContent = tStr ? `☁ 已同步 ${tStr}` : "☁ 已連線";
@@ -1264,14 +1289,16 @@ __GIST_SYNC_JS__
     });
     document.getElementById("btnSaveAndSync").addEventListener("click", async () => {
       const token = document.getElementById("inputSyncToken").value.trim();
-      const gistId = document.getElementById("inputSyncGistId").value.trim();
+      const gistId = window.HubGistSync.extractGistId(document.getElementById("inputSyncGistId").value);
       if (!token || !gistId) { showSyncFeedback("請填寫 Token 與 Gist ID（首次設定請改按「首次建立私人 Gist 並同步」）。", true); return; }
+      document.getElementById("inputSyncGistId").value = gistId;
       window.HubGistSync.saveConfig({ token, gistId, lastError: "" });
       const res = await window.HubGistSync.syncNow(ALL_BOOKMARK_KEYS);
       if (res.ok) {
         syncBookmarksLive();
         document.getElementById("btnCopyGistId").classList.remove("hidden");
-        showSyncFeedback("已完成雙向同步！已讀與收藏狀態已與 Gist 一致。");
+        const c = res.counts || {};
+        showSyncFeedback(`已完成雙向同步！目前雲端共有已讀 ${c.readCount ?? 0} 天、收藏 ${c.bookmarkCount ?? 0} 筆。`);
       } else {
         const cfg = window.HubGistSync.getConfig();
         showSyncFeedback(cfg.lastError || "同步失敗，請確認 Token 與 Gist ID。", true);
