@@ -196,3 +196,11 @@
 {"id": "arXiv:2612.35259", "url": "https://arxiv.org/abs/2612.35259", "title": "RoboNemesis: Active Testing of Agentic Robotics", "first_seen": "2026-12-22", "status": "preprint"}
 {"id": "HF:2612.34628", "url": "https://huggingface.co/papers/2612.34628", "title": "Self-Managing Agent Teams Achieve Collective Intelligence", "first_seen": "2026-12-22", "status": "preprint"}
 {"id": "alphaXiv:2612.33998", "url": "https://www.alphaxiv.org/abs/2612.33998", "title": "Where Thought Meets the World: Anatomy of Embodied Agent Harnesses", "first_seen": "2026-12-22", "status": "open-source"}
+{"id": "RSS2026:p044", "url": "https://roboticsproceedings.org/rss22/p044.html", "title": "Safe Multi-Agent Navigation via Constrained HJB-Informed Learning", "first_seen": "2026-12-23", "status": "open-source"}
+{"id": "ACL2026:2026.acl-long.1787", "url": "https://aclanthology.org/2026.acl-long.1787/", "title": "Confidence Should Be Calibrated More Than One Turn Deep", "first_seen": "2026-12-23", "status": "open-source"}
+{"id": "arXiv:2612.36846", "url": "https://arxiv.org/abs/2612.36846", "title": "R2Loc: Raster-and-Ray Geometry for Feed-Forward UAV-to-Map Localization", "first_seen": "2026-12-23", "status": "open-source"}
+{"id": "arXiv:2612.36100", "url": "https://arxiv.org/abs/2612.36100", "title": "Multi-Level Fault Diagnosis for LLM-based Multi-Agent Systems", "first_seen": "2026-12-23", "status": "preprint"}
+{"id": "alphaXiv:2612.reusable-safety-evidence-agent-teams", "url": "https://www.alphaxiv.org/abs/2612.reusable-safety-evidence-agent-teams", "title": "You Don't Have to Test Every Team: Reusable Safety Evidence for Changing Teams of AI Agents", "first_seen": "2026-12-23", "status": "open-source"}
+{"id": "HF:2612.36998", "url": "https://huggingface.co/papers/2612.36998", "title": "Looping Can Improve LLM Self-Assessment", "first_seen": "2026-12-23", "status": "open-source"}
+{"id": "alphaXiv:2612.35428", "url": "https://www.alphaxiv.org/abs/2612.35428", "title": "INTELLECT-4: Technical Report", "first_seen": "2026-12-23", "status": "open-source"}
+{"id": "HF:2612.35514", "url": "https://huggingface.co/papers/2612.35514", "title": "DO AS SIMON SAYS: Agentic Self-Improving Motion Synthesis for Humanoid Robots", "first_seen": "2026-12-23", "status": "preprint"}
