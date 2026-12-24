@@ -93,11 +93,11 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
             <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -546,50 +546,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "lockheed-martin-mq25a-md5-mdcx-blos-20261222",
-    "category": "UAV / Defense AI",
-    "title": "美國海軍 MD-5 地面站整合 Skunk Works MDCX 自主平台，完成 MQ-25A「魟魚」首趟超視距轉場飛行指管",
-    "source": "Lockheed Martin",
-    "date": "2026-12-22",
-    "url": "https://news.lockheedmartin.com/2026-12-22-Navys-MD-5-Control-Station-with-Skunk-Works-MDCX-Provides-Advanced-C2-for-MQ-25A-Ferry-Flight",
-    "summary": "Lockheed Martin 宣布於 12 月 20 日由美國海軍 MD-5 地面控制站搭配 Skunk Works MDCX 自主指管平台，成功支援 MQ-25A Stingray 無人艦載加油機自伊利諾州 MidAmerica 機場飛抵馬里蘭州 Patuxent River 海軍航空站（全程約 875 英里、歷時 3 小時 10 分），並於超過 700 英里距離驗證超視距（BLOS）多站交接與任務規劃執行能力（war.gov 4684489 及國防部科技新知 88541 同步報導同一事件）。",
-    "relevance": "直接驗證跨長距離超視距（BLOS）無人機自主指管（C2）與雙地面站無縫交接架構。",
-    "badge": "24h 新增 / 官方新聞稿"
-  },
-  {
-    "id": "mnd-ussocom-mq9b-block30-gcs-20261222",
-    "category": "UAV / Defense AI",
-    "title": "MND 科技新知（88539）：美軍特戰司令部攜手 GA-ASI 完成 MQ-9B 搭配軟體升級版 Block 30 地面站首飛",
-    "source": "MND/DIO",
-    "date": "2026-12-22",
-    "url": "https://www.mnd.gov.tw/news/innovationnews/88539",
-    "summary": "中華民國國防部整合評估司編譯報導指出，USSOCOM 與通用原子（GA-ASI）於 12 月 17 日完成測試，以經軟體更新升級的現役 Block 30 地面控制站（GCS）成功操作 1 架 MQ-9B「天空衛士」無人機首飛，使原專為 MQ-9A 設計之站台可同時相容指揮 MQ-9A 與 MQ-9B，降低換裝與指管整合成本。",
-    "relevance": "聚焦無人機地面控制站跨機型軟體相容升級與多平台 C2 互通性，對台灣 MQ-9B 地面站維運整合具參考價值。",
-    "badge": "24h 新增 / 官方編譯"
-  },
-  {
-    "id": "gmail-figure-the-loop-fleet-rl-20261223",
-    "category": "UAV / Defense AI",
-    "title": "Figure AI 揭露「The Loop」車隊級實體強化學習設施：400 台 F.03 人形機器人每 5 分鐘回傳微調並 OTA 更新",
-    "source": "Gmail personal",
-    "date": "2026-12-23",
-    "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale",
-    "summary": "Figure 啟用實體強化學習設施「The Loop」，部署 400 台 F.03 人形機器人於實景模擬住宅持續執行洗碗機裝載任務，並透過中央神經網路每 5 分鐘蒐集真實物理接觸經驗微調模型後 OTA 推播至全機群；同時業界也討論單一任務投入千萬美元機隊規模的資料飛輪邊際成本效益。",
-    "relevance": "觀察具身系統透過大規模平行實機經驗迴圈與 OTA 快速迭代克服長尾接觸失敗的工程實踐。",
-    "badge": "24h 電子報 / Robotics"
-  },
-  {
-    "id": "nvidia-pynvvideocodec-3-0-robotics-20261222",
-    "category": "UAV / Defense AI",
-    "title": "NVIDIA 釋出 PyNvVideoCodec 3.0：影格取樣提速 1.6 倍，新增 MultiVideoDecoder 支援自駕與機器人訓練",
-    "source": "NVIDIA",
-    "date": "2026-12-22",
-    "url": "https://forums.developer.nvidia.com/t/pynvvideocodec-3-0-is-released/393238",
-    "summary": "NVIDIA 發表 GPU 加速 Python 影音編解碼函式庫 PyNvVideoCodec 3.0：影格取樣較前版提速最高 1.6 倍，新增 MultiVideoDecoder 以單一 API 執行多視訊背景平行解碼與預取，鎖定自駕與機器人訓練管線；同時支援 MPEG-TS／HLS 串流直接取樣推論，並提供編碼器重建影格與逐幀統計供評估壓縮失真下的模型強健性。",
-    "relevance": "直接強化邊緣／機器人多路視覺串流前處理吞吐與壓縮失真下感知模型強健性驗證。",
-    "badge": "24h 新增 / Robotics & Edge"
-  },
-  {
     "id": "openai-safety-cases-control-room-20261222",
     "category": "AI Reliability / Eval",
     "title": "OpenAI 更新安全案例機制：Control Room 強制先審後跑，曾因護欄評估暫停萬級代理協作實驗",
@@ -964,6 +920,50 @@
     "badge": "24h 電子報 / AI Society"
   },
   {
+    "id": "lockheed-martin-mq25a-md5-mdcx-blos-20261222",
+    "category": "UAV / Defense AI",
+    "title": "美國海軍 MD-5 地面站整合 Skunk Works MDCX 自主平台，完成 MQ-25A「魟魚」首趟超視距轉場飛行指管",
+    "source": "Lockheed Martin",
+    "date": "2026-12-22",
+    "url": "https://news.lockheedmartin.com/2026-12-22-Navys-MD-5-Control-Station-with-Skunk-Works-MDCX-Provides-Advanced-C2-for-MQ-25A-Ferry-Flight",
+    "summary": "Lockheed Martin 宣布於 12 月 20 日由美國海軍 MD-5 地面控制站搭配 Skunk Works MDCX 自主指管平台，成功支援 MQ-25A Stingray 無人艦載加油機自伊利諾州 MidAmerica 機場飛抵馬里蘭州 Patuxent River 海軍航空站（全程約 875 英里、歷時 3 小時 10 分），並於超過 700 英里距離驗證超視距（BLOS）多站交接與任務規劃執行能力（war.gov 4684489 及國防部科技新知 88541 同步報導同一事件）。",
+    "relevance": "直接驗證跨長距離超視距（BLOS）無人機自主指管（C2）與雙地面站無縫交接架構。",
+    "badge": "24h 新增 / 官方新聞稿"
+  },
+  {
+    "id": "mnd-ussocom-mq9b-block30-gcs-20261222",
+    "category": "UAV / Defense AI",
+    "title": "MND 科技新知（88539）：美軍特戰司令部攜手 GA-ASI 完成 MQ-9B 搭配軟體升級版 Block 30 地面站首飛",
+    "source": "MND/DIO",
+    "date": "2026-12-22",
+    "url": "https://www.mnd.gov.tw/news/innovationnews/88539",
+    "summary": "中華民國國防部整合評估司編譯報導指出，USSOCOM 與通用原子（GA-ASI）於 12 月 17 日完成測試，以經軟體更新升級的現役 Block 30 地面控制站（GCS）成功操作 1 架 MQ-9B「天空衛士」無人機首飛，使原專為 MQ-9A 設計之站台可同時相容指揮 MQ-9A 與 MQ-9B，降低換裝與指管整合成本。",
+    "relevance": "聚焦無人機地面控制站跨機型軟體相容升級與多平台 C2 互通性，對台灣 MQ-9B 地面站維運整合具參考價值。",
+    "badge": "24h 新增 / 官方編譯"
+  },
+  {
+    "id": "gmail-figure-the-loop-fleet-rl-20261223",
+    "category": "UAV / Defense AI",
+    "title": "Figure AI 揭露「The Loop」車隊級實體強化學習設施：400 台 F.03 人形機器人每 5 分鐘回傳微調並 OTA 更新",
+    "source": "Gmail personal",
+    "date": "2026-12-23",
+    "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale",
+    "summary": "Figure 啟用實體強化學習設施「The Loop」，部署 400 台 F.03 人形機器人於實景模擬住宅持續執行洗碗機裝載任務，並透過中央神經網路每 5 分鐘蒐集真實物理接觸經驗微調模型後 OTA 推播至全機群；同時業界也討論單一任務投入千萬美元機隊規模的資料飛輪邊際成本效益。",
+    "relevance": "觀察具身系統透過大規模平行實機經驗迴圈與 OTA 快速迭代克服長尾接觸失敗的工程實踐。",
+    "badge": "24h 電子報 / Robotics"
+  },
+  {
+    "id": "nvidia-pynvvideocodec-3-0-robotics-20261222",
+    "category": "UAV / Defense AI",
+    "title": "NVIDIA 釋出 PyNvVideoCodec 3.0：影格取樣提速 1.6 倍，新增 MultiVideoDecoder 支援自駕與機器人訓練",
+    "source": "NVIDIA",
+    "date": "2026-12-22",
+    "url": "https://forums.developer.nvidia.com/t/pynvvideocodec-3-0-is-released/393238",
+    "summary": "NVIDIA 發表 GPU 加速 Python 影音編解碼函式庫 PyNvVideoCodec 3.0：影格取樣較前版提速最高 1.6 倍，新增 MultiVideoDecoder 以單一 API 執行多視訊背景平行解碼與預取，鎖定自駕與機器人訓練管線；同時支援 MPEG-TS／HLS 串流直接取樣推論，並提供編碼器重建影格與逐幀統計供評估壓縮失真下的模型強健性。",
+    "relevance": "直接強化邊緣／機器人多路視覺串流前處理吞吐與壓縮失真下感知模型強健性驗證。",
+    "badge": "24h 新增 / Robotics & Edge"
+  },
+  {
     "id": "darpa-sn-27-19-photonic-computing-deadline-today",
     "category": "即將截止提醒",
     "title": "今日 12/23 14:00 EST 截止（剩約 5 小時）：DARPA-SN-27-19「Photonic Computing in Transit」光子深度神經網路運算 RFI",
@@ -1215,7 +1215,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.palantir.com/newsroom/ + /sitemap.xml + search_web (site:palantir.com/newsroom)",
@@ -1247,7 +1247,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_results",
     "window": "24h+7d",
     "query": "https://news.lockheedmartin.com/news-releases?pagetemplate=rss",
@@ -1255,7 +1255,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.rtx.com/news + search_web (site:rtx.com/news)",
@@ -1505,7 +1505,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (22)", "success_empty (14)", "failed (2)"];
     const COVERAGE_CHART_DATA = [22, 14, 2];
-    const TREND_SERIES = [{"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261223";
     const CURRENT_RUN_DATE = "2026-12-23";

@@ -93,10 +93,10 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -543,28 +543,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "lockheed-ngc2-deployment-manager-20261216",
-    "category": "UAV / Defense AI",
-    "title": "Lockheed Martin 獲美國陸軍選定為「下一代指管（NGC2）」正式部署管理商（$90M OTA），主導模型管理與跨安全域融合",
-    "source": "Lockheed Martin",
-    "date": "2026-12-16",
-    "url": "https://news.lockheedmartin.com/2026-12-16-Lockheed-Martin-Continues-to-Scale-Next-Generation-Command-and-Control-Capabilities-for-U-S-Army",
-    "summary": "Lockheed Martin 於 12 月 16 日宣布獲美國陸軍選定擔任「下一代指管（Next Generation Command and Control, NGC2）」生態系正式部署管理商（Deployment Manager；Breaking Defense 揭露合約金額為 9,000 萬美元 OTA）。團隊將延續 Lightning Surge 演訓架構，在軍團與師級單位推進系統工程、模型管理（Model Management）、跨安全域資料交換（Cross-Domain Data Sharing）及感測器與電戰（EW）系統整合，加速於陸軍 I Corps 部署統一數據基幹。",
-    "relevance": "官網一手公告經 Breaking Defense 交叉驗證；核心涵蓋 C2 AI 模型管理、多源感測器融合與電戰整合架構。",
-    "badge": "24h 新增 / Cross-Verified"
-  },
-  {
-    "id": "afrl-xq67a-acp-flight-test-20261212",
-    "category": "UAV / Defense AI",
-    "title": "AFRL 與空戰司令部完成 XQ-67A 自主協同平台（ACP）飛試，驗證政府參考架構感測器與超視距資料鏈協同",
-    "source": "AFRL",
-    "date": "2026-12-12",
-    "url": "https://www.dronesworldmag.com/afrl-completes-flight-of-xq-67a-advancing-autonomous-technology/",
-    "summary": "美國空軍研究實驗室（AFRL）與空戰司令部實驗作戰單位於內華達測試訓練場（NTTR）完成 XQ-67A 自主協同平台（Autonomous Collaborative Platform, ACP）飛行測試（屬 Demonstration of ACP Performance and Effectiveness 專案）。本次飛試採用模組化通用底盤與政府參考架構，整合先進感測器、任務電腦與超視距（BLOS）資料鏈，驗證有人／無人協同自主資料處理與目標中繼能力。",
-    "relevance": "7d 回補新增（未見於先前日報）；涉及自主協同無人戰機（ACP/CCA）開放架構任務電腦、機載感測融合與 BLOS 中繼。",
-    "badge": "7d 回補"
-  },
-  {
     "id": "deepmind-gemini-titanium-cyber-defense-20261216",
     "category": "AI Reliability / Eval",
     "title": "Google DeepMind 發表前沿網路防禦模型「Gemini Titanium」並啟用高治理分級 Fairwind Beacon",
@@ -728,6 +706,28 @@
     "summary": "Google Cloud 12/16–17 多項資料與基礎設施更新：(1) 示範以 ADK＋A2A＋A2UI 串接 5 種 Oracle MCP 選項並整合 Model Armor 掃描提示詞，另提出將唯讀語意模型擴展為具輸入邊界與事前影響評估的「語意行動」閉環；(2) Dataflow Streaming 排程自動擴縮與三級延遲分層（15s / 120s / 600s）正式版 GA 零額外功能費；(3) 公部門公開 Rubin 天文台 500 PB BigQuery 與美軍醫療 USU WounDx 等代理案例；(4) Release Notes 新增 AlloyDB PG19 相容性預覽、VPC Flow Logs `encryption_details` GA，以及 Apigee hybrid v1.16.17 修補沙盒執行緒逃逸等 3 項漏洞。",
     "relevance": "包含 Apigee 沙盒逃逸安全修補、Oracle MCP 跨庫治理與串流延遲／成本分層調度更新。",
     "badge": "24h 新增"
+  },
+  {
+    "id": "lockheed-ngc2-deployment-manager-20261216",
+    "category": "UAV / Defense AI",
+    "title": "Lockheed Martin 獲美國陸軍選定為「下一代指管（NGC2）」正式部署管理商（$90M OTA），主導模型管理與跨安全域融合",
+    "source": "Lockheed Martin",
+    "date": "2026-12-16",
+    "url": "https://news.lockheedmartin.com/2026-12-16-Lockheed-Martin-Continues-to-Scale-Next-Generation-Command-and-Control-Capabilities-for-U-S-Army",
+    "summary": "Lockheed Martin 於 12 月 16 日宣布獲美國陸軍選定擔任「下一代指管（Next Generation Command and Control, NGC2）」生態系正式部署管理商（Deployment Manager；Breaking Defense 揭露合約金額為 9,000 萬美元 OTA）。團隊將延續 Lightning Surge 演訓架構，在軍團與師級單位推進系統工程、模型管理（Model Management）、跨安全域資料交換（Cross-Domain Data Sharing）及感測器與電戰（EW）系統整合，加速於陸軍 I Corps 部署統一數據基幹。",
+    "relevance": "官網一手公告經 Breaking Defense 交叉驗證；核心涵蓋 C2 AI 模型管理、多源感測器融合與電戰整合架構。",
+    "badge": "24h 新增 / Cross-Verified"
+  },
+  {
+    "id": "afrl-xq67a-acp-flight-test-20261212",
+    "category": "UAV / Defense AI",
+    "title": "AFRL 與空戰司令部完成 XQ-67A 自主協同平台（ACP）飛試，驗證政府參考架構感測器與超視距資料鏈協同",
+    "source": "AFRL",
+    "date": "2026-12-12",
+    "url": "https://www.dronesworldmag.com/afrl-completes-flight-of-xq-67a-advancing-autonomous-technology/",
+    "summary": "美國空軍研究實驗室（AFRL）與空戰司令部實驗作戰單位於內華達測試訓練場（NTTR）完成 XQ-67A 自主協同平台（Autonomous Collaborative Platform, ACP）飛行測試（屬 Demonstration of ACP Performance and Effectiveness 專案）。本次飛試採用模組化通用底盤與政府參考架構，整合先進感測器、任務電腦與超視距（BLOS）資料鏈，驗證有人／無人協同自主資料處理與目標中繼能力。",
+    "relevance": "7d 回補新增（未見於先前日報）；涉及自主協同無人戰機（ACP/CCA）開放架構任務電腦、機載感測融合與 BLOS 中繼。",
+    "badge": "7d 回補"
   },
   {
     "id": "darpa-albatross-rfi-deadline-1217",
@@ -1020,7 +1020,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "failed",
     "window": "24h+7d",
     "query": "https://www.palantir.com/newsroom/ + /sitemap.xml + search_web",
@@ -1052,7 +1052,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_results",
     "window": "24h+7d",
     "query": "https://news.lockheedmartin.com/ + /rss + breakingdefense.com",
@@ -1060,7 +1060,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.rtx.com/news + /news/news-center + search_web",
@@ -1326,7 +1326,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (24)", "success_empty (7)", "failed (9)"];
     const COVERAGE_CHART_DATA = [24, 7, 9];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261217";
     const CURRENT_RUN_DATE = "2026-12-17";

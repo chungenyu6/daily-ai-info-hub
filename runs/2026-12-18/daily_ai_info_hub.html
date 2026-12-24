@@ -93,11 +93,11 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
             <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -545,50 +545,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "lockheed-gds-bms-prototype-20261217",
-    "category": "UAV / Defense AI",
-    "title": "Lockheed Martin 獲美陸軍「關島防禦系統作戰管理套件（GDS BMS）」原型合約（$34M/$135M OTA），整合 22 套跨軍種系統",
-    "source": "Lockheed Martin",
-    "date": "2026-12-17",
-    "url": "https://news.lockheedmartin.com/2026-12-17-Lockheed-Martin-Awarded-Contract-for-Guam-Defense-System-Battle-Management-Suite-Prototype",
-    "summary": "美國陸軍代表關島防禦系統聯合專案辦公室（GDS JPO）透過 OTA 授予 Lockheed Martin 原型合約，首年初始金額 3,400 萬美元，5 年總潛在價值達 1.35 億美元。團隊以開放架構 C2 整合平台 CommandIQ® 為核心，串聯陸海空、太空軍與 MDA 共 22 套異質武器系統（含 C2BMC、Aegis Guam、THAAD、IBCS 與 ABADS MD），並由合作夥伴 Raft 提供聯邦式 Raft Data Platform（[R]DP）資料底座、AeroVironment（AV）主導開發 GDS Planner 聯合防空反導規劃模組。",
-    "relevance": "與 12/16 陸軍 NGC2 屬不同專案，聚焦多域防空反導 C2 整合、聯邦資料融合與自主作戰規劃架構。",
-    "badge": "24h 新增"
-  },
-  {
-    "id": "dod-mnd-saronic-marauder-musv-20261218",
-    "category": "UAV / Defense AI",
-    "title": "美陸軍啟用 Saronic「Marauder」180 呎自主水面載具（USV）執行 90 天戰區海上補給實測",
-    "source": "DoD/CDAO · MND/DIO",
-    "date": "2026-12-18",
-    "url": "https://www.war.gov/News/News-Stories/Article/Article/4679676/army-launches-first-theater-resupply-autonomous-surface-vessel/",
-    "summary": "美國陸軍西半球司令部於 12 月 15 日自南卡羅來納州查爾斯頓港啟動首次作戰級自主水面載具（ASV/MUSV）戰區運補任務（war.gov RSS 於 12/16 發布、台灣國防部科技新知 88501 於 12/18 轉載）。採用 Saronic Technologies 打造之 180 呎（54.9 公尺）中型自主水面載具「Marauder」（航程逾 4,100 海里、載重 150 噸），規劃 90 天共 6 航次往返巴拿馬、關塔那摩灣與宏都拉斯，採自主導航搭配岸基遠端操作中心監控及 4 人安全冗餘配置，測試數據將納入 FY2027–2028 USV 採購準則。",
-    "relevance": "war.gov 官方 RSS 與台灣國防部（mnd.gov.tw/news/innovationnews/88501）雙重核實，展現長航程 USV 自主導航與岸基 C2 實戰部署。",
-    "badge": "24h / 跨源核實"
-  },
-  {
-    "id": "darpa-lift-challenge-2-dlc2-20261216",
-    "category": "UAV / Defense AI",
-    "title": "DARPA 宣布第二屆「Lift Challenge (DLC-2)」總獎金倍增至 1,300 萬美元，挑戰無人 VTOL 4:1 載重比與飛控軟體",
-    "source": "DARPA",
-    "date": "2026-12-16",
-    "url": "https://www.darpa.mil/news/2026/lift-challenge-2-prizes",
-    "summary": "延續 2026 年 8 月首屆賽事，DARPA 將第二屆垂直起降無人載具挑戰賽（DLC-2）總獎金倍增至 1,300 萬美元，要求參賽平台在機重低於 55 磅下酬載 220 磅（4:1 載重比）並完成 10 海里（8 海里滿載＋2 海里空載）航線飛行，技術範疇涵蓋複材、動力、建模模擬（M&S）與自主飛控軟體整合。FAA 已將 DLC-1 豁免權延至 2029-01-31；DARPA 預計 2027 年 1 月公布規則草案，2028 年夏季舉行正式競賽。",
-    "relevance": "7d 回補新增；涵蓋小型無人 VTOL 平台動力邊界、高保真模擬與飛控軟體挑戰。",
-    "badge": "7d 回補"
-  },
-  {
-    "id": "afrl-pace4ace-leca-self-healing-20261215",
-    "category": "UAV / Defense AI",
-    "title": "AFRL 完成 PACE4ACE 專案「自我修復」自主路由通訊裝置 LECA 環境與抗衝擊測試",
-    "source": "AFRL",
-    "date": "2026-12-15",
-    "url": "https://afresearchlab.com/afrl-testing-puts-new-communications-system-through-its-paces/",
-    "summary": "美國空軍研究實驗室（AFRL）與人機認知研究所（IHMC）完成「敏捷作戰部署應急長距通訊裝置（LECA）」高空低壓、高低溫、濕度、多軸震動、衝擊與鹽霧環境測試。LECA 為 PACE4ACE 實驗性「自我修復（self-healing）」通訊架構關鍵節點，可在電戰干擾或鏈路中斷時自主將關鍵指揮資料重新路由切換至衛星、商用網路、低功耗戰術無線電或加密 Ad-hoc 網狀網路，且免專業 IT 設定即可部署於單機座艙與前線小隊。",
-    "relevance": "7d 回補新增；強化通訊拒止／電戰干擾環境下之自主路由切換與分散式 C2 通訊韌性。",
-    "badge": "7d 回補"
-  },
-  {
     "id": "aws-openai-gpt6-cyber-sandbox-redteam-20261217",
     "category": "AI Reliability / Eval",
     "title": "AWS × OpenAI 以「GPT-6 Cyber」展開 2.5 週 RL 沙盒紅隊逃逸實測，同步納管 11 款代理式攻擊框架至 AWS WAF",
@@ -818,6 +774,50 @@
     "summary": "綜合財報狗 12/18 新聞：(1) 高階複合材料廠耐特（8058）掛牌上市，受惠半導體載具與 AI 資料中心高功率備援電池模組（BBU）材料佔比逼近三成（2027 目標 35%），並同步開發無人機輕量化結構件與機器人關節材料；(2) 鴻海砸 6 億歐元赴波蘭與 EMP 合資建電動車廠（持股 32.6%），當地研發中心將投入車用軟體與資料分析；(3) 威剛斥資 1.72 億元取得撼訊 4.92% 股權深化 AMD 顯卡與工控合作；(4) 和碩董事長童子賢提醒應加速 AI 應用落地並完善資安與算力租賃管理法規。",
     "relevance": "連結台灣半導體／AI 資料中心電力配套（BBU）、無人機輕量化結構複合材與車用軟體供應鏈動態。",
     "badge": "24h 電子報彙整"
+  },
+  {
+    "id": "lockheed-gds-bms-prototype-20261217",
+    "category": "UAV / Defense AI",
+    "title": "Lockheed Martin 獲美陸軍「關島防禦系統作戰管理套件（GDS BMS）」原型合約（$34M/$135M OTA），整合 22 套跨軍種系統",
+    "source": "Lockheed Martin",
+    "date": "2026-12-17",
+    "url": "https://news.lockheedmartin.com/2026-12-17-Lockheed-Martin-Awarded-Contract-for-Guam-Defense-System-Battle-Management-Suite-Prototype",
+    "summary": "美國陸軍代表關島防禦系統聯合專案辦公室（GDS JPO）透過 OTA 授予 Lockheed Martin 原型合約，首年初始金額 3,400 萬美元，5 年總潛在價值達 1.35 億美元。團隊以開放架構 C2 整合平台 CommandIQ® 為核心，串聯陸海空、太空軍與 MDA 共 22 套異質武器系統（含 C2BMC、Aegis Guam、THAAD、IBCS 與 ABADS MD），並由合作夥伴 Raft 提供聯邦式 Raft Data Platform（[R]DP）資料底座、AeroVironment（AV）主導開發 GDS Planner 聯合防空反導規劃模組。",
+    "relevance": "與 12/16 陸軍 NGC2 屬不同專案，聚焦多域防空反導 C2 整合、聯邦資料融合與自主作戰規劃架構。",
+    "badge": "24h 新增"
+  },
+  {
+    "id": "dod-mnd-saronic-marauder-musv-20261218",
+    "category": "UAV / Defense AI",
+    "title": "美陸軍啟用 Saronic「Marauder」180 呎自主水面載具（USV）執行 90 天戰區海上補給實測",
+    "source": "DoD/CDAO · MND/DIO",
+    "date": "2026-12-18",
+    "url": "https://www.war.gov/News/News-Stories/Article/Article/4679676/army-launches-first-theater-resupply-autonomous-surface-vessel/",
+    "summary": "美國陸軍西半球司令部於 12 月 15 日自南卡羅來納州查爾斯頓港啟動首次作戰級自主水面載具（ASV/MUSV）戰區運補任務（war.gov RSS 於 12/16 發布、台灣國防部科技新知 88501 於 12/18 轉載）。採用 Saronic Technologies 打造之 180 呎（54.9 公尺）中型自主水面載具「Marauder」（航程逾 4,100 海里、載重 150 噸），規劃 90 天共 6 航次往返巴拿馬、關塔那摩灣與宏都拉斯，採自主導航搭配岸基遠端操作中心監控及 4 人安全冗餘配置，測試數據將納入 FY2027–2028 USV 採購準則。",
+    "relevance": "war.gov 官方 RSS 與台灣國防部（mnd.gov.tw/news/innovationnews/88501）雙重核實，展現長航程 USV 自主導航與岸基 C2 實戰部署。",
+    "badge": "24h / 跨源核實"
+  },
+  {
+    "id": "darpa-lift-challenge-2-dlc2-20261216",
+    "category": "UAV / Defense AI",
+    "title": "DARPA 宣布第二屆「Lift Challenge (DLC-2)」總獎金倍增至 1,300 萬美元，挑戰無人 VTOL 4:1 載重比與飛控軟體",
+    "source": "DARPA",
+    "date": "2026-12-16",
+    "url": "https://www.darpa.mil/news/2026/lift-challenge-2-prizes",
+    "summary": "延續 2026 年 8 月首屆賽事，DARPA 將第二屆垂直起降無人載具挑戰賽（DLC-2）總獎金倍增至 1,300 萬美元，要求參賽平台在機重低於 55 磅下酬載 220 磅（4:1 載重比）並完成 10 海里（8 海里滿載＋2 海里空載）航線飛行，技術範疇涵蓋複材、動力、建模模擬（M&S）與自主飛控軟體整合。FAA 已將 DLC-1 豁免權延至 2029-01-31；DARPA 預計 2027 年 1 月公布規則草案，2028 年夏季舉行正式競賽。",
+    "relevance": "7d 回補新增；涵蓋小型無人 VTOL 平台動力邊界、高保真模擬與飛控軟體挑戰。",
+    "badge": "7d 回補"
+  },
+  {
+    "id": "afrl-pace4ace-leca-self-healing-20261215",
+    "category": "UAV / Defense AI",
+    "title": "AFRL 完成 PACE4ACE 專案「自我修復」自主路由通訊裝置 LECA 環境與抗衝擊測試",
+    "source": "AFRL",
+    "date": "2026-12-15",
+    "url": "https://afresearchlab.com/afrl-testing-puts-new-communications-system-through-its-paces/",
+    "summary": "美國空軍研究實驗室（AFRL）與人機認知研究所（IHMC）完成「敏捷作戰部署應急長距通訊裝置（LECA）」高空低壓、高低溫、濕度、多軸震動、衝擊與鹽霧環境測試。LECA 為 PACE4ACE 實驗性「自我修復（self-healing）」通訊架構關鍵節點，可在電戰干擾或鏈路中斷時自主將關鍵指揮資料重新路由切換至衛星、商用網路、低功耗戰術無線電或加密 Ad-hoc 網狀網路，且免專業 IT 設定即可部署於單機座艙與前線小隊。",
+    "relevance": "7d 回補新增；強化通訊拒止／電戰干擾環境下之自主路由切換與分散式 C2 通訊韌性。",
+    "badge": "7d 回補"
   },
   {
     "id": "darpa-dso-pitch-day-deadline-1218",
@@ -1104,7 +1104,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.palantir.com/newsroom/ + https://www.palantir.com/sitemap.xml + search_web",
@@ -1136,7 +1136,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_results",
     "window": "24h+7d",
     "query": "https://news.lockheedmartin.com/ + /news-releases",
@@ -1144,7 +1144,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.rtx.com/news + /news/news-center + search_web",
@@ -1394,7 +1394,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (26)", "success_empty (9)", "failed (3)"];
     const COVERAGE_CHART_DATA = [26, 9, 3];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261218";
     const CURRENT_RUN_DATE = "2026-12-18";

@@ -93,10 +93,10 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -547,28 +547,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "lockheed-openai-natsec-20261210",
-    "category": "UAV / Defense AI",
-    "title": "Lockheed Martin 擴大與 OpenAI 國安與工程協作：導入 Codex、F-35 感測器物理研究與 LAIC 軍規評測",
-    "source": "Lockheed Martin",
-    "date": "2026-12-10",
-    "url": "https://news.lockheedmartin.com/2026-12-10-Lockheed-Martin-and-OpenAI-Expand-Collaboration-to-Accelerate-Productivity-and-Support-National-Security",
-    "summary": "Lockheed Martin 於 12 月 10 日宣布擴大與 OpenAI 合作，在全公司工作流程部署 ChatGPT Desktop、ChatGPT at Work 與 Codex 輔助軟體開發、除錯與工程文件；雙方亦已展開針對 F-35 感測器等複雜數學物理問題的協作，並透過 Lockheed Martin AI Center（LAIC）於軍規受控環境測試前沿模型並建立安全護欄評測基準。",
-    "relevance": "涵蓋軍工巨頭導入程式代理、F-35 感測器物理研發及軍規受控環境 AI 安全與可靠性評測（LAIC）。",
-    "badge": "Defense AI / Eval"
-  },
-  {
-    "id": "palantir-aipcon12-sovereign-ai-20261210",
-    "category": "UAV / Defense AI",
-    "title": "Palantir AIPCon 12 展示主權 AI 與作戰級營運 AI，發表 Decision Models 與 Tabletop Data Center",
-    "source": "Palantir",
-    "date": "2026-12-10",
-    "url": "https://www.businesswire.com/news/home/20261210293500/en/A-New-Surge-of-Customers-Deliver-Sovereign-AI-at-Palantir-AIPCon-12",
-    "summary": "Palantir 於 12 月 10 日邁阿密 AIPCon 12 展示國防與受監管產業之主權 AI（Sovereign AI）落地案例，並重點發表 Decision Models、Infinite Cognition、Apollo 部署平台以及可將運算推向邊緣與斷網隔離場域的地端方案 Tabletop Data Center。",
-    "relevance": "強化主權與戰術邊緣隔離環境下的作戰決策 AI 模型部署與營運治理能力。",
-    "badge": "Sovereign AI / Edge"
-  },
-  {
     "id": "nist-si-rmf-2-draft-20261209",
     "category": "AI Reliability / Eval",
     "title": "NIST 發布《Super Intelligence Risk Management Framework (SI RMF 2.0)》草案公開徵詢意見",
@@ -822,6 +800,28 @@
     "badge": "Edge Telemetry"
   },
   {
+    "id": "lockheed-openai-natsec-20261210",
+    "category": "UAV / Defense AI",
+    "title": "Lockheed Martin 擴大與 OpenAI 國安與工程協作：導入 Codex、F-35 感測器物理研究與 LAIC 軍規評測",
+    "source": "Lockheed Martin",
+    "date": "2026-12-10",
+    "url": "https://news.lockheedmartin.com/2026-12-10-Lockheed-Martin-and-OpenAI-Expand-Collaboration-to-Accelerate-Productivity-and-Support-National-Security",
+    "summary": "Lockheed Martin 於 12 月 10 日宣布擴大與 OpenAI 合作，在全公司工作流程部署 ChatGPT Desktop、ChatGPT at Work 與 Codex 輔助軟體開發、除錯與工程文件；雙方亦已展開針對 F-35 感測器等複雜數學物理問題的協作，並透過 Lockheed Martin AI Center（LAIC）於軍規受控環境測試前沿模型並建立安全護欄評測基準。",
+    "relevance": "涵蓋軍工巨頭導入程式代理、F-35 感測器物理研發及軍規受控環境 AI 安全與可靠性評測（LAIC）。",
+    "badge": "Defense AI / Eval"
+  },
+  {
+    "id": "palantir-aipcon12-sovereign-ai-20261210",
+    "category": "UAV / Defense AI",
+    "title": "Palantir AIPCon 12 展示主權 AI 與作戰級營運 AI，發表 Decision Models 與 Tabletop Data Center",
+    "source": "Palantir",
+    "date": "2026-12-10",
+    "url": "https://www.businesswire.com/news/home/20261210293500/en/A-New-Surge-of-Customers-Deliver-Sovereign-AI-at-Palantir-AIPCon-12",
+    "summary": "Palantir 於 12 月 10 日邁阿密 AIPCon 12 展示國防與受監管產業之主權 AI（Sovereign AI）落地案例，並重點發表 Decision Models、Infinite Cognition、Apollo 部署平台以及可將運算推向邊緣與斷網隔離場域的地端方案 Tabletop Data Center。",
+    "relevance": "強化主權與戰術邊緣隔離環境下的作戰決策 AI 模型部署與營運治理能力。",
+    "badge": "Sovereign AI / Edge"
+  },
+  {
     "id": "diu-gambit-deadline-1215",
     "category": "即將截止提醒",
     "title": "12/15 截止 (23:59 EST)：DIU「Gambit」戰術邊緣資源最佳化運算與多域感測／SI-ML 編排層徵案 (PROJ00667)",
@@ -1036,7 +1036,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_results",
     "window": "24h",
     "query": "https://www.palantir.com/newsroom/ + /docs/foundry/announcements/2026-12/ + search_web",
@@ -1068,7 +1068,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_results",
     "window": "24h",
     "query": "https://news.lockheedmartin.com/",
@@ -1076,7 +1076,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://www.rtx.com/news + /news/rss",
@@ -1342,7 +1342,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (21)", "success_empty (12)", "failed (7)"];
     const COVERAGE_CHART_DATA = [21, 12, 7];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261210";
     const CURRENT_RUN_DATE = "2026-12-10";

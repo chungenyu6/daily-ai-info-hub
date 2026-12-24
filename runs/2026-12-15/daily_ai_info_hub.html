@@ -93,11 +93,11 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
             <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -544,72 +544,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "anduril-f15ex-yfq44a-livefire-emerald-flag-20261214",
-    "category": "UAV / Defense AI",
-    "title": "美空軍 F-15EX 首度於 Emerald Flag 指揮 Anduril YFQ-44A 無人機實彈發射 AIM-120 擊中真實靶機，驗證 Shield AI Hivemind 自主作戰鏈",
-    "source": "Anduril",
-    "date": "2026-12-14",
-    "url": "https://defensescoop.com/2026/12/14/f-15-tasks-anduril-cca-drone-missile-live-fire-program-first/",
-    "summary": "DefenseScoop 與《Air & Space Forces Magazine》於 12 月 14 日披露，美國空軍參謀長 Ken Wilsbach 上將上週於佛州 Eglin 空軍基地 Emerald Flag 大型聯合演習期間，駕駛 F-15EX Eagle II 首度在實戰化演訓中「四分衛式」任務指揮一架 Anduril YFQ-44A Fury 協同作戰飛機（CCA），發射 AIM-120 先進中程空對空飛彈擊落真實靶機（此前 CCA 僅執行過數位模擬目標試射）。YFQ-44A 執行任務時搭載 Shield AI 的 Hivemind 自主軟體；同期空軍部長 Troy Meink 亦伴飛搭載 RTX 旗下 Collins Aerospace 自主軟體的 GA YFQ-42A Vengeance，驗證多廠商自主棧與有人機跨域指管協同。",
-    "relevance": "重大有人－無人協同（MUM-T）實彈里程碑：首次驗證戰機飛行員於實戰演訓中透過自主任務軟體（Hivemind）指揮 CCA 完成實彈接戰。",
-    "badge": "24h 新增 / DefenseScoop"
-  },
-  {
-    "id": "rtx-collins-maps-gen2-netherlands-20261214",
-    "category": "UAV / Defense AI",
-    "title": "RTX 旗下 Collins Aerospace 獲荷蘭國防部 830 萬美元 MAPS Gen II 軍售合約，成拒止環境保證 PNT 首個國際客戶",
-    "source": "RTX",
-    "date": "2026-12-14",
-    "url": "https://www.rtx.com/news/news-center/2026/12/14/the-netherlands-becomes-first-international-customer-for-collins-aerospaces-maps",
-    "summary": "RTX 旗下 Collins Aerospace 宣布荷蘭國防部透過 830 萬美元對外軍售（FMS）採購車載「保證定位、導航與授時系統（MAPS Gen II）」及 NavHub-101，成為美國陸軍 APNT 計畫紀錄系統首個國際客戶。MAPS Gen II 專為 GPS 遭強烈電戰干擾、欺騙（spoofing）或轉發（meaconing）之拒止環境設計；於挪威 Andøya 舉行的五天實戰測評「Jammertest 2026」中，該系統為唯一全程在嚴苛干擾下持續提供可靠導航解算的 APNT 設備。",
-    "relevance": "高度契合 GNSS-denied / Anti-spoofing 軍規導航實戰需求，展現多感測融合與抗欺騙 PNT 系統的國際部署加速。",
-    "badge": "24h 新增"
-  },
-  {
-    "id": "mnd-usmc-usv-1986m-preview-20261215",
-    "category": "UAV / Defense AI",
-    "title": "海軍陸戰隊啟動近 20 億元「水面無人載具」公開閱覽，涵蓋導控模組與機動指管車並明訂非紅供應鏈",
-    "source": "MND/DIO",
-    "date": "2026-12-15",
-    "url": "https://def.ltn.com.tw/article/breakingnews/5673446",
-    "summary": "繼國防部 14 日啟動 321.9 億元無人機招標後，海軍陸戰隊於 12 月 15 日至 21 日在政府電子採購網就「水面無人載具（USV）」採購案進行公開閱覽，預擬預算新台幣 19 億 8,619 萬餘元，籌購項目涵蓋水面無人載具、導控模組、拖船車架、機動指管車及中繼台等 5 項配套裝備（押標金 5,000 萬元、最有利標複數決標，預計 2027 年底前獲裝），要求廠商提出系統介面整合方案並全面落實「非紅供應鏈」。",
-    "relevance": "台灣 24h 內推進近 20 億元水面無人載具（USV）與機動指管／中繼鏈路整合籌購，完善海空無人不對稱作戰拼圖。",
-    "badge": "24h 新增"
-  },
-  {
-    "id": "mnd-dio-kosovo-eaglsx-cuas-20261215",
-    "category": "UAV / Defense AI",
-    "title": "國防部 DIO 彙報科索沃簽約採購 MSI「EAGLS X」反無人機系統，整合 AESA 雷達、EO/IR 與 AERIE 指管（科技新知）",
-    "source": "MND/DIO",
-    "date": "2026-12-15",
-    "url": "https://www.mnd.gov.tw/news/innovationnews/88475",
-    "summary": "國防部整評司國防創新處（DIO）於 12 月 15 日發布「科技新知」指出，科索沃國防部已與美國 MSI Defense Solutions 簽署 IDIQ 合約採購改良版「EAGLS X」反無人機（C-UAS）系統，整合載臺感測器、2.75 吋 APKWS II 導引火箭、30 公厘機砲與非動能攔截手段，並由最新「AERIE」指管系統統一導引接戰 9 至 600 公斤之 Group 1–3 無人機（前代原型已配屬 RPS-40 AESA 雷達與 EO/IR 部署至美軍中央司令部）。",
-    "relevance": "反映台灣國防創新處（DIO）持續追蹤整合主動相列雷達、EO/IR 感測融合與自動化 C2 指管的模組化 C-UAS 架構。",
-    "badge": "24h 新增"
-  },
-  {
-    "id": "dod-army-c5isr-aitr-centcom-20261208",
-    "category": "UAV / Defense AI",
-    "title": "美陸軍 DEVCOM C5ISR Center 於 CENTCOM 中東戰區實測「AiTR」邊緣 AI 目標辨識系統，反制低空小型無人機（7d 回補）",
-    "source": "DoD/CDAO",
-    "date": "2026-12-08",
-    "url": "https://breakingdefense.com/2026/12/army-tests-ai-targeting-system-to-down-drones-in-centcom/",
-    "summary": "據《Breaking Defense》報導，美國陸軍 DEVCOM C5ISR 中心於 2026 年將衍生自 ATLAS 計畫的「輔助目標辨識（AiTR）」原型部署至 CENTCOM 中東作戰部隊實測。該系統運行於「午餐盒」大小的戰術邊緣運算節點，在通訊遭電戰干擾中斷時仍可在本地即時分析既有 EO/IR 感測影像並標定低空小型廉價無人機；連線恢復時則經 TAK 與 NGC2 分享情資。工程師指出本土演習已證明防空射手長在無 AI 輔助下極難手動鎖定高速群飛小無人機，自動化邊緣辨識成為實戰關鍵。",
-    "relevance": "戰術邊緣 AI 目標辨識（Edge ISR / Counter-UAS）在通訊拒止與真實戰場感測環境下的實戰驗證案例。",
-    "badge": "7d 回補 / Breaking Defense"
-  },
-  {
-    "id": "mnd-dio-army-ruc60-autonomous-uh60-20261211",
-    "category": "UAV / Defense AI",
-    "title": "國防部 DIO 彙報美國陸軍 RUC-60 自主「黑鷹」完成首次完全無人飛行，驗證 80 公里外導控與自主避障降落（7d 回補）",
-    "source": "MND/DIO",
-    "date": "2026-12-11",
-    "url": "https://www.mnd.gov.tw/news/innovationnews/88470",
-    "summary": "國防部 DIO「科技新知」刊載，美國陸軍歷時 18 個月改裝之無人自主「黑鷹」UH-60L 原型機（RUC-60）於紅石兵工廠完成首次全程 2 小時完全無人飛行（無安全飛官且無須視距內遙控接手）。RUC-60 於 500 呎高度巡航並於 80 公里外接收臨時變更任務目標指令，隨即憑機載自主系統、飛控電腦與雷射／光學感測器自動重規劃航道避障，並在抵達時自主測繪地表石塊與車輛完成安全場域降落。",
-    "relevance": "驗證大型旋翼無人機於超視距指管下的機載感測避障、任務重規劃與未知場域自主降落能力。",
-    "badge": "7d 回補"
-  },
-  {
     "id": "anthropic-scaling-agents-evidence-20261215",
     "category": "AI Reliability / Eval",
     "title": "Anthropic Institute 發表《Evidence from scaling agents at Anthropic》：內部同時運行 4.3 萬代理，提出團隊擴展因子",
@@ -885,6 +819,72 @@
     "badge": "24h 新增"
   },
   {
+    "id": "anduril-f15ex-yfq44a-livefire-emerald-flag-20261214",
+    "category": "UAV / Defense AI",
+    "title": "美空軍 F-15EX 首度於 Emerald Flag 指揮 Anduril YFQ-44A 無人機實彈發射 AIM-120 擊中真實靶機，驗證 Shield AI Hivemind 自主作戰鏈",
+    "source": "Anduril",
+    "date": "2026-12-14",
+    "url": "https://defensescoop.com/2026/12/14/f-15-tasks-anduril-cca-drone-missile-live-fire-program-first/",
+    "summary": "DefenseScoop 與《Air & Space Forces Magazine》於 12 月 14 日披露，美國空軍參謀長 Ken Wilsbach 上將上週於佛州 Eglin 空軍基地 Emerald Flag 大型聯合演習期間，駕駛 F-15EX Eagle II 首度在實戰化演訓中「四分衛式」任務指揮一架 Anduril YFQ-44A Fury 協同作戰飛機（CCA），發射 AIM-120 先進中程空對空飛彈擊落真實靶機（此前 CCA 僅執行過數位模擬目標試射）。YFQ-44A 執行任務時搭載 Shield AI 的 Hivemind 自主軟體；同期空軍部長 Troy Meink 亦伴飛搭載 RTX 旗下 Collins Aerospace 自主軟體的 GA YFQ-42A Vengeance，驗證多廠商自主棧與有人機跨域指管協同。",
+    "relevance": "重大有人－無人協同（MUM-T）實彈里程碑：首次驗證戰機飛行員於實戰演訓中透過自主任務軟體（Hivemind）指揮 CCA 完成實彈接戰。",
+    "badge": "24h 新增 / DefenseScoop"
+  },
+  {
+    "id": "rtx-collins-maps-gen2-netherlands-20261214",
+    "category": "UAV / Defense AI",
+    "title": "RTX 旗下 Collins Aerospace 獲荷蘭國防部 830 萬美元 MAPS Gen II 軍售合約，成拒止環境保證 PNT 首個國際客戶",
+    "source": "RTX",
+    "date": "2026-12-14",
+    "url": "https://www.rtx.com/news/news-center/2026/12/14/the-netherlands-becomes-first-international-customer-for-collins-aerospaces-maps",
+    "summary": "RTX 旗下 Collins Aerospace 宣布荷蘭國防部透過 830 萬美元對外軍售（FMS）採購車載「保證定位、導航與授時系統（MAPS Gen II）」及 NavHub-101，成為美國陸軍 APNT 計畫紀錄系統首個國際客戶。MAPS Gen II 專為 GPS 遭強烈電戰干擾、欺騙（spoofing）或轉發（meaconing）之拒止環境設計；於挪威 Andøya 舉行的五天實戰測評「Jammertest 2026」中，該系統為唯一全程在嚴苛干擾下持續提供可靠導航解算的 APNT 設備。",
+    "relevance": "高度契合 GNSS-denied / Anti-spoofing 軍規導航實戰需求，展現多感測融合與抗欺騙 PNT 系統的國際部署加速。",
+    "badge": "24h 新增"
+  },
+  {
+    "id": "mnd-usmc-usv-1986m-preview-20261215",
+    "category": "UAV / Defense AI",
+    "title": "海軍陸戰隊啟動近 20 億元「水面無人載具」公開閱覽，涵蓋導控模組與機動指管車並明訂非紅供應鏈",
+    "source": "MND/DIO",
+    "date": "2026-12-15",
+    "url": "https://def.ltn.com.tw/article/breakingnews/5673446",
+    "summary": "繼國防部 14 日啟動 321.9 億元無人機招標後，海軍陸戰隊於 12 月 15 日至 21 日在政府電子採購網就「水面無人載具（USV）」採購案進行公開閱覽，預擬預算新台幣 19 億 8,619 萬餘元，籌購項目涵蓋水面無人載具、導控模組、拖船車架、機動指管車及中繼台等 5 項配套裝備（押標金 5,000 萬元、最有利標複數決標，預計 2027 年底前獲裝），要求廠商提出系統介面整合方案並全面落實「非紅供應鏈」。",
+    "relevance": "台灣 24h 內推進近 20 億元水面無人載具（USV）與機動指管／中繼鏈路整合籌購，完善海空無人不對稱作戰拼圖。",
+    "badge": "24h 新增"
+  },
+  {
+    "id": "mnd-dio-kosovo-eaglsx-cuas-20261215",
+    "category": "UAV / Defense AI",
+    "title": "國防部 DIO 彙報科索沃簽約採購 MSI「EAGLS X」反無人機系統，整合 AESA 雷達、EO/IR 與 AERIE 指管（科技新知）",
+    "source": "MND/DIO",
+    "date": "2026-12-15",
+    "url": "https://www.mnd.gov.tw/news/innovationnews/88475",
+    "summary": "國防部整評司國防創新處（DIO）於 12 月 15 日發布「科技新知」指出，科索沃國防部已與美國 MSI Defense Solutions 簽署 IDIQ 合約採購改良版「EAGLS X」反無人機（C-UAS）系統，整合載臺感測器、2.75 吋 APKWS II 導引火箭、30 公厘機砲與非動能攔截手段，並由最新「AERIE」指管系統統一導引接戰 9 至 600 公斤之 Group 1–3 無人機（前代原型已配屬 RPS-40 AESA 雷達與 EO/IR 部署至美軍中央司令部）。",
+    "relevance": "反映台灣國防創新處（DIO）持續追蹤整合主動相列雷達、EO/IR 感測融合與自動化 C2 指管的模組化 C-UAS 架構。",
+    "badge": "24h 新增"
+  },
+  {
+    "id": "dod-army-c5isr-aitr-centcom-20261208",
+    "category": "UAV / Defense AI",
+    "title": "美陸軍 DEVCOM C5ISR Center 於 CENTCOM 中東戰區實測「AiTR」邊緣 AI 目標辨識系統，反制低空小型無人機（7d 回補）",
+    "source": "DoD/CDAO",
+    "date": "2026-12-08",
+    "url": "https://breakingdefense.com/2026/12/army-tests-ai-targeting-system-to-down-drones-in-centcom/",
+    "summary": "據《Breaking Defense》報導，美國陸軍 DEVCOM C5ISR 中心於 2026 年將衍生自 ATLAS 計畫的「輔助目標辨識（AiTR）」原型部署至 CENTCOM 中東作戰部隊實測。該系統運行於「午餐盒」大小的戰術邊緣運算節點，在通訊遭電戰干擾中斷時仍可在本地即時分析既有 EO/IR 感測影像並標定低空小型廉價無人機；連線恢復時則經 TAK 與 NGC2 分享情資。工程師指出本土演習已證明防空射手長在無 AI 輔助下極難手動鎖定高速群飛小無人機，自動化邊緣辨識成為實戰關鍵。",
+    "relevance": "戰術邊緣 AI 目標辨識（Edge ISR / Counter-UAS）在通訊拒止與真實戰場感測環境下的實戰驗證案例。",
+    "badge": "7d 回補 / Breaking Defense"
+  },
+  {
+    "id": "mnd-dio-army-ruc60-autonomous-uh60-20261211",
+    "category": "UAV / Defense AI",
+    "title": "國防部 DIO 彙報美國陸軍 RUC-60 自主「黑鷹」完成首次完全無人飛行，驗證 80 公里外導控與自主避障降落（7d 回補）",
+    "source": "MND/DIO",
+    "date": "2026-12-11",
+    "url": "https://www.mnd.gov.tw/news/innovationnews/88470",
+    "summary": "國防部 DIO「科技新知」刊載，美國陸軍歷時 18 個月改裝之無人自主「黑鷹」UH-60L 原型機（RUC-60）於紅石兵工廠完成首次全程 2 小時完全無人飛行（無安全飛官且無須視距內遙控接手）。RUC-60 於 500 呎高度巡航並於 80 公里外接收臨時變更任務目標指令，隨即憑機載自主系統、飛控電腦與雷射／光學感測器自動重規劃航道避障，並在抵達時自主測繪地表石塊與車輛完成安全場域降落。",
+    "relevance": "驗證大型旋翼無人機於超視距指管下的機載感測避障、任務重規劃與未知場域自主降落能力。",
+    "badge": "7d 回補"
+  },
+  {
     "id": "diu-gambit-deadline-1215",
     "category": "即將截止提醒",
     "title": "今日 12/15 截止 (23:59:59 EST)：DIU「Gambit」戰術邊緣資源最佳化運算與多域感測／SI-ML 編排層徵案 (PROJ00667)",
@@ -1133,7 +1133,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.palantir.com/newsroom/ + /sitemap.xml + /docs/foundry/announcements/2026-12/ + search_web",
@@ -1165,7 +1165,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://news.lockheedmartin.com/ + search_web",
@@ -1173,7 +1173,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_results",
     "window": "24h+7d",
     "query": "https://www.rtx.com/news + https://www.rtx.com/news/news-center/2026/12/14/... + search_web",
@@ -1439,7 +1439,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (22)", "success_empty (10)", "failed (8)"];
     const COVERAGE_CHART_DATA = [22, 10, 8];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261215";
     const CURRENT_RUN_DATE = "2026-12-15";

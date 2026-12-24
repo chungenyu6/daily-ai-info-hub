@@ -98,10 +98,10 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
-            <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
+            <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
+            <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -525,28 +525,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "statementdog-dram",
-    "category": "產業財務",
-    "title": "財報狗產業解析：2027 年 DRAM 仍供不應求，2028 年供給風險上升",
-    "source": "Gmail · 財報狗",
-    "date": "2026-11-30",
-    "url": "https://statementdog.com/industry_reports/56",
-    "summary": "美對中新一輪管制對 2027 年 DRAM 需求削減小於 (-1.7)%，HBM 持續支撐合約價；2028 年美國資料中心建置延遲風險增加使供需趨於平衡，長鑫存儲加速 SAQP 與 4F² 但低良率限縮供給釋放。",
-    "relevance": "追蹤 AI 算力硬體與高頻寬記憶體（HBM/DRAM）2027–2028 年供需拐點。",
-    "badge": "產業解析"
-  },
-  {
-    "id": "latent-space-canva",
-    "category": "企業與產品",
-    "title": "Latent Space 專訪 Canva AI 主管：Craft / Brush 雙模型、Evals 閉迴路與 MCP",
-    "source": "Gmail · Latent Space",
-    "date": "2026-11-30",
-    "url": "https://lspace.beehiiv.com/p/canva",
-    "summary": "Canva 推出從頭訓練的 Craft（先建 3D scene graph 佈局再擴散生圖，搭配 9 項設計 rubric 反饋訓練，成本 $0.03/張）與基於開源權重的視覺推理模型 Brush，並透過 MCP 與 API 開放完整設計與影片生成能力。",
-    "relevance": "展示「Eval 驅動訓練（Evals-as-Training-Loop）」與 SaaS MCP 化的產業工程範式。",
-    "badge": "MCP / Evals"
-  },
-  {
     "id": "msr-unlearning",
     "category": "AI Reliability / Eval",
     "title": "Microsoft Research 壓力測試機器遺忘：乾淨測試過關但對抗提示仍洩漏 72.8%–84.3%",
@@ -591,6 +569,17 @@
     "badge": "Agent Harness"
   },
   {
+    "id": "latent-space-canva",
+    "category": "企業與產品",
+    "title": "Latent Space 專訪 Canva AI 主管：Craft / Brush 雙模型、Evals 閉迴路與 MCP",
+    "source": "Gmail · Latent Space",
+    "date": "2026-11-30",
+    "url": "https://lspace.beehiiv.com/p/canva",
+    "summary": "Canva 推出從頭訓練的 Craft（先建 3D scene graph 佈局再擴散生圖，搭配 9 項設計 rubric 反饋訓練，成本 $0.03/張）與基於開源權重的視覺推理模型 Brush，並透過 MCP 與 API 開放完整設計與影片生成能力。",
+    "relevance": "展示「Eval 驅動訓練（Evals-as-Training-Loop）」與 SaaS MCP 化的產業工程範式。",
+    "badge": "MCP / Evals"
+  },
+  {
     "id": "aws-s3-default",
     "category": "Cloud / 基礎設施",
     "title": "Amazon S3 正式支援將 S3 Intelligent-Tiering 設為儲存桶預設儲存類別",
@@ -600,6 +589,17 @@
     "summary": "企業與研究團隊可直接將 Intelligent-Tiering 設為預設類別，免額外檢索費用即自動依存取頻率分層壓低儲存成本。",
     "relevance": "降低大規模遙感影像、訓練語料與模擬日誌的雲端儲存開銷。",
     "badge": "AWS Update"
+  },
+  {
+    "id": "statementdog-dram",
+    "category": "產業財務",
+    "title": "財報狗產業解析：2027 年 DRAM 仍供不應求，2028 年供給風險上升",
+    "source": "Gmail · 財報狗",
+    "date": "2026-11-30",
+    "url": "https://statementdog.com/industry_reports/56",
+    "summary": "美對中新一輪管制對 2027 年 DRAM 需求削減小於 (-1.7)%，HBM 持續支撐合約價；2028 年美國資料中心建置延遲風險增加使供需趨於平衡，長鑫存儲加速 SAQP 與 4F² 但低良率限縮供給釋放。",
+    "relevance": "追蹤 AI 算力硬體與高頻寬記憶體（HBM/DRAM）2027–2028 年供需拐點。",
+    "badge": "產業解析"
   },
   {
     "id": "diu-swap-deadline",
@@ -810,7 +810,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "site:palantir.com November 2026 news OR press release",
@@ -842,7 +842,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "site:lockheedmartin.com November 2026 AI OR autonomous OR UAV",
@@ -850,7 +850,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "site:rtx.com November 2026 AI OR autonomous OR defense",
@@ -1084,7 +1084,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (15)", "success_empty (21)", "failed (0)"];
     const COVERAGE_CHART_DATA = [15, 21, 0];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_1130";
     const CURRENT_RUN_DATE = "2026-11-30";

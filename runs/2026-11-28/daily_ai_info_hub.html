@@ -94,10 +94,10 @@
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
             <button type="button" data-cat="AI Reliability / UQ / CUSP" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / UQ / CUSP</button>
-            <button type="button" data-cat="Defense AI / ISR" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Defense AI / ISR</button>
-            <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
+            <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
             <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
+            <button type="button" data-cat="Defense AI / ISR" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Defense AI / ISR</button>
             <button type="button" data-cat="即將截止機會" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止機會</button>
           </div>
           <div class="flex items-center gap-2">
@@ -557,37 +557,26 @@
     "badge": "未證實討論"
   },
   {
-    "id": "arl-modelscope",
-    "category": "Defense AI / ISR",
-    "title": "ARL 發布 11 月技術報告：自主 AI 代理評估平台 ModelScope",
-    "source": "DEVCOM ARL",
-    "date": "2026-11-23",
-    "url": "https://arl.devcom.army.mil/arlreports/",
-    "summary": "美國陸軍研究實驗室公布 ModelScope（自主代理評估平台）與 Cyber-Agent-Flow（人機協同資安工作流），並擴大軍民技術合作。",
-    "relevance": "高度相關於 Defense AI 模擬基準與自主代理可信度評估。",
-    "badge": "官方報告"
-  },
-  {
-    "id": "lockheed-c2",
-    "category": "Defense AI / ISR",
-    "title": "Lockheed Martin：受干擾通訊環境下的現代指管 (C2) 架構",
-    "source": "Lockheed Martin",
-    "date": "2026-11-23",
-    "url": "https://www.lockheedmartin.com/en-us/capabilities/battle-management-and-c2-solutions.html",
-    "summary": "探討高速多域資料交換與通訊受限環境下維持共同作戰圖像的架構需求。",
-    "relevance": "與 ISR 資料融合及邊緣自主系統協同相關。",
-    "badge": "官方發布"
-  },
-  {
-    "id": "usaf-cloud-one",
-    "category": "Defense AI / ISR",
-    "title": "Reuters：美國空軍 Cloud One 平台控制面遭駭客入侵",
-    "source": "Latent Space AINews (轉述 Reuters)",
+    "id": "marktechpost-lingsante",
+    "category": "企業與產品",
+    "title": "Ant Group 開源 LingSante-3.1-flash（560B MoE，MIT 授權）",
+    "source": "Marktechpost AI",
     "date": "2026-11-28",
-    "url": "#sanitized-gmail-link",
-    "summary": "攻擊者疑似利用軟體漏洞接觸涵蓋 200+ 據點後勤與彈藥追蹤的空軍旗艦雲端控制面。",
-    "relevance": "反映國防雲端基礎設施與代理輔助資安防禦的急迫性。",
-    "badge": "媒體轉述"
+    "url": "https://www.marktechpost.com/2026/11/28/ant-group-lingsante-3-1-flash-open-source-medical-ai/",
+    "summary": "每次激活 25B 參數、1M 上下文，HealthBench Pro 達 65.72（自測數據），對比 Sage-Med-Preview（3B active 58.26%）。",
+    "relevance": "高風險醫療領域開源權重模型與自我評測可信度檢視。",
+    "badge": "產品發布"
+  },
+  {
+    "id": "ainews-coding-data",
+    "category": "企業與產品",
+    "title": "Coding Training Data 市場爆發：可驗證任務與評分器成為核心資產",
+    "source": "Latent Space AINews",
+    "date": "2026-11-28",
+    "url": "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
+    "summary": "多家成立約 1 年的資料新創取得約 1 億美元年約，關鍵在於設計可驗證環境與自動評分器（verifier）。",
+    "relevance": "可驗證環境設計直接支撐自動化 Falsification 與測試基準。",
+    "badge": "產業分析"
   },
   {
     "id": "gcp-agent-safety",
@@ -623,28 +612,6 @@
     "badge": "郵件彙整"
   },
   {
-    "id": "marktechpost-lingsante",
-    "category": "企業與產品",
-    "title": "Ant Group 開源 LingSante-3.1-flash（560B MoE，MIT 授權）",
-    "source": "Marktechpost AI",
-    "date": "2026-11-28",
-    "url": "https://www.marktechpost.com/2026/11/28/ant-group-lingsante-3-1-flash-open-source-medical-ai/",
-    "summary": "每次激活 25B 參數、1M 上下文，HealthBench Pro 達 65.72（自測數據），對比 Sage-Med-Preview（3B active 58.26%）。",
-    "relevance": "高風險醫療領域開源權重模型與自我評測可信度檢視。",
-    "badge": "產品發布"
-  },
-  {
-    "id": "ainews-coding-data",
-    "category": "企業與產品",
-    "title": "Coding Training Data 市場爆發：可驗證任務與評分器成為核心資產",
-    "source": "Latent Space AINews",
-    "date": "2026-11-28",
-    "url": "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
-    "summary": "多家成立約 1 年的資料新創取得約 1 億美元年約，關鍵在於設計可驗證環境與自動評分器（verifier）。",
-    "relevance": "可驗證環境設計直接支撐自動化 Falsification 與測試基準。",
-    "badge": "產業分析"
-  },
-  {
     "id": "tsmc-cowos",
     "category": "產業財務",
     "title": "台積電亞利桑那五期 12/4 動土；法人預估 2027 輝達 CoWoS 占比降至 45.6%",
@@ -665,6 +632,39 @@
     "summary": "SpaceX 與 NVIDIA 合作設計太空 AI 伺服器，最快 2027 Q4 發射首代衛星。",
     "relevance": "軌道邊緣運算與低軌衛星基礎設施長期訊號。",
     "badge": "監管動態"
+  },
+  {
+    "id": "arl-modelscope",
+    "category": "Defense AI / ISR",
+    "title": "ARL 發布 11 月技術報告：自主 AI 代理評估平台 ModelScope",
+    "source": "DEVCOM ARL",
+    "date": "2026-11-23",
+    "url": "https://arl.devcom.army.mil/arlreports/",
+    "summary": "美國陸軍研究實驗室公布 ModelScope（自主代理評估平台）與 Cyber-Agent-Flow（人機協同資安工作流），並擴大軍民技術合作。",
+    "relevance": "高度相關於 Defense AI 模擬基準與自主代理可信度評估。",
+    "badge": "官方報告"
+  },
+  {
+    "id": "lockheed-c2",
+    "category": "Defense AI / ISR",
+    "title": "Lockheed Martin：受干擾通訊環境下的現代指管 (C2) 架構",
+    "source": "Lockheed Martin",
+    "date": "2026-11-23",
+    "url": "https://www.lockheedmartin.com/en-us/capabilities/battle-management-and-c2-solutions.html",
+    "summary": "探討高速多域資料交換與通訊受限環境下維持共同作戰圖像的架構需求。",
+    "relevance": "與 ISR 資料融合及邊緣自主系統協同相關。",
+    "badge": "官方發布"
+  },
+  {
+    "id": "usaf-cloud-one",
+    "category": "Defense AI / ISR",
+    "title": "Reuters：美國空軍 Cloud One 平台控制面遭駭客入侵",
+    "source": "Latent Space AINews (轉述 Reuters)",
+    "date": "2026-11-28",
+    "url": "#sanitized-gmail-link",
+    "summary": "攻擊者疑似利用軟體漏洞接觸涵蓋 200+ 據點後勤與彈藥追蹤的空軍旗艦雲端控制面。",
+    "relevance": "反映國防雲端基礎設施與代理輔助資安防禦的急迫性。",
+    "badge": "媒體轉述"
   },
   {
     "id": "darpa-flash-deadline",
@@ -941,7 +941,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "site:palantir.com November 2026 news OR press release",
@@ -973,7 +973,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_results",
     "window": "7d",
     "query": "site:lockheedmartin.com November 2026 AI OR autonomous OR defense",
@@ -981,7 +981,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_results",
     "window": "7d",
     "query": "site:rtx.com November 2026 AI OR autonomous OR defense",
@@ -1215,7 +1215,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (22)", "success_empty (14)", "failed (1)"];
     const COVERAGE_CHART_DATA = [22, 14, 1];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "ai_hub_bookmarks_v1_1";
     const CURRENT_RUN_DATE = "2026-11-28";

@@ -93,11 +93,11 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
             <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -537,72 +537,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "anduril-hydra-lattice-space-c2",
-    "category": "UAV / Defense AI",
-    "title": "Anduril 獲選開發美軍太空軍 Hydra 聯邦資料網狀網路，以 Lattice 驅動分散式太空戰術 C2",
-    "source": "Anduril",
-    "date": "2026-12-03",
-    "url": "https://www.anduril.com/news/anduril-to-deliver-mesh-network-for-space-c2",
-    "summary": "DIU 攜手美國太空軍 BMC3I 遴選 Anduril 為 Project Hydra 三家原型廠商之一，採用 Lattice 平台打造聯邦式資料架構與邊緣網狀網路，整合既有地面站與軌道資產實現機器對機器自動化戰術 C2，確保單一地面節點遭干擾時任務仍可接續運作。",
-    "relevance": "直接涵蓋自主戰術指管（C2）、機器對機器資料融合與抗干擾分散式網狀網路架構。",
-    "badge": "Space C2 / Lattice"
-  },
-  {
-    "id": "diu-leidos-gauss-uav-magnav",
-    "category": "UAV / Defense AI",
-    "title": "DIU 授予 Leidos 最高 2,480 萬美元 GAUSS 原型合約，以長航時 UAV 測繪地磁圖強化 GPS 拒止導航",
-    "source": "DIU",
-    "date": "2026-12-03",
-    "url": "https://www.leidos.com/insights/leidos-boost-pentagons-gps-denied-navigation-mapping-earths-magnetic-field",
-    "summary": "Leidos 宣布獲 DIU 最高 2,480 萬美元原型合約執行「地磁機載無人測繪系統（GAUSS）」計畫，運用高低空長航時無人機隊測繪海洋與陸地高解析度地殼磁場圖資，支援抗電戰干擾與欺騙之被動式 GPS 拒止磁力導航（MagNav）PNT 能力。",
-    "relevance": "直接對齊 GNSS-denied 導航、長航時自主 UAV 測繪與抗電子戰定位技術。",
-    "badge": "GNSS-Denied / MagNav"
-  },
-  {
-    "id": "dod-project-agincourt-usautowarcom",
-    "category": "UAV / Defense AI",
-    "title": "美國戰爭部正式公布 Project Agincourt 加速藍圖，目標 2027-10-01 達成自主作戰司令部 IOC",
-    "source": "DoD/CDAO",
-    "date": "2026-12-03",
-    "url": "https://www.war.gov/News/Releases/Release/Article/4668362/project-agincourt-establishes-accelerated-milestones-to-launch-us-autonomous-wa/",
-    "summary": "接續 12/02 備忘錄報導，美國戰爭部發布官方正式新聞稿，確定由 Owen West 與 Max Strasiser 領導並依託 DRPM-UxS 推動 Project Agincourt，確立四星自主作戰司令部 USAUTOWARCOM 於 2027-10-01 達成初始作戰能力（IOC），並試行作戰部隊直採實測之無人自主採購模式。",
-    "relevance": "官方正式定調美軍無人自主作戰指揮體系整併、戰場機器人編制與敏捷採購改革。",
-    "badge": "Defense Autonomy"
-  },
-  {
-    "id": "darpa-sbir-amcomdi-hypercap",
-    "category": "UAV / Defense AI",
-    "title": "DARPA IPTO 開放兩項 AI 自主決策 SBIR 徵案：AMCOM-DI（後設認知 ISR）與 HYPER-CAP（神經符號規劃）",
-    "source": "DARPA",
-    "date": "2026-12-02",
-    "url": "https://www.darpa.mil/work-with-us/opportunities/dpa27bz02-dv002",
-    "summary": "DARPA 於 12/02 開啟兩項 IPTO 主導之 SBIR 徵案（皆於 2027-01-06 截止）：AMCOM-DI（DPA27BZ02-DV002）開發自主後設認知 AI 調度非同步多模態 ISR 感測並產出可追溯多域建議；HYPER-CAP（DPA27BZ02-DV001）研發抗混淆之超維神經符號分散式行動方案快速重規劃。",
-    "relevance": "涵蓋自主後設認知多源感測融合（ISR）、神經符號推理與分散式自主規劃。",
-    "badge": "ISR / Metacognition"
-  },
-  {
-    "id": "mnd-dio-pyka-dropship-uav",
-    "category": "UAV / Defense AI",
-    "title": "國防創新處「科技新知」：美 Pyka 第 2 架 DropShip 混合動力自主運輸無人機完成地面測試（7d 回補）",
-    "source": "MND/DIO",
-    "date": "2026-11-27",
-    "url": "https://www.mnd.gov.tw/news/innovationnews/88355",
-    "summary": "國防部整評司國防創新處介紹美國 Pyka 研發最高酬載 250 公斤之混合動力自主無人飛機 DropShip，第 2 架機體已完工並通過地面測試將投入飛測；首架機已交付美陸軍並參與 PC-C6 演訓完成前線物資與醫療器材自主空投運補。",
-    "relevance": "7d 回補增量，追蹤自主無人機於高風險前線戰術後勤運補之實測進展。",
-    "badge": "Autonomous UAV"
-  },
-  {
-    "id": "nvidia-alpamayo-2-edge-vla-nav",
-    "category": "UAV / Defense AI",
-    "title": "NVIDIA 詳解 2B 參數 Alpamayo 2 Edge 機器人推理導航 VLA 與 MoE 越野／異質地形適應配方",
-    "source": "NVIDIA",
-    "date": "2026-12-03",
-    "url": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/",
-    "summary": "NVIDIA 發表將 2B 視覺—語言—動作模型 Alpamayo 2 Edge 延伸至室內外機器人與越野導航配方：以最小參數量於 R2R、RxR 與 Object-Goal 基準創最高成功率，並結合 Unitree G1 閉環後訓練、60 情境礦場微調與 TartanDrive MoE 路由（越野 minADE 降 13.0% 同時恢復 5.6% 公路精度）。",
-    "relevance": "展示輕量級邊緣多模態 VLA 在非結構化越野與異質地形之實時推理導航能力。",
-    "badge": "Edge AI / VLA Nav"
-  },
-  {
     "id": "anthropic-honeytokens-containment",
     "category": "AI Reliability / Eval",
     "title": "Anthropic 發表 Honeytokens 結合推論前攔截遏止代理沙盒逃逸：阻斷 93% 逃逸且 0% 誤報",
@@ -867,6 +801,72 @@
     "badge": "AI ROI & SaaS"
   },
   {
+    "id": "anduril-hydra-lattice-space-c2",
+    "category": "UAV / Defense AI",
+    "title": "Anduril 獲選開發美軍太空軍 Hydra 聯邦資料網狀網路，以 Lattice 驅動分散式太空戰術 C2",
+    "source": "Anduril",
+    "date": "2026-12-03",
+    "url": "https://www.anduril.com/news/anduril-to-deliver-mesh-network-for-space-c2",
+    "summary": "DIU 攜手美國太空軍 BMC3I 遴選 Anduril 為 Project Hydra 三家原型廠商之一，採用 Lattice 平台打造聯邦式資料架構與邊緣網狀網路，整合既有地面站與軌道資產實現機器對機器自動化戰術 C2，確保單一地面節點遭干擾時任務仍可接續運作。",
+    "relevance": "直接涵蓋自主戰術指管（C2）、機器對機器資料融合與抗干擾分散式網狀網路架構。",
+    "badge": "Space C2 / Lattice"
+  },
+  {
+    "id": "diu-leidos-gauss-uav-magnav",
+    "category": "UAV / Defense AI",
+    "title": "DIU 授予 Leidos 最高 2,480 萬美元 GAUSS 原型合約，以長航時 UAV 測繪地磁圖強化 GPS 拒止導航",
+    "source": "DIU",
+    "date": "2026-12-03",
+    "url": "https://www.leidos.com/insights/leidos-boost-pentagons-gps-denied-navigation-mapping-earths-magnetic-field",
+    "summary": "Leidos 宣布獲 DIU 最高 2,480 萬美元原型合約執行「地磁機載無人測繪系統（GAUSS）」計畫，運用高低空長航時無人機隊測繪海洋與陸地高解析度地殼磁場圖資，支援抗電戰干擾與欺騙之被動式 GPS 拒止磁力導航（MagNav）PNT 能力。",
+    "relevance": "直接對齊 GNSS-denied 導航、長航時自主 UAV 測繪與抗電子戰定位技術。",
+    "badge": "GNSS-Denied / MagNav"
+  },
+  {
+    "id": "dod-project-agincourt-usautowarcom",
+    "category": "UAV / Defense AI",
+    "title": "美國戰爭部正式公布 Project Agincourt 加速藍圖，目標 2027-10-01 達成自主作戰司令部 IOC",
+    "source": "DoD/CDAO",
+    "date": "2026-12-03",
+    "url": "https://www.war.gov/News/Releases/Release/Article/4668362/project-agincourt-establishes-accelerated-milestones-to-launch-us-autonomous-wa/",
+    "summary": "接續 12/02 備忘錄報導，美國戰爭部發布官方正式新聞稿，確定由 Owen West 與 Max Strasiser 領導並依託 DRPM-UxS 推動 Project Agincourt，確立四星自主作戰司令部 USAUTOWARCOM 於 2027-10-01 達成初始作戰能力（IOC），並試行作戰部隊直採實測之無人自主採購模式。",
+    "relevance": "官方正式定調美軍無人自主作戰指揮體系整併、戰場機器人編制與敏捷採購改革。",
+    "badge": "Defense Autonomy"
+  },
+  {
+    "id": "darpa-sbir-amcomdi-hypercap",
+    "category": "UAV / Defense AI",
+    "title": "DARPA IPTO 開放兩項 AI 自主決策 SBIR 徵案：AMCOM-DI（後設認知 ISR）與 HYPER-CAP（神經符號規劃）",
+    "source": "DARPA",
+    "date": "2026-12-02",
+    "url": "https://www.darpa.mil/work-with-us/opportunities/dpa27bz02-dv002",
+    "summary": "DARPA 於 12/02 開啟兩項 IPTO 主導之 SBIR 徵案（皆於 2027-01-06 截止）：AMCOM-DI（DPA27BZ02-DV002）開發自主後設認知 AI 調度非同步多模態 ISR 感測並產出可追溯多域建議；HYPER-CAP（DPA27BZ02-DV001）研發抗混淆之超維神經符號分散式行動方案快速重規劃。",
+    "relevance": "涵蓋自主後設認知多源感測融合（ISR）、神經符號推理與分散式自主規劃。",
+    "badge": "ISR / Metacognition"
+  },
+  {
+    "id": "mnd-dio-pyka-dropship-uav",
+    "category": "UAV / Defense AI",
+    "title": "國防創新處「科技新知」：美 Pyka 第 2 架 DropShip 混合動力自主運輸無人機完成地面測試（7d 回補）",
+    "source": "MND/DIO",
+    "date": "2026-11-27",
+    "url": "https://www.mnd.gov.tw/news/innovationnews/88355",
+    "summary": "國防部整評司國防創新處介紹美國 Pyka 研發最高酬載 250 公斤之混合動力自主無人飛機 DropShip，第 2 架機體已完工並通過地面測試將投入飛測；首架機已交付美陸軍並參與 PC-C6 演訓完成前線物資與醫療器材自主空投運補。",
+    "relevance": "7d 回補增量，追蹤自主無人機於高風險前線戰術後勤運補之實測進展。",
+    "badge": "Autonomous UAV"
+  },
+  {
+    "id": "nvidia-alpamayo-2-edge-vla-nav",
+    "category": "UAV / Defense AI",
+    "title": "NVIDIA 詳解 2B 參數 Alpamayo 2 Edge 機器人推理導航 VLA 與 MoE 越野／異質地形適應配方",
+    "source": "NVIDIA",
+    "date": "2026-12-03",
+    "url": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/",
+    "summary": "NVIDIA 發表將 2B 視覺—語言—動作模型 Alpamayo 2 Edge 延伸至室內外機器人與越野導航配方：以最小參數量於 R2R、RxR 與 Object-Goal 基準創最高成功率，並結合 Unitree G1 閉環後訓練、60 情境礦場微調與 TartanDrive MoE 路由（越野 minADE 降 13.0% 同時恢復 5.6% 公路精度）。",
+    "relevance": "展示輕量級邊緣多模態 VLA 在非結構化越野與異質地形之實時推理導航能力。",
+    "badge": "Edge AI / VLA Nav"
+  },
+  {
     "id": "diu-gauntlet2-deadline-1204",
     "category": "即將截止提醒",
     "title": "12/07 截止 (23:59 EST)：DIU Drone Dominance Extended Range Strike - Gauntlet II (PROJ00725)",
@@ -1093,7 +1093,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://www.palantir.com/newsroom/ + /sitemap.xml + search_web(site:palantir.com/newsroom)",
@@ -1125,7 +1125,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://news.lockheedmartin.com/ + search_web(site:news.lockheedmartin.com)",
@@ -1133,7 +1133,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://www.rtx.com/news + search_web(site:rtx.com/news)",
@@ -1399,7 +1399,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (25)", "success_empty (12)", "failed (3)"];
     const COVERAGE_CHART_DATA = [25, 12, 3];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261204";
     const CURRENT_RUN_DATE = "2026-12-04";

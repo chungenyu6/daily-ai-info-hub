@@ -93,11 +93,11 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
             <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -546,28 +546,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "darpa-constellation-uscybercom-agentic-c2",
-    "category": "UAV / Defense AI",
-    "title": "DARPA Constellation 網路任務規劃平台正式移交美軍網路司令部（USCYBERCOM），導入代理式規劃與戰損評估",
-    "source": "DARPA",
-    "date": "2026-12-04",
-    "url": "https://www.darpa.mil/news/2026/ipto",
-    "summary": "DARPA IPTO 宣布在 Constellation 計畫下研發的整合式網路任務規劃平台，已正式移交美國網路司令部（USCYBERCOM）列為正式建案（Program of Record）並投入實戰使用。該平台與聯合指管（C2）架構介接，可辨識敵方脆弱攻擊面並生成作戰擊殺鏈，目前正整合代理式（agentic）能力以精簡任務規劃與執行後戰損評估分析。",
-    "relevance": "直接涉及國防聯合指管（C2）系統與代理式 AI 在任務規劃及自動化戰損評估的實戰化落地。",
-    "badge": "Agentic C2 / Cyber"
-  },
-  {
-    "id": "nvidia-aerial-sense-isac-backfill",
-    "category": "UAV / Defense AI",
-    "title": "NVIDIA Aerial Sense 開放 AI-RAN 通感一體平台：NeuralMTI 偵測準確率升 41.2%、支援 RF 與 EO/IR 融合（7d 回補）",
-    "source": "NVIDIA",
-    "date": "2026-12-01",
-    "url": "https://developer.nvidia.com/blog/nvidia-aerial-sense-unlocking-high-fidelity-sensing-in-cellular-networks/",
-    "summary": "NVIDIA 發表開放可程式化通感一體（ISAC）平台 Aerial Sense，打通 UE/DU/RU 無線電資料並於 Holoscan 融合射頻（RF）與相機／EO/IR 影像。GH200 加速 Range-Doppler 處理僅需 1.6 ms（較 CPU 快 17×），Aerial ISAC SDK 1.1 內建 NeuralMTI 使目標偵測準確率升 41.2%、誤報降 60.7% 且雜波功率降 85 倍。",
-    "relevance": "直接對齊 RF＋EO/IR 多感測器融合與蜂巢網路目標偵測追蹤（ISAC），支援無人系統環境感知。",
-    "badge": "ISAC / Multimodal Sensing"
-  },
-  {
     "id": "openai-gpt62-astra-sol-safety-monitoring",
     "category": "AI Reliability / Eval",
     "title": "OpenAI 發表 GPT-6.2 Astra 與 Sol：取消 6.1 後導入雙階段內隱激活監控分類器與「隱藏思維鏈」防蒸餾",
@@ -898,6 +876,28 @@
     "badge": "AI Policy & Gov"
   },
   {
+    "id": "darpa-constellation-uscybercom-agentic-c2",
+    "category": "UAV / Defense AI",
+    "title": "DARPA Constellation 網路任務規劃平台正式移交美軍網路司令部（USCYBERCOM），導入代理式規劃與戰損評估",
+    "source": "DARPA",
+    "date": "2026-12-04",
+    "url": "https://www.darpa.mil/news/2026/ipto",
+    "summary": "DARPA IPTO 宣布在 Constellation 計畫下研發的整合式網路任務規劃平台，已正式移交美國網路司令部（USCYBERCOM）列為正式建案（Program of Record）並投入實戰使用。該平台與聯合指管（C2）架構介接，可辨識敵方脆弱攻擊面並生成作戰擊殺鏈，目前正整合代理式（agentic）能力以精簡任務規劃與執行後戰損評估分析。",
+    "relevance": "直接涉及國防聯合指管（C2）系統與代理式 AI 在任務規劃及自動化戰損評估的實戰化落地。",
+    "badge": "Agentic C2 / Cyber"
+  },
+  {
+    "id": "nvidia-aerial-sense-isac-backfill",
+    "category": "UAV / Defense AI",
+    "title": "NVIDIA Aerial Sense 開放 AI-RAN 通感一體平台：NeuralMTI 偵測準確率升 41.2%、支援 RF 與 EO/IR 融合（7d 回補）",
+    "source": "NVIDIA",
+    "date": "2026-12-01",
+    "url": "https://developer.nvidia.com/blog/nvidia-aerial-sense-unlocking-high-fidelity-sensing-in-cellular-networks/",
+    "summary": "NVIDIA 發表開放可程式化通感一體（ISAC）平台 Aerial Sense，打通 UE/DU/RU 無線電資料並於 Holoscan 融合射頻（RF）與相機／EO/IR 影像。GH200 加速 Range-Doppler 處理僅需 1.6 ms（較 CPU 快 17×），Aerial ISAC SDK 1.1 內建 NeuralMTI 使目標偵測準確率升 41.2%、誤報降 60.7% 且雜波功率降 85 倍。",
+    "relevance": "直接對齊 RF＋EO/IR 多感測器融合與蜂巢網路目標偵測追蹤（ISAC），支援無人系統環境感知。",
+    "badge": "ISAC / Multimodal Sensing"
+  },
+  {
     "id": "diu-gauntlet2-deadline-1205",
     "category": "即將截止提醒",
     "title": "12/07 截止 (23:59 EST)：DIU Drone Dominance Extended Range Strike - Gauntlet II (PROJ00725)",
@@ -1132,7 +1132,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://www.palantir.com/newsroom/ + /sitemap.xml + search_web(site:palantir.com/newsroom)",
@@ -1164,7 +1164,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://news.lockheedmartin.com/",
@@ -1172,7 +1172,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://www.rtx.com/news + search_web(site:rtx.com/news)",
@@ -1438,7 +1438,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (22)", "success_empty (15)", "failed (3)"];
     const COVERAGE_CHART_DATA = [22, 15, 3];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261205";
     const CURRENT_RUN_DATE = "2026-12-05";

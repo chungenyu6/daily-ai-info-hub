@@ -93,10 +93,10 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -544,28 +544,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "avinc-locust-x3-20261207",
-    "category": "UAV / Defense AI",
-    "title": "AeroVironment 獲美空軍 1,293 萬美元合約交付具 AI 偵測追蹤之 LOCUST X3 雷射反無人機系統",
-    "source": "AeroVironment",
-    "date": "2026-12-07",
-    "url": "https://www.avinc.com/2026/12/07/av-receives-nearly-13-million-u-s-air-force-award-for-laser-weapon-system/",
-    "summary": "AeroVironment 於 12 月 7 日宣布獲得美國空軍第 704 測試大隊（隸屬 Arnold 工程發展綜合體與 Directed Energy Combined Test Force）價值 1,293 萬美元合約，交付一套第三代 LOCUST X3 高能雷射武器系統供定向能測試評估、操作員訓練與戰術戰法開發。該系統採用模組化架構並整合 AI 輔助目標偵測與追蹤（AI-enabled detection and tracking）能力，支援固定與機動部署並延續其於白沙飛彈靶場之反無人機（C-UAS）測試實績。",
-    "relevance": "直接對應反無人機 AI（counter-UAS AI）偵測追蹤、定向能測試評估與戰術邊緣整合應用。",
-    "badge": "Counter-UAS AI"
-  },
-  {
-    "id": "darpa-scope-sttr-20261202",
-    "category": "UAV / Defense AI",
-    "title": "DARPA 開放 STTR 徵案「SCOPE」：研發抗降級干擾網路下之 ML 驅動 C2 語義通訊技術（7d 回補）",
-    "source": "DARPA",
-    "date": "2026-12-02",
-    "url": "https://www.darpa.mil/work-with-us/opportunities/dpa27tz03-dv001",
-    "summary": "DARPA 資訊處理技術辦公室（IPTO）透過小企業技術轉移計畫（STTR）發布 DPA27TZ03-DV001「SCOPE（Semantic Communications for Operationally Prioritized Edge Intelligence）」徵案（12 月 2 日公開，2027 年 2 月 3 日截止）。該案徵求具備情境感知的語義通訊（semantic communications）技術，以取代高頻寬原始資料傳輸，讓機器學習驅動之指管（ML-driven C2）系統在降級、間歇、頻寬受限與強電磁對抗網路（DDIL）中維持關鍵資訊交換與韌性運作。",
-    "relevance": "高度契合 C2 AI 與戰術邊緣 AI（Edge AI）在 DDIL 拒止／干擾通訊環境下的抗毀性與多節點協同。",
-    "badge": "C2 AI / DDIL"
-  },
-  {
     "id": "microsoft-ai-safety-legislation-20261208",
     "category": "AI Reliability / Eval",
     "title": "Microsoft 總裁 Brad Smith 發表白皮書呼籲 2027 上半年通過聯邦 AI 安全法案：提五大監管行動與雲端 KYC",
@@ -729,6 +707,28 @@
     "summary": "AWS 於 12 月 7 日同日更新兩項 Bedrock 代理工程能力：其一發表結合 Bedrock AgentCore 與 Amazon ElastiCache 的多層快取架構，將含圖表之 200 頁長技術文件一次解析並分層快取，消除對話代理追問時每輪 5–12 秒的重複視覺擷取與推論開銷；其二宣布 bedrock-runtime 端點支援 OpenAI GPT 前沿模型直接調用伺服器端內建 Web Search 工具，於 AWS 環境內零外流完成語意片段檢索與引用回傳。",
     "relevance": "針對企業文件代理延遲優化與資料駐留（Data Residency）聯網檢索提供可落地的生產架構方案。",
     "badge": "Bedrock / Agent Cache"
+  },
+  {
+    "id": "avinc-locust-x3-20261207",
+    "category": "UAV / Defense AI",
+    "title": "AeroVironment 獲美空軍 1,293 萬美元合約交付具 AI 偵測追蹤之 LOCUST X3 雷射反無人機系統",
+    "source": "AeroVironment",
+    "date": "2026-12-07",
+    "url": "https://www.avinc.com/2026/12/07/av-receives-nearly-13-million-u-s-air-force-award-for-laser-weapon-system/",
+    "summary": "AeroVironment 於 12 月 7 日宣布獲得美國空軍第 704 測試大隊（隸屬 Arnold 工程發展綜合體與 Directed Energy Combined Test Force）價值 1,293 萬美元合約，交付一套第三代 LOCUST X3 高能雷射武器系統供定向能測試評估、操作員訓練與戰術戰法開發。該系統採用模組化架構並整合 AI 輔助目標偵測與追蹤（AI-enabled detection and tracking）能力，支援固定與機動部署並延續其於白沙飛彈靶場之反無人機（C-UAS）測試實績。",
+    "relevance": "直接對應反無人機 AI（counter-UAS AI）偵測追蹤、定向能測試評估與戰術邊緣整合應用。",
+    "badge": "Counter-UAS AI"
+  },
+  {
+    "id": "darpa-scope-sttr-20261202",
+    "category": "UAV / Defense AI",
+    "title": "DARPA 開放 STTR 徵案「SCOPE」：研發抗降級干擾網路下之 ML 驅動 C2 語義通訊技術（7d 回補）",
+    "source": "DARPA",
+    "date": "2026-12-02",
+    "url": "https://www.darpa.mil/work-with-us/opportunities/dpa27tz03-dv001",
+    "summary": "DARPA 資訊處理技術辦公室（IPTO）透過小企業技術轉移計畫（STTR）發布 DPA27TZ03-DV001「SCOPE（Semantic Communications for Operationally Prioritized Edge Intelligence）」徵案（12 月 2 日公開，2027 年 2 月 3 日截止）。該案徵求具備情境感知的語義通訊（semantic communications）技術，以取代高頻寬原始資料傳輸，讓機器學習驅動之指管（ML-driven C2）系統在降級、間歇、頻寬受限與強電磁對抗網路（DDIL）中維持關鍵資訊交換與韌性運作。",
+    "relevance": "高度契合 C2 AI 與戰術邊緣 AI（Edge AI）在 DDIL 拒止／干擾通訊環境下的抗毀性與多節點協同。",
+    "badge": "C2 AI / DDIL"
   },
   {
     "id": "diu-gauntlet2-deadline-1209",
@@ -960,7 +960,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://www.palantir.com/newsroom/ + sitemap.xml + docs/foundry/announcements/2026-12 + search_web",
@@ -992,7 +992,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://news.lockheedmartin.com/",
@@ -1000,7 +1000,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://www.rtx.com/news",
@@ -1266,7 +1266,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (19)", "success_empty (14)", "failed (7)"];
     const COVERAGE_CHART_DATA = [19, 14, 7];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261208";
     const CURRENT_RUN_DATE = "2026-12-08";

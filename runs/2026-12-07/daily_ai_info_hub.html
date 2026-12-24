@@ -93,11 +93,11 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
             <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -542,28 +542,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "mnd-moa-expo-20261206",
-    "category": "UAV / Defense AI",
-    "title": "國防部副部長徐斯儉參訪 2026 MOA EXPO：體驗中科院射擊／飛彈模擬器，強調無人機智慧飛控與酬載模組化",
-    "source": "MND/DIO",
-    "date": "2026-12-06",
-    "url": "https://www.mnd.gov.tw/news/mnd/88404",
-    "summary": "國防部副部長徐斯儉於 12 月 6 日視導台北世貿一館「2026 MOA EXPO」國軍與民間展區，赴國家中山科學研究院攤位實際體驗「T112 步槍射擊訓練模擬器」及「人攜式刺針飛彈訓練模擬器」，檢視結合虛擬場景、環境模擬與數位化訓練紀錄之自主模擬訓練研發成果；並與民間無人機廠商交流，指出無人機產業正朝向機體輕量化、飛行控制智慧化、影像傳輸與酬載設備模組化及多感測器整合方向推進，拓展勘查與巡檢等多元任務。",
-    "relevance": "追蹤台灣國防部與中科院最新實戰模擬訓練系統及無人機智慧飛控、酬載模組化發展動向。",
-    "badge": "Simulation / Modular UAV"
-  },
-  {
-    "id": "daf-cdso-redesignation-backfill",
-    "category": "UAV / Defense AI",
-    "title": "美國空軍部將 Chief Data and AI Office 更名為「Chief Data and Super Intelligence Office (CDSO)」（7d 回補）",
-    "source": "DoD/CDAO",
-    "date": "2026-12-04",
-    "url": "https://www.af.mil/News/Article-Display/Article/4668794/department-of-the-air-force-redesignates-chief-data/",
-    "summary": "美國空軍部（Department of the Air Force，涵蓋美國空軍與太空軍）於 12 月 4 日宣布將原 Chief Data and Artificial Intelligence Office 正式更名為「Chief Data and Super Intelligence Office（CDSO）」，由 Susan K. Davenport 續任首席資料暨超智慧長，持續推動企業資料治理、加速作戰擊殺鏈（kill chains）與空軍及太空軍決策支援。此編組調整與五角大廈將原 CDAO 轉型為 Super Intelligence Office（SIO，網域 SI.mil）並全面以「Super Intelligence（SI）」取代 AI 用語之政策一致。",
-    "relevance": "掌握美軍 CDAO 體系改組為 SIO (SI.mil) 與空軍／太空軍數位暨智慧作戰指揮架構演變。",
-    "badge": "DoD / CDAO → SIO"
-  },
-  {
     "id": "nist-pqc-statement-backfill",
     "category": "AI Reliability / Eval",
     "title": "NIST 發布加密安全最新研究影響聲明：肯定 PQC 標準並預告大幅提前傳統量子脆弱演算法淘汰時程（7d 回補）",
@@ -905,6 +883,28 @@
     "badge": "Startup Credits"
   },
   {
+    "id": "mnd-moa-expo-20261206",
+    "category": "UAV / Defense AI",
+    "title": "國防部副部長徐斯儉參訪 2026 MOA EXPO：體驗中科院射擊／飛彈模擬器，強調無人機智慧飛控與酬載模組化",
+    "source": "MND/DIO",
+    "date": "2026-12-06",
+    "url": "https://www.mnd.gov.tw/news/mnd/88404",
+    "summary": "國防部副部長徐斯儉於 12 月 6 日視導台北世貿一館「2026 MOA EXPO」國軍與民間展區，赴國家中山科學研究院攤位實際體驗「T112 步槍射擊訓練模擬器」及「人攜式刺針飛彈訓練模擬器」，檢視結合虛擬場景、環境模擬與數位化訓練紀錄之自主模擬訓練研發成果；並與民間無人機廠商交流，指出無人機產業正朝向機體輕量化、飛行控制智慧化、影像傳輸與酬載設備模組化及多感測器整合方向推進，拓展勘查與巡檢等多元任務。",
+    "relevance": "追蹤台灣國防部與中科院最新實戰模擬訓練系統及無人機智慧飛控、酬載模組化發展動向。",
+    "badge": "Simulation / Modular UAV"
+  },
+  {
+    "id": "daf-cdso-redesignation-backfill",
+    "category": "UAV / Defense AI",
+    "title": "美國空軍部將 Chief Data and AI Office 更名為「Chief Data and Super Intelligence Office (CDSO)」（7d 回補）",
+    "source": "DoD/CDAO",
+    "date": "2026-12-04",
+    "url": "https://www.af.mil/News/Article-Display/Article/4668794/department-of-the-air-force-redesignates-chief-data/",
+    "summary": "美國空軍部（Department of the Air Force，涵蓋美國空軍與太空軍）於 12 月 4 日宣布將原 Chief Data and Artificial Intelligence Office 正式更名為「Chief Data and Super Intelligence Office（CDSO）」，由 Susan K. Davenport 續任首席資料暨超智慧長，持續推動企業資料治理、加速作戰擊殺鏈（kill chains）與空軍及太空軍決策支援。此編組調整與五角大廈將原 CDAO 轉型為 Super Intelligence Office（SIO，網域 SI.mil）並全面以「Super Intelligence（SI）」取代 AI 用語之政策一致。",
+    "relevance": "掌握美軍 CDAO 體系改組為 SIO (SI.mil) 與空軍／太空軍數位暨智慧作戰指揮架構演變。",
+    "badge": "DoD / CDAO → SIO"
+  },
+  {
     "id": "diu-gauntlet2-deadline-1207",
     "category": "即將截止提醒",
     "title": "今日截止 (12/07 23:59 EST)：DIU Drone Dominance Extended Range Strike - Gauntlet II (PROJ00725)",
@@ -1138,7 +1138,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://www.palantir.com/newsroom/ + /docs/foundry/announcements/2026-12",
@@ -1170,7 +1170,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://news.lockheedmartin.com/",
@@ -1178,7 +1178,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://www.rtx.com/news + search_web(site:rtx.com/news December 2026)",
@@ -1444,7 +1444,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (21)", "success_empty (15)", "failed (4)"];
     const COVERAGE_CHART_DATA = [21, 15, 4];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261207";
     const CURRENT_RUN_DATE = "2026-12-07";

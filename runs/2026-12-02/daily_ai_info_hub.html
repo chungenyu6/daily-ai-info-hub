@@ -93,11 +93,11 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
             <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -527,50 +527,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "arl-scalable-drone-avionics",
-    "category": "UAV / Defense AI",
-    "title": "DEVCOM ARL 研發低成本可擴展無人機航電套件，將航電成本減半並轉入量產基線",
-    "source": "ARL",
-    "date": "2026-12-01",
-    "url": "https://arl.devcom.army.mil/news/army-research-helps-enable-scalable-lower-cost-drone-production/",
-    "summary": "美國陸軍研究實驗室（ARL）於 AVAV 計畫攜手 Griffon Aerospace 開發低成本適航航電套件，降低 50% 成本同時強化飛控、導航、通訊與酬載管理，已於 MQM-170C Outlaw 驗證並轉入量產基線。",
-    "relevance": "強化可消耗型自主 UAS 的機載飛控與導航任務管理硬體擴展性。",
-    "badge": "UAS Avionics"
-  },
-  {
-    "id": "afwerx-tacfi-csuas",
-    "category": "UAV / Defense AI",
-    "title": "AFRL / AFWERX 核定最高 200 萬美元 TACFI 合約推動反小型無人機（C-sUAS）AI 多源融合分析",
-    "source": "AFRL / AFWERX",
-    "date": "2026-12-01",
-    "url": "https://www.baseoperations.com/article/afwerx-tacfi-counter-suas-analytics",
-    "summary": "Base Operations 獲 AFWERX TACFI 支持，融合政府感測器目擊情資與 OSINT 建構亞英里級風險評分、異常偵測與基地活動模式（pattern-of-life）平台，將於選定空軍基地展開實測。",
-    "relevance": "直接對應多源感測器與開源情資融合（Sensor Fusion）、異常偵測及 C-sUAS ISR/C2 分析。",
-    "badge": "C-sUAS / Sensor Fusion"
-  },
-  {
-    "id": "shieldai-xbat-naval",
-    "category": "UAV / Defense AI",
-    "title": "Shield AI 闡述分散式海上自主空中戰力：以 X-BAT 等 VTOL 無人機紓解航艦部署壓力",
-    "source": "Shield AI",
-    "date": "2026-11-30",
-    "url": "https://www.realcleardefense.com/us-navy/articles/fewer-aircraft-carrier-extensions-starts-with-more-airpower-options-2026-11-30",
-    "summary": "Shield AI 海軍任務主管撰文指出美軍航艦部署延長損耗戰備，主張於兩棲突擊艦等替代甲板部署不依賴跑道的 X-BAT AI 駕駛垂直起降（VTOL）自主無人作戰系統。",
-    "relevance": "追蹤無跑道限制之艦載 AI 自主 VTOL 無人戰機於分散式作戰之運用構想。",
-    "badge": "Autonomy / UAS"
-  },
-  {
-    "id": "nvidia-igx-thor-physical-ai",
-    "category": "UAV / Defense AI",
-    "title": "NVIDIA IGX Thor 取得 TÜV IEC 61508 安全認證，同步推出 GR00T 2 與 Alpamayo 2 Edge",
-    "source": "NVIDIA GTC D.C.",
-    "date": "2026-12-02",
-    "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
-    "summary": "NVIDIA 宣布工業邊緣 SoC IGX Thor 通過 TÜV Rheinland IEC 61508 功能安全認證並整合 Halos 安全平台，同時發表人形機器人開放模型、世界動作模型 GR00T 2 與工業自駕模型 Alpamayo 2 Edge。",
-    "relevance": "切合邊緣實體 AI 硬體功能安全認證（AI Assurance）與機器人世界動作模型部署。",
-    "badge": "Edge Safety / Physical AI"
-  },
-  {
     "id": "deepmind-antigravity-citation-checker",
     "category": "AI Reliability / Eval",
     "title": "Google Antigravity 推出科學文獻 Dataset Curator 與 Citation Checker 強化溯源防幻覺",
@@ -756,6 +712,50 @@
     "summary": "Ramp 統計企業 AI Token 週日用量仍降至 6.3%（與企業卡刷卡同步），顯示多由人類工作日監督觸發；《State of Physical AI 2026》指出數據商正轉型自營機器人；黑五網一 AI 推薦導流激增 51%。",
     "relevance": "以真實消費與支出數據校準完全自主企業代理落地進度及實體 AI 資料飛輪演進。",
     "badge": "Adoption Metrics"
+  },
+  {
+    "id": "arl-scalable-drone-avionics",
+    "category": "UAV / Defense AI",
+    "title": "DEVCOM ARL 研發低成本可擴展無人機航電套件，將航電成本減半並轉入量產基線",
+    "source": "ARL",
+    "date": "2026-12-01",
+    "url": "https://arl.devcom.army.mil/news/army-research-helps-enable-scalable-lower-cost-drone-production/",
+    "summary": "美國陸軍研究實驗室（ARL）於 AVAV 計畫攜手 Griffon Aerospace 開發低成本適航航電套件，降低 50% 成本同時強化飛控、導航、通訊與酬載管理，已於 MQM-170C Outlaw 驗證並轉入量產基線。",
+    "relevance": "強化可消耗型自主 UAS 的機載飛控與導航任務管理硬體擴展性。",
+    "badge": "UAS Avionics"
+  },
+  {
+    "id": "afwerx-tacfi-csuas",
+    "category": "UAV / Defense AI",
+    "title": "AFRL / AFWERX 核定最高 200 萬美元 TACFI 合約推動反小型無人機（C-sUAS）AI 多源融合分析",
+    "source": "AFRL / AFWERX",
+    "date": "2026-12-01",
+    "url": "https://www.baseoperations.com/article/afwerx-tacfi-counter-suas-analytics",
+    "summary": "Base Operations 獲 AFWERX TACFI 支持，融合政府感測器目擊情資與 OSINT 建構亞英里級風險評分、異常偵測與基地活動模式（pattern-of-life）平台，將於選定空軍基地展開實測。",
+    "relevance": "直接對應多源感測器與開源情資融合（Sensor Fusion）、異常偵測及 C-sUAS ISR/C2 分析。",
+    "badge": "C-sUAS / Sensor Fusion"
+  },
+  {
+    "id": "shieldai-xbat-naval",
+    "category": "UAV / Defense AI",
+    "title": "Shield AI 闡述分散式海上自主空中戰力：以 X-BAT 等 VTOL 無人機紓解航艦部署壓力",
+    "source": "Shield AI",
+    "date": "2026-11-30",
+    "url": "https://www.realcleardefense.com/us-navy/articles/fewer-aircraft-carrier-extensions-starts-with-more-airpower-options-2026-11-30",
+    "summary": "Shield AI 海軍任務主管撰文指出美軍航艦部署延長損耗戰備，主張於兩棲突擊艦等替代甲板部署不依賴跑道的 X-BAT AI 駕駛垂直起降（VTOL）自主無人作戰系統。",
+    "relevance": "追蹤無跑道限制之艦載 AI 自主 VTOL 無人戰機於分散式作戰之運用構想。",
+    "badge": "Autonomy / UAS"
+  },
+  {
+    "id": "nvidia-igx-thor-physical-ai",
+    "category": "UAV / Defense AI",
+    "title": "NVIDIA IGX Thor 取得 TÜV IEC 61508 安全認證，同步推出 GR00T 2 與 Alpamayo 2 Edge",
+    "source": "NVIDIA GTC D.C.",
+    "date": "2026-12-02",
+    "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+    "summary": "NVIDIA 宣布工業邊緣 SoC IGX Thor 通過 TÜV Rheinland IEC 61508 功能安全認證並整合 Halos 安全平台，同時發表人形機器人開放模型、世界動作模型 GR00T 2 與工業自駕模型 Alpamayo 2 Edge。",
+    "relevance": "切合邊緣實體 AI 硬體功能安全認證（AI Assurance）與機器人世界動作模型部署。",
+    "badge": "Edge Safety / Physical AI"
   },
   {
     "id": "diu-gauntlet2-deadline-1202",
@@ -967,7 +967,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_results",
     "window": "24h",
     "query": "https://www.palantir.com/newsroom/ + search_web(site:palantir.com/newsroom, businesswire.com)",
@@ -999,7 +999,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://news.lockheedmartin.com/ + search_web(site:news.lockheedmartin.com)",
@@ -1007,7 +1007,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://www.rtx.com/news + search_web(site:rtx.com/news/news-center/2026/11, /12)",
@@ -1241,7 +1241,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (25)", "success_empty (9)", "failed (2)"];
     const COVERAGE_CHART_DATA = [25, 9, 2];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261202";
     const CURRENT_RUN_DATE = "2026-12-02";

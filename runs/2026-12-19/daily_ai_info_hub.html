@@ -93,11 +93,11 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
             <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -546,50 +546,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "arl-ecram-battlefield-ai-chip-20261218",
-    "category": "UAV / Defense AI",
-    "title": "ARL 發表微米級 ECRAM 類比記憶體內運算戰場節能 AI 晶片架構（登《Device》封面），瞄準小型無人機邊緣推論",
-    "source": "ARL",
-    "date": "2026-12-18",
-    "url": "https://arl.devcom.army.mil/news/army-researchers-pioneer-design-for-future-energy-efficient-ai-chips-on-the-battlefield/",
-    "summary": "美國陸軍研究實驗室（ARL）攜手馬里蘭大學與 Sandia 國家實驗室於《Device》期刊封面發表微米級電化學隨機存取記憶體（ECRAM）類比記憶體內運算架構，直接在儲存單元內部進行矩陣運算以消除馮紐曼記憶體牆瓶頸。物理模擬顯示全尺寸晶片之 AI 運算速度可較標準數位處理器快逾百萬倍且功耗大幅驟降，專為無網路連線環境下之小型無人機（UAS）與單兵戰術邊緣載台設計。",
-    "relevance": "直接對應邊緣 AI（Edge AI）與小型無人機在嚴苛 PSWC 與斷網限制下的超低功耗機載推論硬體突破。",
-    "badge": "24h 新增 / Edge AI"
-  },
-  {
-    "id": "dod-africom-morocco-merlin-casevac-20261215",
-    "category": "UAV / Defense AI",
-    "title": "美軍 AFRICOM 與摩洛哥攜手 Merlin 自主飛行軟體，完成 597 海里無飛官介入自主傷患後送（CASEVAC）實測",
-    "source": "DoD/CDAO",
-    "date": "2026-12-15",
-    "url": "https://www.war.gov/News/News-Stories/Article/Article/4678176/us-morocco-partner-for-casualty-evacuation-test/",
-    "summary": "美國非洲司令部（AFRICOM）與摩洛哥武裝部隊於摩洛哥坦坦（Tan-Tan）多域訓練試驗中心，採用自主飛行軟體商 Merlin 搭載於 Cessna 208B 之機型無關（aircraft-agnostic）超智慧自主飛控系統完成實飛驗證。該機在完全無飛行員與地面遙控介入下執行 597 海里模擬自主傷患後送往返任務，自主完成動態航線規劃、障礙與威脅繞飛避讓及土質簡易跑道多次起降。",
-    "relevance": "7d 回補新增；驗證偏遠與拒止環境下自主飛行軟體的動態重規劃、地形避障與無人戰術後勤（CASEVAC）實戰可行性。",
-    "badge": "7d 回補 / 自主飛行"
-  },
-  {
-    "id": "mnd-gaasi-mq9a-restart-88500-20261217",
-    "category": "UAV / Defense AI",
-    "title": "MND 科技新知（88500）：通用原子（GA-ASI）投入近 6 億美元重啟 MQ-9A「死神」產線並倍增翻新能量",
-    "source": "MND/DIO",
-    "date": "2026-12-17",
-    "url": "https://www.mnd.gov.tw/news/innovationnews/88500",
-    "summary": "台灣國防部整評司科技新知（115.12.17）轉載通用原子（GA-ASI）宣布投入近 6 億美元重建加州聖地牙哥產線與供應鏈，重啟去年關閉之 MQ-9A「死神」情監偵（ISR）與打擊無人機生產。短期將優先把庫存舊型 MQ-9A 維修翻新能量翻倍，後續生產與現役地面控制站（GCS）相容之 Block 5 新機，並逐步過渡至性能升級之 Block 10 構型以因應高強度耗損。",
-    "relevance": "7d 回補新增（區別於 12/12 國會 NDAA 凍結退役法案）；聚焦長航程 ISR 無人機產線重建、GCS 相容性與 Block 10 演進。",
-    "badge": "7d 回補"
-  },
-  {
-    "id": "mnd-quadstar-vampire-cuas-88473-20261213",
-    "category": "UAV / Defense AI",
-    "title": "MND 科技新知（88473 / 88471）：Lockheed「Quadstar」AI 反無人機攔截彈首飛命中，L3Harris「VAMPIRE」試射 RF 尋標 70mm 彈藥",
-    "source": "MND/DIO",
-    "date": "2026-12-13",
-    "url": "https://www.mnd.gov.tw/news/innovationnews/88473",
-    "summary": "台灣國防部整評司科技新知彙整兩項美國反無人機（C-UAS）武器感測整合進展：(1) 88473（12/13）揭露 Lockheed Martin 競逐美陸軍刺針替代計畫（NGSRI）之「Quadstar」飛彈完成 3 天導引首飛命中測試，整合 AI 技術、開放式架構與新型敵我識別（IFF）瞄準系統，預計 FY2027 Q4 完成作戰評估；(2) 88471（12/12，https://www.mnd.gov.tw/news/innovationnews/88471）揭露 L3Harris「VAMPIRE」於尤馬試驗場試射整合新型射頻（RF）尋標器之 70mm 飛彈，賦予全天候「射後不理」能力以突破雷射照射之多目標接戰瓶頸。",
-    "relevance": "7d 回補新增；涵蓋反無人機短程攔截系統的 AI 目標識別、開放式架構感測整合與 RF 自主尋標技術。",
-    "badge": "7d 回補 / C-UAS"
-  },
-  {
     "id": "openai-human-oversight-ai-research-20261218",
     "category": "AI Reliability / Eval",
     "title": "OpenAI 量化評估代理介導 AI 研究中的人類監督落差：Codex 實驗決策半年暴增 16 倍",
@@ -920,6 +876,50 @@
     "badge": "24h 電子報彙整"
   },
   {
+    "id": "arl-ecram-battlefield-ai-chip-20261218",
+    "category": "UAV / Defense AI",
+    "title": "ARL 發表微米級 ECRAM 類比記憶體內運算戰場節能 AI 晶片架構（登《Device》封面），瞄準小型無人機邊緣推論",
+    "source": "ARL",
+    "date": "2026-12-18",
+    "url": "https://arl.devcom.army.mil/news/army-researchers-pioneer-design-for-future-energy-efficient-ai-chips-on-the-battlefield/",
+    "summary": "美國陸軍研究實驗室（ARL）攜手馬里蘭大學與 Sandia 國家實驗室於《Device》期刊封面發表微米級電化學隨機存取記憶體（ECRAM）類比記憶體內運算架構，直接在儲存單元內部進行矩陣運算以消除馮紐曼記憶體牆瓶頸。物理模擬顯示全尺寸晶片之 AI 運算速度可較標準數位處理器快逾百萬倍且功耗大幅驟降，專為無網路連線環境下之小型無人機（UAS）與單兵戰術邊緣載台設計。",
+    "relevance": "直接對應邊緣 AI（Edge AI）與小型無人機在嚴苛 PSWC 與斷網限制下的超低功耗機載推論硬體突破。",
+    "badge": "24h 新增 / Edge AI"
+  },
+  {
+    "id": "dod-africom-morocco-merlin-casevac-20261215",
+    "category": "UAV / Defense AI",
+    "title": "美軍 AFRICOM 與摩洛哥攜手 Merlin 自主飛行軟體，完成 597 海里無飛官介入自主傷患後送（CASEVAC）實測",
+    "source": "DoD/CDAO",
+    "date": "2026-12-15",
+    "url": "https://www.war.gov/News/News-Stories/Article/Article/4678176/us-morocco-partner-for-casualty-evacuation-test/",
+    "summary": "美國非洲司令部（AFRICOM）與摩洛哥武裝部隊於摩洛哥坦坦（Tan-Tan）多域訓練試驗中心，採用自主飛行軟體商 Merlin 搭載於 Cessna 208B 之機型無關（aircraft-agnostic）超智慧自主飛控系統完成實飛驗證。該機在完全無飛行員與地面遙控介入下執行 597 海里模擬自主傷患後送往返任務，自主完成動態航線規劃、障礙與威脅繞飛避讓及土質簡易跑道多次起降。",
+    "relevance": "7d 回補新增；驗證偏遠與拒止環境下自主飛行軟體的動態重規劃、地形避障與無人戰術後勤（CASEVAC）實戰可行性。",
+    "badge": "7d 回補 / 自主飛行"
+  },
+  {
+    "id": "mnd-gaasi-mq9a-restart-88500-20261217",
+    "category": "UAV / Defense AI",
+    "title": "MND 科技新知（88500）：通用原子（GA-ASI）投入近 6 億美元重啟 MQ-9A「死神」產線並倍增翻新能量",
+    "source": "MND/DIO",
+    "date": "2026-12-17",
+    "url": "https://www.mnd.gov.tw/news/innovationnews/88500",
+    "summary": "台灣國防部整評司科技新知（115.12.17）轉載通用原子（GA-ASI）宣布投入近 6 億美元重建加州聖地牙哥產線與供應鏈，重啟去年關閉之 MQ-9A「死神」情監偵（ISR）與打擊無人機生產。短期將優先把庫存舊型 MQ-9A 維修翻新能量翻倍，後續生產與現役地面控制站（GCS）相容之 Block 5 新機，並逐步過渡至性能升級之 Block 10 構型以因應高強度耗損。",
+    "relevance": "7d 回補新增（區別於 12/12 國會 NDAA 凍結退役法案）；聚焦長航程 ISR 無人機產線重建、GCS 相容性與 Block 10 演進。",
+    "badge": "7d 回補"
+  },
+  {
+    "id": "mnd-quadstar-vampire-cuas-88473-20261213",
+    "category": "UAV / Defense AI",
+    "title": "MND 科技新知（88473 / 88471）：Lockheed「Quadstar」AI 反無人機攔截彈首飛命中，L3Harris「VAMPIRE」試射 RF 尋標 70mm 彈藥",
+    "source": "MND/DIO",
+    "date": "2026-12-13",
+    "url": "https://www.mnd.gov.tw/news/innovationnews/88473",
+    "summary": "台灣國防部整評司科技新知彙整兩項美國反無人機（C-UAS）武器感測整合進展：(1) 88473（12/13）揭露 Lockheed Martin 競逐美陸軍刺針替代計畫（NGSRI）之「Quadstar」飛彈完成 3 天導引首飛命中測試，整合 AI 技術、開放式架構與新型敵我識別（IFF）瞄準系統，預計 FY2027 Q4 完成作戰評估；(2) 88471（12/12，https://www.mnd.gov.tw/news/innovationnews/88471）揭露 L3Harris「VAMPIRE」於尤馬試驗場試射整合新型射頻（RF）尋標器之 70mm 飛彈，賦予全天候「射後不理」能力以突破雷射照射之多目標接戰瓶頸。",
+    "relevance": "7d 回補新增；涵蓋反無人機短程攔截系統的 AI 目標識別、開放式架構感測整合與 RF 自主尋標技術。",
+    "badge": "7d 回補 / C-UAS"
+  },
+  {
     "id": "mnd-usmc-usv-public-review-1221",
     "category": "即將截止提醒",
     "title": "12/21 截止（剩 2 天）：台灣海軍陸戰隊 19.86 億元「水面無人載具（USV）」公開閱覽（案號 PC16010L）",
@@ -1190,7 +1190,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.palantir.com/newsroom/ + /sitemap.xml + /sitemap/ + search_web",
@@ -1222,7 +1222,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://news.lockheedmartin.com/ + /news-releases",
@@ -1230,7 +1230,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.rtx.com/news + /news/news-center + /sitemap.xml + search_web",
@@ -1480,7 +1480,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (24)", "success_empty (11)", "failed (3)"];
     const COVERAGE_CHART_DATA = [24, 11, 3];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261219";
     const CURRENT_RUN_DATE = "2026-12-19";

@@ -93,10 +93,10 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -546,28 +546,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "diu-avo-grand-challenge-20261211",
-    "category": "UAV / Defense AI",
-    "title": "美國戰爭部與 DIU 公布「Autonomous Vehicle Orchestrator (AVO)」大獎賽結果：選定 Anduril、Palantir 與 SpaceX",
-    "source": "DIU",
-    "date": "2026-12-11",
-    "url": "https://www.defensemirror.com/news/42535",
-    "summary": "美國戰爭部（Department of War）與國防創新單元（DIU）於 12 月 11 日公布自今年 1 月啟動的 AVO 大獎賽評選結果，從逾 200 件提案經模擬與無人水面載具（USV）實測選出 Anduril、Palantir 與 SpaceX。AVO 鎖定與載台無關（vehicle-agnostic）的商業現成代理式 AI 軟體層，透過語音、文字與代理規劃將指揮官意圖轉為機器任務，使單一操作員可跨空、海、地面協調異質無人載具群。",
-    "relevance": "高度契合無人載具跨域集群編排（AVO）、人機指管（C2）代理規劃與跨異質平台軟體抽象層。",
-    "badge": "24h 新增"
-  },
-  {
-    "id": "diu-ndaa-mq9-mma-20261211",
-    "category": "UAV / Defense AI",
-    "title": "美國國會 FY2027 NDAA 凍結空軍裁撤 MQ-9「死神」無人機至 2031 年，同步推進 USAF／DIU MMA 計畫",
-    "source": "DIU",
-    "date": "2026-12-11",
-    "url": "https://defensescoop.com/2026/12/11/congress-ndaa-mq-9-reaper-mma-drone-programs/",
-    "summary": "在美國空軍與 DIU 選定 7 家廠商推進旨在取代 MQ-9 的低成本「大規模模組化航空器（Massed Modular Aircraft, MMA）」原型計畫之際，參眾兩院於 FY2027 NDAA 法案條文納入限制，禁止空軍在 2031 年 10 月前縮減或退役現有 MQ-9 Reaper 基準機隊，以在 MMA（目標單價約 1,000 萬美元、2,800 磅載荷）成熟前維持前線長程 ISR 銜接。",
-    "relevance": "追蹤美國空軍與 DIU 下一代低成本模組化長程 ISR 無人機（MMA）採辦過渡期與國會監理動態。",
-    "badge": "24h 新增"
-  },
-  {
     "id": "dod-ndaa-ai-incident-reporting-20261210",
     "category": "AI Reliability / Eval",
     "title": "美國國會 FY2027 NDAA 妥協案擬強制五角大廈建置集中式「AI 事故與缺陷通報中心」，納管停機指令失靈風險（7d 回補）",
@@ -931,6 +909,28 @@
     "badge": "7d 回補 / Data Lineage"
   },
   {
+    "id": "diu-avo-grand-challenge-20261211",
+    "category": "UAV / Defense AI",
+    "title": "美國戰爭部與 DIU 公布「Autonomous Vehicle Orchestrator (AVO)」大獎賽結果：選定 Anduril、Palantir 與 SpaceX",
+    "source": "DIU",
+    "date": "2026-12-11",
+    "url": "https://www.defensemirror.com/news/42535",
+    "summary": "美國戰爭部（Department of War）與國防創新單元（DIU）於 12 月 11 日公布自今年 1 月啟動的 AVO 大獎賽評選結果，從逾 200 件提案經模擬與無人水面載具（USV）實測選出 Anduril、Palantir 與 SpaceX。AVO 鎖定與載台無關（vehicle-agnostic）的商業現成代理式 AI 軟體層，透過語音、文字與代理規劃將指揮官意圖轉為機器任務，使單一操作員可跨空、海、地面協調異質無人載具群。",
+    "relevance": "高度契合無人載具跨域集群編排（AVO）、人機指管（C2）代理規劃與跨異質平台軟體抽象層。",
+    "badge": "24h 新增"
+  },
+  {
+    "id": "diu-ndaa-mq9-mma-20261211",
+    "category": "UAV / Defense AI",
+    "title": "美國國會 FY2027 NDAA 凍結空軍裁撤 MQ-9「死神」無人機至 2031 年，同步推進 USAF／DIU MMA 計畫",
+    "source": "DIU",
+    "date": "2026-12-11",
+    "url": "https://defensescoop.com/2026/12/11/congress-ndaa-mq-9-reaper-mma-drone-programs/",
+    "summary": "在美國空軍與 DIU 選定 7 家廠商推進旨在取代 MQ-9 的低成本「大規模模組化航空器（Massed Modular Aircraft, MMA）」原型計畫之際，參眾兩院於 FY2027 NDAA 法案條文納入限制，禁止空軍在 2031 年 10 月前縮減或退役現有 MQ-9 Reaper 基準機隊，以在 MMA（目標單價約 1,000 萬美元、2,800 磅載荷）成熟前維持前線長程 ISR 銜接。",
+    "relevance": "追蹤美國空軍與 DIU 下一代低成本模組化長程 ISR 無人機（MMA）採辦過渡期與國會監理動態。",
+    "badge": "24h 新增"
+  },
+  {
     "id": "diu-gambit-deadline-1215",
     "category": "即將截止提醒",
     "title": "12/15 截止 (23:59 EST)：DIU「Gambit」戰術邊緣資源最佳化運算與多域感測／SI-ML 編排層徵案 (PROJ00667)",
@@ -1170,7 +1170,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.palantir.com/newsroom/ + /sitemap.xml + /docs/foundry/announcements/2026-12/ + search_web",
@@ -1202,7 +1202,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://news.lockheedmartin.com/",
@@ -1210,7 +1210,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.rtx.com/news",
@@ -1476,7 +1476,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (20)", "success_empty (13)", "failed (7)"];
     const COVERAGE_CHART_DATA = [20, 13, 7];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261212";
     const CURRENT_RUN_DATE = "2026-12-12";

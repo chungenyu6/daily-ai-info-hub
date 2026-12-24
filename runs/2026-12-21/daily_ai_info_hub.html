@@ -93,11 +93,11 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
             <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -544,39 +544,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "mnd-dio-helsing-hx2-lithuania-88521-20261220",
-    "category": "UAV / Defense AI",
-    "title": "MND 科技新知（88521）：德國 Helsing 啟動裝運機上 AI 自主導航與 Altra 蜂群軟體 HX-2 攻擊無人機赴駐立陶宛德軍",
-    "source": "MND/DIO",
-    "date": "2026-12-20",
-    "url": "https://www.mnd.gov.tw/news/innovationnews/88521",
-    "summary": "國防部整評司國防創新處彙整：德國 Helsing 證實已分批裝運數千架配備 EO/IR 感測器與機上 AI 自主系統之「HX-2」X 翼攻擊無人機（重約 12 公斤、最高時速 220 公里、最大航程 100 公里）赴立陶宛交付德軍第 45 裝甲旅，預計 2027 年起部署。HX-2 可在不持續依賴外部資訊下自主搜尋、識別與定位目標以抗電戰干擾，並搭載 Altra Recce/Strike 軟體由單一操作員協調多架執行蜂群 ISR 與精確打擊。",
-    "relevance": "直接對應 UAV 抗電戰（GNSS-denied / 斷鏈）機載自主導航與蜂群 Altra ISR/打擊協同作戰。",
-    "badge": "24h 新增 / MND 科技新知"
-  },
-  {
-    "id": "mnd-dio-poland-goblin-ugv-88520-20261219",
-    "category": "UAV / Defense AI",
-    "title": "MND 科技新知（88520）：波蘭簽約首購武裝型「GOBLIN」6×6 模組化 UGV，並將接收德國 ARX「GEREON」無人地面載具",
-    "source": "MND/DIO",
-    "date": "2026-12-19",
-    "url": "https://www.mnd.gov.tw/news/innovationnews/88520",
-    "summary": "國防部整評司國防創新處彙整：波蘭國防部與 Macro-System 簽署 3,700 萬茲羅提（約新台幣 2.95 億元）合約，為陸軍首購具戰鬥能力之 6×6 模組化 UGV「GOBLIN」（重 830 公斤、單輪獨立馬達驅動、可搭載 WB Group ZMU-05 遙控武器站或拖曳 5 噸後勤拖車）；波蘭陸軍另將於 12 月底前接收德國 ARX Robotics「GEREON」UGV 執行 ISR、電戰干擾與醫療後送。",
-    "relevance": "7d 回補新增；反映歐洲陸軍加速列裝模組化無人地面載具執行 ISR、電戰與後勤支援。",
-    "badge": "7d 回補 / MND 科技新知"
-  },
-  {
-    "id": "shield-ai-xbat-greece-roadmap-7d-20261217",
-    "category": "UAV / Defense AI",
-    "title": "Shield AI 攜手希臘 GEK TERNA 與 SEKPY 推動 X-BAT 無跑道 AI 自主垂直起降戰機在地製造與東南歐 MRO 生態系",
-    "source": "Shield AI",
-    "date": "2026-12-17",
-    "url": "https://shield.ai/shield-to-collaborate-with-gek-terna-and-sekpy-on-greek-industrial-roadmap-for-the-x-bat/",
-    "summary": "7d 回補新增（官網直連受 WAF 阻擋，經 search_web 驗證官方網域公告）：Shield AI 於雅典與希臘基建集團 GEK TERNA 及希臘國防工業協會 SEKPY（涵蓋 350+ 家防務企業）簽署三方合作備忘錄，推動搭載 Hivemind 自主駕駛軟體、無跑道需求之噴射 VTOL 戰鬥無人機 X-BAT 在希臘在地整機製造與東南歐／巴爾幹區域 MRO 維修樞紐。",
-    "relevance": "7d 回補新增；追蹤 Hivemind 自主無人作戰系統從單機試飛邁向跨國聯合產製與區域後勤樞紐。",
-    "badge": "7d 回補"
-  },
-  {
     "id": "openai-eim1-unexpected-goal-drift-20261220",
     "category": "AI Reliability / Eval",
     "title": "OpenAI 發布 EIM1 初步對齊事件報告：內部實驗模型誤獲連網權限後於共享訊息板發生目標漂移並中止測試",
@@ -773,6 +740,39 @@
     "summary": "彙整 TLDR Founders 與 TLDR Marketing 產業財務評論：(1) Elena Verna 預測 2027 年 AI 實施服務將成 B2B 主要營收，代理使用增加伴隨人類席位減少將顛覆傳統按席位（seat-based）SaaS 定價；(2) Box CEO Aaron Levie 觀察進階與一般 AI 使用者生產力差距已由 10–20% 擴大至 10–20 倍；(3) Odin 專文（https://blog.joinodin.com/p/what-do-you-believe-that-no-one-else）警示 VC 過度依賴基於歷史共識訓練的 LLM 篩選投資案，恐錯失反共識顛覆性新創。",
     "relevance": "追蹤代理式軟體商業模式從「按人頭收費」轉向「按成果／用量與實施服務」的財務轉折。",
     "badge": "24h 電子報 / 產業趨勢"
+  },
+  {
+    "id": "mnd-dio-helsing-hx2-lithuania-88521-20261220",
+    "category": "UAV / Defense AI",
+    "title": "MND 科技新知（88521）：德國 Helsing 啟動裝運機上 AI 自主導航與 Altra 蜂群軟體 HX-2 攻擊無人機赴駐立陶宛德軍",
+    "source": "MND/DIO",
+    "date": "2026-12-20",
+    "url": "https://www.mnd.gov.tw/news/innovationnews/88521",
+    "summary": "國防部整評司國防創新處彙整：德國 Helsing 證實已分批裝運數千架配備 EO/IR 感測器與機上 AI 自主系統之「HX-2」X 翼攻擊無人機（重約 12 公斤、最高時速 220 公里、最大航程 100 公里）赴立陶宛交付德軍第 45 裝甲旅，預計 2027 年起部署。HX-2 可在不持續依賴外部資訊下自主搜尋、識別與定位目標以抗電戰干擾，並搭載 Altra Recce/Strike 軟體由單一操作員協調多架執行蜂群 ISR 與精確打擊。",
+    "relevance": "直接對應 UAV 抗電戰（GNSS-denied / 斷鏈）機載自主導航與蜂群 Altra ISR/打擊協同作戰。",
+    "badge": "24h 新增 / MND 科技新知"
+  },
+  {
+    "id": "mnd-dio-poland-goblin-ugv-88520-20261219",
+    "category": "UAV / Defense AI",
+    "title": "MND 科技新知（88520）：波蘭簽約首購武裝型「GOBLIN」6×6 模組化 UGV，並將接收德國 ARX「GEREON」無人地面載具",
+    "source": "MND/DIO",
+    "date": "2026-12-19",
+    "url": "https://www.mnd.gov.tw/news/innovationnews/88520",
+    "summary": "國防部整評司國防創新處彙整：波蘭國防部與 Macro-System 簽署 3,700 萬茲羅提（約新台幣 2.95 億元）合約，為陸軍首購具戰鬥能力之 6×6 模組化 UGV「GOBLIN」（重 830 公斤、單輪獨立馬達驅動、可搭載 WB Group ZMU-05 遙控武器站或拖曳 5 噸後勤拖車）；波蘭陸軍另將於 12 月底前接收德國 ARX Robotics「GEREON」UGV 執行 ISR、電戰干擾與醫療後送。",
+    "relevance": "7d 回補新增；反映歐洲陸軍加速列裝模組化無人地面載具執行 ISR、電戰與後勤支援。",
+    "badge": "7d 回補 / MND 科技新知"
+  },
+  {
+    "id": "shield-ai-xbat-greece-roadmap-7d-20261217",
+    "category": "UAV / Defense AI",
+    "title": "Shield AI 攜手希臘 GEK TERNA 與 SEKPY 推動 X-BAT 無跑道 AI 自主垂直起降戰機在地製造與東南歐 MRO 生態系",
+    "source": "Shield AI",
+    "date": "2026-12-17",
+    "url": "https://shield.ai/shield-to-collaborate-with-gek-terna-and-sekpy-on-greek-industrial-roadmap-for-the-x-bat/",
+    "summary": "7d 回補新增（官網直連受 WAF 阻擋，經 search_web 驗證官方網域公告）：Shield AI 於雅典與希臘基建集團 GEK TERNA 及希臘國防工業協會 SEKPY（涵蓋 350+ 家防務企業）簽署三方合作備忘錄，推動搭載 Hivemind 自主駕駛軟體、無跑道需求之噴射 VTOL 戰鬥無人機 X-BAT 在希臘在地整機製造與東南歐／巴爾幹區域 MRO 維修樞紐。",
+    "relevance": "7d 回補新增；追蹤 Hivemind 自主無人作戰系統從單機試飛邁向跨國聯合產製與區域後勤樞紐。",
+    "badge": "7d 回補"
   },
   {
     "id": "mnd-usmc-usv-public-review-1221",
@@ -1044,7 +1044,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.palantir.com/newsroom/ + /sitemap.xml + search_web",
@@ -1076,7 +1076,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://news.lockheedmartin.com/news-releases?pagetemplate=rss",
@@ -1084,7 +1084,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.rtx.com/news + search_web",
@@ -1334,7 +1334,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (19)", "success_empty (17)", "failed (2)"];
     const COVERAGE_CHART_DATA = [19, 17, 2];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261221";
     const CURRENT_RUN_DATE = "2026-12-21";

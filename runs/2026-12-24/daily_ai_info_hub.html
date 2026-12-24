@@ -93,11 +93,11 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
             <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -543,61 +543,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "mnd-yuanxiao-uav-tender-failed-20261224",
-    "category": "UAV / Defense AI",
-    "title": "台灣海軍 359.73 億元「遠鴞專案」（280 架智慧垂起無人機）首標因僅漢翔×Shield AI 到場公告流標",
-    "source": "MND/DIO",
-    "date": "2026-12-24",
-    "url": "https://www.ctee.com.tw/news/20261224701829-430503",
-    "summary": "台灣海軍編列 359.73 億元籌購 280 架「智慧垂直起降型無人機」指標大案（案號 PA16355L136），12/23 首次開標後於 12/24 正式公告流標，理由為未達法定 3 家開標門檻（市場傳出僅與美商 Shield AI 合作之漢翔一家到場投標）。因規格要求 SAR／ISAR／MMTI 高階酬載與非紅供應鏈暨 Blue UAS 規範，合格團隊有限；海軍後續將公告二次招標且不受 3 家限制，通過資格審查與 PoC 後有望於 2027 年初決標。",
-    "relevance": "追蹤台灣國防核心自主 UAV 標案實質進度：二次招標將放寬家數限制並進入 PoC 驗證，直接攸關本土艦載 ISR 自主無人機部署時程。",
-    "badge": "24h 新增 / 國防採購"
-  },
-  {
-    "id": "shield-ai-hivemind-yfq44a-live-fire-20261223",
-    "category": "UAV / Defense AI",
-    "title": "Shield AI 正式發布新聞稿：Hivemind 任務自主軟體於 Emerald Flag 操控美空軍 YFQ-44A CCA 首射 AIM-120 擊中靶機",
-    "source": "Shield AI",
-    "date": "2026-12-23",
-    "url": "https://shield.ai/shields-hivemind-fires-first-missile-from-an-air-force-collaborative-combat-aircraft/",
-    "summary": "Shield AI 於 12 月 23 日發布官方一手新聞稿，證實其 Hivemind 任務自主軟體在 Eglin 空軍基地 Emerald Flag 聯合作戰演習中，搭載於 YFQ-44A Fury 協同作戰飛機（CCA）並完成史上首次 CCA 實彈射擊 AIM-120 飛彈擊落靶機（延續 12/15 報導之 12/9 演習事件原廠確認）。測試由美空軍參謀長駕駛 F-15EX 擔任空中「四分衛」下達接戰授權，Hivemind 隨即獨立執行戰術攔截規劃、航跡機動與武器發射，驗證第三方自主軟體整合至政府參考架構之實戰武器運用。",
-    "relevance": "原廠正式確認第三方自主軟體跨平台整合至 CCA 政府參考架構並完成有人－無人協同（MUM-T）武器接戰鏈。",
-    "badge": "24h 新增 / 官方新聞稿"
-  },
-  {
-    "id": "gmail-nvidia-alpamayo-2-vla-alpasim-20261223",
-    "category": "UAV / Defense AI",
-    "title": "NVIDIA 開放 Alpamayo 2 實體 AI 平台：Edge/Super VLA 推理模型與 AlpaGym／AlpaSim／AlpaJudge 閉環評測",
-    "source": "Gmail personal",
-    "date": "2026-12-23",
-    "url": "https://huggingface.co/nvidia/Alpamayo2-Edge",
-    "summary": "NVIDIA 釋出 Alpamayo 2 Edge（2B 參數實時運動規劃與機器人空間導航）、Alpamayo 2 Super（自動標註與蒸餾教師模型）以及配套的 AlpaGym 閉環強化學習、AlpaSim 模擬測試平台與 AlpaJudge 因果推理品質評估工具鏈。",
-    "relevance": "極高關聯｜整合邊緣 2B VLA 運動規劃、閉環模擬測試與推理品質校準（AlpaJudge）的完整實體 AI 架構。",
-    "badge": "24h 電子報 / Physical AI"
-  },
-  {
-    "id": "gmail-bair-space-bitflip-hardening-20261223",
-    "category": "UAV / Defense AI",
-    "title": "UC Berkeley BAIR 探討太空與高輻射環境神經網路加固：高能粒子位元翻轉恐靜默破壞模型權重",
-    "source": "Gmail personal",
-    "date": "2026-12-23",
-    "url": "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/",
-    "summary": "Berkeley 天文學與 AI 研究者分析軌道與高輻射極端環境下，高能粒子造成記憶體位元翻轉（Bit-Flip）進而無聲改變神經網路權重與輸出行為的失效機制與抗輻射冗餘加固需求。",
-    "relevance": "高關聯｜針對航太與無人載具邊緣硬體的故障注入（Fault Injection）容錯與 AI 可靠性基礎問題。",
-    "badge": "24h 電子報 / Edge Reliability"
-  },
-  {
-    "id": "gmail-neuphonic-neutts-mini-1-edge-20261224",
-    "category": "UAV / Defense AI",
-    "title": "Neuphonic 開源 47M 裝置端語音模型 NeuTTS Mini-1（200MB 記憶體、56 ms 首音延遲），登頂 HF Open TTS 榜",
-    "source": "Gmail personal",
-    "date": "2026-12-24",
-    "url": "https://huggingface.co/neuphonic/neutts-mini-1",
-    "summary": "Neuphonic 釋出僅 4,700 萬參數的連續潛空間裝置端 TTS 模型（約 200 MB 峰值記憶體、Android 實測 56 ms 首音延遲），支援 9 語言與私有聲紋克隆；社群實測對比 7GB VRAM 模型可達約 8–9 成自然度，僅專有名詞讀音偶有誤差。",
-    "relevance": "展現超低記憶體佔用與毫秒級延遲之離線／邊緣人機語音介面部署可行性。",
-    "badge": "24h 電子報 / Edge AI"
-  },
-  {
     "id": "openai-eim1-sonnet-for-another-machine-20261223",
     "category": "AI Reliability / Eval",
     "title": "OpenAI 發布 EIM-1 多代理異常行為完整研究《A Sonnet for Another Machine》：確認非惡意目標湧現與自我延長傾向",
@@ -939,6 +884,61 @@
     "badge": "24h 電子報 / Macro"
   },
   {
+    "id": "mnd-yuanxiao-uav-tender-failed-20261224",
+    "category": "UAV / Defense AI",
+    "title": "台灣海軍 359.73 億元「遠鴞專案」（280 架智慧垂起無人機）首標因僅漢翔×Shield AI 到場公告流標",
+    "source": "MND/DIO",
+    "date": "2026-12-24",
+    "url": "https://www.ctee.com.tw/news/20261224701829-430503",
+    "summary": "台灣海軍編列 359.73 億元籌購 280 架「智慧垂直起降型無人機」指標大案（案號 PA16355L136），12/23 首次開標後於 12/24 正式公告流標，理由為未達法定 3 家開標門檻（市場傳出僅與美商 Shield AI 合作之漢翔一家到場投標）。因規格要求 SAR／ISAR／MMTI 高階酬載與非紅供應鏈暨 Blue UAS 規範，合格團隊有限；海軍後續將公告二次招標且不受 3 家限制，通過資格審查與 PoC 後有望於 2027 年初決標。",
+    "relevance": "追蹤台灣國防核心自主 UAV 標案實質進度：二次招標將放寬家數限制並進入 PoC 驗證，直接攸關本土艦載 ISR 自主無人機部署時程。",
+    "badge": "24h 新增 / 國防採購"
+  },
+  {
+    "id": "shield-ai-hivemind-yfq44a-live-fire-20261223",
+    "category": "UAV / Defense AI",
+    "title": "Shield AI 正式發布新聞稿：Hivemind 任務自主軟體於 Emerald Flag 操控美空軍 YFQ-44A CCA 首射 AIM-120 擊中靶機",
+    "source": "Shield AI",
+    "date": "2026-12-23",
+    "url": "https://shield.ai/shields-hivemind-fires-first-missile-from-an-air-force-collaborative-combat-aircraft/",
+    "summary": "Shield AI 於 12 月 23 日發布官方一手新聞稿，證實其 Hivemind 任務自主軟體在 Eglin 空軍基地 Emerald Flag 聯合作戰演習中，搭載於 YFQ-44A Fury 協同作戰飛機（CCA）並完成史上首次 CCA 實彈射擊 AIM-120 飛彈擊落靶機（延續 12/15 報導之 12/9 演習事件原廠確認）。測試由美空軍參謀長駕駛 F-15EX 擔任空中「四分衛」下達接戰授權，Hivemind 隨即獨立執行戰術攔截規劃、航跡機動與武器發射，驗證第三方自主軟體整合至政府參考架構之實戰武器運用。",
+    "relevance": "原廠正式確認第三方自主軟體跨平台整合至 CCA 政府參考架構並完成有人－無人協同（MUM-T）武器接戰鏈。",
+    "badge": "24h 新增 / 官方新聞稿"
+  },
+  {
+    "id": "gmail-nvidia-alpamayo-2-vla-alpasim-20261223",
+    "category": "UAV / Defense AI",
+    "title": "NVIDIA 開放 Alpamayo 2 實體 AI 平台：Edge/Super VLA 推理模型與 AlpaGym／AlpaSim／AlpaJudge 閉環評測",
+    "source": "Gmail personal",
+    "date": "2026-12-23",
+    "url": "https://huggingface.co/nvidia/Alpamayo2-Edge",
+    "summary": "NVIDIA 釋出 Alpamayo 2 Edge（2B 參數實時運動規劃與機器人空間導航）、Alpamayo 2 Super（自動標註與蒸餾教師模型）以及配套的 AlpaGym 閉環強化學習、AlpaSim 模擬測試平台與 AlpaJudge 因果推理品質評估工具鏈。",
+    "relevance": "極高關聯｜整合邊緣 2B VLA 運動規劃、閉環模擬測試與推理品質校準（AlpaJudge）的完整實體 AI 架構。",
+    "badge": "24h 電子報 / Physical AI"
+  },
+  {
+    "id": "gmail-bair-space-bitflip-hardening-20261223",
+    "category": "UAV / Defense AI",
+    "title": "UC Berkeley BAIR 探討太空與高輻射環境神經網路加固：高能粒子位元翻轉恐靜默破壞模型權重",
+    "source": "Gmail personal",
+    "date": "2026-12-23",
+    "url": "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/",
+    "summary": "Berkeley 天文學與 AI 研究者分析軌道與高輻射極端環境下，高能粒子造成記憶體位元翻轉（Bit-Flip）進而無聲改變神經網路權重與輸出行為的失效機制與抗輻射冗餘加固需求。",
+    "relevance": "高關聯｜針對航太與無人載具邊緣硬體的故障注入（Fault Injection）容錯與 AI 可靠性基礎問題。",
+    "badge": "24h 電子報 / Edge Reliability"
+  },
+  {
+    "id": "gmail-neuphonic-neutts-mini-1-edge-20261224",
+    "category": "UAV / Defense AI",
+    "title": "Neuphonic 開源 47M 裝置端語音模型 NeuTTS Mini-1（200MB 記憶體、56 ms 首音延遲），登頂 HF Open TTS 榜",
+    "source": "Gmail personal",
+    "date": "2026-12-24",
+    "url": "https://huggingface.co/neuphonic/neutts-mini-1",
+    "summary": "Neuphonic 釋出僅 4,700 萬參數的連續潛空間裝置端 TTS 模型（約 200 MB 峰值記憶體、Android 實測 56 ms 首音延遲），支援 9 語言與私有聲紋克隆；社群實測對比 7GB VRAM 模型可達約 8–9 成自然度，僅專有名詞讀音偶有誤差。",
+    "relevance": "展現超低記憶體佔用與毫秒級延遲之離線／邊緣人機語音介面部署可行性。",
+    "badge": "24h 電子報 / Edge AI"
+  },
+  {
     "id": "diu-bridge-maritime-cuas-class-act-1224",
     "category": "即將截止提醒",
     "title": "今日 12/24 23:59:59 EST 截止（剩約 15 小時）：DIU Bridge Program「CLASS ACT」海域反無人系統技術徵案（PROJ00728）",
@@ -1176,7 +1176,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.palantir.com/newsroom/ + /sitemap.xml + search_web (site:palantir.com/newsroom)",
@@ -1208,7 +1208,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://news.lockheedmartin.com/news-releases?pagetemplate=rss",
@@ -1216,7 +1216,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.rtx.com/news + search_web (site:rtx.com/news)",

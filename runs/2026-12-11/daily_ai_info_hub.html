@@ -93,10 +93,10 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -544,61 +544,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "lockheed-lion-swarm-autonomy-20261210",
-    "category": "UAV / Defense AI",
-    "title": "Lockheed Martin 於 Grand Sky 實測「Lion Swarm Autonomy」：單人自然語言指管逾 30 架異質無人機蜂群",
-    "source": "Lockheed Martin",
-    "date": "2026-12-10",
-    "url": "https://news.lockheedmartin.com/2026-12-10-Lockheed-Martin-Demonstrates-AI-Enabled-Drone-Swarms-for-Future-Battlefields",
-    "summary": "Lockheed Martin 於北達科他州 Grand Sky 展示「Lion Swarm Autonomy」任務作業系統，單一操作員透過 VCSi 地面站與 Breaker Industries 自然語言指令協調超過 30 架異質小型無人機（含 Skunk Works Indago 4 與 Group II 機型）完成 5 項任務，整合自動目標辨識追蹤、Swarmer FPV 打擊自主系統及 Tailwind / Northstar 拒止 GPS 導航技術。",
-    "relevance": "高度契合無人機蜂群自主協同（Swarm Autonomy）、人機迴路監管（operator-on-the-loop）、GNSS 拒止導航與邊緣自動目標辨識。",
-    "badge": "官方實測"
-  },
-  {
-    "id": "anduril-uk-project-nyx-20261210",
-    "category": "UAV / Defense AI",
-    "title": "英國國防部授予 Anduril UK 2,700 萬英鎊 Project NYX 合約，開發阿帕契直升機協同忠誠僚機",
-    "source": "Anduril",
-    "date": "2026-12-10",
-    "url": "https://www.gov.uk/government/news/apache-drone-loyal-wingmen-to-be-delivered-by-anduril-uk-as-defence-signs-latest-uncrewed-contract",
-    "summary": "英國國防部宣布授予 Anduril UK 價值 2,700 萬英鎊的 Project NYX（Land ACP）合約，攜手 GKN Aerospace 等夥伴開發具備自主任務軟體的「忠誠僚機」無人旋翼機原型，未來將與英國陸軍 AH-64E 阿帕契攻擊直升機協同執行偵察、目標獲取、電戰與打擊任務，預計 2027 年參與軍演並於 2030 年服役。",
-    "relevance": "涵蓋有人-無人協同作戰（MUM-T）、重型 VTOL 無人機自主軟體與 ISR/電戰任務載荷整合。",
-    "badge": "國防合約"
-  },
-  {
-    "id": "shield-ai-xbat-engine-test-20261208",
-    "category": "UAV / Defense AI",
-    "title": "Shield AI 全尺寸 X-BAT 垂直起降自主戰機原型機於堪薩斯完成 GE F110 引擎地面試車（7d 回補）",
-    "source": "Shield AI",
-    "date": "2026-12-08",
-    "url": "https://dronexl.co/2026/12/08/shield-ai-x-bat-engine-kansas-first-flight-2027/",
-    "summary": "據外媒披露，Shield AI 首架全尺寸 X-BAT 垂直起降自主戰機原型機（X-BAT 001）已於堪薩斯州 Newton 測試基地完成 GE F110 向量推力引擎地面試車，預計 12 月底進行吊車繫留懸停測試，首次無繫留自由飛行則調整至 2027 年 2 至 3 月（Shield AI 官網 HTTP 403，由外部媒體佐證）。",
-    "relevance": "追蹤 Hivemind 自主戰鬥機架構（X-BAT）全尺寸平台地面驗證與飛測時程推進。",
-    "badge": "7d 回補"
-  },
-  {
-    "id": "mnd-fadn-mimap-20261208",
-    "category": "UAV / Defense AI",
-    "title": "法國海軍「大西洋無人載具支隊」（FADN）成軍，導入 Thales AI MiMap 聲納判讀與 SLAM-F 指管系統（7d 回補）",
-    "source": "MND/DIO",
-    "date": "2026-12-08",
-    "url": "https://www.mnd.gov.tw/news/innovationnews/88439",
-    "summary": "國防部「國防創新／科技新知」轉載法國海軍 12 月 2 日正式成立「大西洋無人載具支隊」（FADN），並接收 Thales 交付之 SLAM-F 陸基作戰中心。該單位編配 USV 與 AUV 執行有人／無人協同（MUM-T）任務，透過 SAMDIS 合成孔徑聲納取得 6 視角成像並結合 AI 技術 MiMap 系統分析判讀與 M-Cube 指管系統，號稱水雷正確分類率達 99% 並將清除時間縮減 75%。",
-    "relevance": "涉及無人載具 MUM-T 協同作戰、多視角聲納感測融合及 AI 輔助目標識別與 C2 指管整合。",
-    "badge": "7d 回補"
-  },
-  {
-    "id": "mnd-mq1c-gray-eagle-er-20261208",
-    "category": "UAV / Defense AI",
-    "title": "美國陸軍接裝 4 架改良型 MQ-1C「灰鷹 ER」增程無人機，最大續航逾 40 小時（7d 回補）",
-    "source": "MND/DIO",
-    "date": "2026-12-08",
-    "url": "https://www.mnd.gov.tw/news/innovationnews/88438",
-    "summary": "國防部「國防創新／科技新知」轉載美國陸軍第 13 航空團第 2 營接收 4 架通用原子（GA-ASI）改良型 MQ-1C「灰鷹 ER」（GE-ER）無人機。新機升級動力與起落架結構，使最大續航由 25 小時提升至 40 小時以上，搭載 3 組雙通道 ARC-231 無線電、現代化安全資料鏈與開放式模組化介面（支援 SAR、EO/IR 感測器及電戰莢艙），預計 2027 年初啟動一線換裝訓練。",
-    "relevance": "涵蓋長航時軍用 ISR 無人機平台與開放式多感測器模組化升級動向。",
-    "badge": "7d 回補"
-  },
-  {
     "id": "anthropic-risk-report-updates-20261210",
     "category": "AI Reliability / Eval",
     "title": "Anthropic 更新 2026 年 8 月 Risk Report：上調模型失準風險評估並將自動化 AI 研發列為「不確定」",
@@ -984,6 +929,61 @@
     "badge": "Elastic Compute"
   },
   {
+    "id": "lockheed-lion-swarm-autonomy-20261210",
+    "category": "UAV / Defense AI",
+    "title": "Lockheed Martin 於 Grand Sky 實測「Lion Swarm Autonomy」：單人自然語言指管逾 30 架異質無人機蜂群",
+    "source": "Lockheed Martin",
+    "date": "2026-12-10",
+    "url": "https://news.lockheedmartin.com/2026-12-10-Lockheed-Martin-Demonstrates-AI-Enabled-Drone-Swarms-for-Future-Battlefields",
+    "summary": "Lockheed Martin 於北達科他州 Grand Sky 展示「Lion Swarm Autonomy」任務作業系統，單一操作員透過 VCSi 地面站與 Breaker Industries 自然語言指令協調超過 30 架異質小型無人機（含 Skunk Works Indago 4 與 Group II 機型）完成 5 項任務，整合自動目標辨識追蹤、Swarmer FPV 打擊自主系統及 Tailwind / Northstar 拒止 GPS 導航技術。",
+    "relevance": "高度契合無人機蜂群自主協同（Swarm Autonomy）、人機迴路監管（operator-on-the-loop）、GNSS 拒止導航與邊緣自動目標辨識。",
+    "badge": "官方實測"
+  },
+  {
+    "id": "anduril-uk-project-nyx-20261210",
+    "category": "UAV / Defense AI",
+    "title": "英國國防部授予 Anduril UK 2,700 萬英鎊 Project NYX 合約，開發阿帕契直升機協同忠誠僚機",
+    "source": "Anduril",
+    "date": "2026-12-10",
+    "url": "https://www.gov.uk/government/news/apache-drone-loyal-wingmen-to-be-delivered-by-anduril-uk-as-defence-signs-latest-uncrewed-contract",
+    "summary": "英國國防部宣布授予 Anduril UK 價值 2,700 萬英鎊的 Project NYX（Land ACP）合約，攜手 GKN Aerospace 等夥伴開發具備自主任務軟體的「忠誠僚機」無人旋翼機原型，未來將與英國陸軍 AH-64E 阿帕契攻擊直升機協同執行偵察、目標獲取、電戰與打擊任務，預計 2027 年參與軍演並於 2030 年服役。",
+    "relevance": "涵蓋有人-無人協同作戰（MUM-T）、重型 VTOL 無人機自主軟體與 ISR/電戰任務載荷整合。",
+    "badge": "國防合約"
+  },
+  {
+    "id": "shield-ai-xbat-engine-test-20261208",
+    "category": "UAV / Defense AI",
+    "title": "Shield AI 全尺寸 X-BAT 垂直起降自主戰機原型機於堪薩斯完成 GE F110 引擎地面試車（7d 回補）",
+    "source": "Shield AI",
+    "date": "2026-12-08",
+    "url": "https://dronexl.co/2026/12/08/shield-ai-x-bat-engine-kansas-first-flight-2027/",
+    "summary": "據外媒披露，Shield AI 首架全尺寸 X-BAT 垂直起降自主戰機原型機（X-BAT 001）已於堪薩斯州 Newton 測試基地完成 GE F110 向量推力引擎地面試車，預計 12 月底進行吊車繫留懸停測試，首次無繫留自由飛行則調整至 2027 年 2 至 3 月（Shield AI 官網 HTTP 403，由外部媒體佐證）。",
+    "relevance": "追蹤 Hivemind 自主戰鬥機架構（X-BAT）全尺寸平台地面驗證與飛測時程推進。",
+    "badge": "7d 回補"
+  },
+  {
+    "id": "mnd-fadn-mimap-20261208",
+    "category": "UAV / Defense AI",
+    "title": "法國海軍「大西洋無人載具支隊」（FADN）成軍，導入 Thales AI MiMap 聲納判讀與 SLAM-F 指管系統（7d 回補）",
+    "source": "MND/DIO",
+    "date": "2026-12-08",
+    "url": "https://www.mnd.gov.tw/news/innovationnews/88439",
+    "summary": "國防部「國防創新／科技新知」轉載法國海軍 12 月 2 日正式成立「大西洋無人載具支隊」（FADN），並接收 Thales 交付之 SLAM-F 陸基作戰中心。該單位編配 USV 與 AUV 執行有人／無人協同（MUM-T）任務，透過 SAMDIS 合成孔徑聲納取得 6 視角成像並結合 AI 技術 MiMap 系統分析判讀與 M-Cube 指管系統，號稱水雷正確分類率達 99% 並將清除時間縮減 75%。",
+    "relevance": "涉及無人載具 MUM-T 協同作戰、多視角聲納感測融合及 AI 輔助目標識別與 C2 指管整合。",
+    "badge": "7d 回補"
+  },
+  {
+    "id": "mnd-mq1c-gray-eagle-er-20261208",
+    "category": "UAV / Defense AI",
+    "title": "美國陸軍接裝 4 架改良型 MQ-1C「灰鷹 ER」增程無人機，最大續航逾 40 小時（7d 回補）",
+    "source": "MND/DIO",
+    "date": "2026-12-08",
+    "url": "https://www.mnd.gov.tw/news/innovationnews/88438",
+    "summary": "國防部「國防創新／科技新知」轉載美國陸軍第 13 航空團第 2 營接收 4 架通用原子（GA-ASI）改良型 MQ-1C「灰鷹 ER」（GE-ER）無人機。新機升級動力與起落架結構，使最大續航由 25 小時提升至 40 小時以上，搭載 3 組雙通道 ARC-231 無線電、現代化安全資料鏈與開放式模組化介面（支援 SAR、EO/IR 感測器及電戰莢艙），預計 2027 年初啟動一線換裝訓練。",
+    "relevance": "涵蓋長航時軍用 ISR 無人機平台與開放式多感測器模組化升級動向。",
+    "badge": "7d 回補"
+  },
+  {
     "id": "diu-gambit-deadline-1215",
     "category": "即將截止提醒",
     "title": "12/15 截止 (23:59 EST)：DIU「Gambit」戰術邊緣資源最佳化運算與多域感測／SI-ML 編排層徵案 (PROJ00667)",
@@ -1220,7 +1220,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://www.palantir.com/newsroom/ + /sitemap.xml + search_web",
@@ -1252,7 +1252,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_results",
     "window": "24h",
     "query": "https://news.lockheedmartin.com/",
@@ -1260,7 +1260,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://www.rtx.com/news",
@@ -1526,7 +1526,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (23)", "success_empty (9)", "failed (8)"];
     const COVERAGE_CHART_DATA = [23, 9, 8];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261211";
     const CURRENT_RUN_DATE = "2026-12-11";

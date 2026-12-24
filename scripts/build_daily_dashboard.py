@@ -17,6 +17,47 @@ WEEKDAYS_ZH = ["週一", "週二", "週三", "週四", "週五", "週六", "週�
 PAPER_BADGES = {"preprint", "top venue paper", "peer-reviewed", "research core"}
 PAPER_SOURCE_RE = re.compile(r"^(?:arXiv|alphaXiv|Hugging Face(?:\s+Papers)?|HF\s+(?:Daily\s+)?Papers|OpenReview|PMLR)\b", re.I)
 
+CATEGORY_ORDER_MAP = {
+    "Frontier Lab Research": 0,
+    "AI Reliability / Eval / Safety": 1,
+    "AI Reliability / Eval": 1,
+    "AI Reliability / UQ / CUSP": 1,
+    "AI Reliability / Falsification": 1,
+    "UAV / Robotics（商用／搜救／自主）": 2,
+    "UAV / Robotics": 2,
+    "Robotics / Adaptive Routing": 2,
+    "企業與產品": 3,
+    "開發者與平台": 3,
+    "Cloud / 基礎設施": 4,
+    "產業財務 & 趨勢": 5,
+    "產業財務": 5,
+    "AI 趨勢": 5,
+    "國防與徵案動態": 7,
+    "UAV / Defense AI": 7,
+    "Defense AI / ISR": 7,
+    "即將截止提醒": 8,
+    "即將截止機會": 8,
+    "明日截止提醒": 8,
+}
+
+
+def category_rank(name: str) -> int:
+    s = str(name or "").strip()
+    if s in CATEGORY_ORDER_MAP:
+        return CATEGORY_ORDER_MAP[s]
+    low = s.lower()
+    if "frontier lab" in low:
+        return 0
+    if "reliability" in low or "safety" in low or "eval" in low:
+        return 1
+    if "robot" in low or ("uav" in low and "defense" not in low and "國防" not in s):
+        return 2
+    if "國防" in s or "defense" in low:
+        return 7
+    if "截止" in s or "deadline" in low:
+        return 8
+    return 6
+
 
 def load_sources_config() -> tuple[dict[str, str], list[str]]:
     cfg = json.loads((ROOT / "config/SOURCES.yaml").read_text(encoding="utf-8"))
@@ -143,7 +184,7 @@ def collect_trend_series(target_date: str, current_queried: int, current_briefin
                 q = sum(1 for r in crows if r["status"] in {"success_results", "success_empty"})
             else:
                 ov = rd.get("coverage_summary_override") or {}
-                q = int(ov.get("success_results", 0)) + int(ov.get("success_empty", 38))
+                q = int(ov.get("success_results", 0)) + int(ov.get("success_empty", 45))
             series.append(
                 {
                     "label": label,
@@ -162,7 +203,7 @@ def collect_trend_series(target_date: str, current_queried: int, current_briefin
             b_cnt = len(json.loads(m_b.group(1))) if m_b and m_b.group(1).lstrip().startswith("[") else 0
             r_cnt = len(json.loads(m_r.group(1))) if m_r and m_r.group(1).lstrip().startswith("[") else 0
             cov_p = d_dir / "coverage.csv"
-            q = 38
+            q = 45
             if cov_p.is_file():
                 crows = list(csv.DictReader(cov_p.open(encoding="utf-8")))
                 q = sum(1 for r in crows if r["status"] in {"success_results", "success_empty"})
@@ -179,7 +220,10 @@ def build_html(date_str: str, allow_paper_overlap: bool = False) -> Path:
     run_data = json.loads(data_path.read_text(encoding="utf-8"))
     source_urls, ordered_sources = load_sources_config()
 
-    briefing_items: list[dict] = run_data.get("briefing_items", [])
+    briefing_items: list[dict] = sorted(
+        run_data.get("briefing_items", []),
+        key=lambda it: category_rank(str(it.get("category", ""))),
+    )
     radar_papers: list[dict] = run_data.get("radar_papers", [])
     if not allow_paper_overlap:
         validate_no_paper_in_briefing(briefing_items, date_str)
@@ -212,6 +256,7 @@ def build_html(date_str: str, allow_paper_overlap: bool = False) -> Path:
         c = str(it.get("category", "")).strip()
         if c and c not in categories:
             categories.append(c)
+    categories.sort(key=category_rank)
 
     radar_tags: list[str] = []
     for p in radar_papers:

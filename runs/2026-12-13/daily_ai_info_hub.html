@@ -93,10 +93,10 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -544,17 +544,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "darpa-maritime-mascal-rfi-20261209",
-    "category": "UAV / Defense AI",
-    "title": "DARPA 發布「Maritime MASCAL」RFI：徵求海上大規模傷亡搜救之自主系統、機器人與抗干擾 C2 通訊技術（7d 回補）",
-    "source": "DARPA",
-    "date": "2026-12-09",
-    "url": "https://www.darpa.mil/work-with-us/opportunities/darpa-sn-27-11",
-    "summary": "DARPA 生物科技辦公室（BTO）於 12 月 9 日發布特別通知 DARPA-SN-27-11（SAM.gov 公告至 2027-01-15 16:00 UTC 截止），針對海上大規模傷亡事件（數百至數千名人員）徵求產學研與非傳統防務廠商提供技術資訊；研究主題標記為 Autonomy|Biological|Maritime|Systems，明確徵求用於快速搜尋、定位、防護與打撈救援之感測、自主系統（autonomous systems）、機器人及抗電磁干擾（contested EM）C2 韌性通訊技術。",
-    "relevance": "屬於 7d 視窗內尚未收錄之 DARPA 官方徵詢，直接涉及海上搜救場域之無人自主載具、機器人與電磁對抗環境下的感測／C2 通訊。",
-    "badge": "7d 回補"
-  },
-  {
     "id": "microsoft-beyond-patching-artex-20261212",
     "category": "AI Reliability / Eval",
     "title": "Microsoft Security 發布《Beyond patching》：揭露 ARTEX 代理式攻擊於 3 小時內取得雲端高權限，提出三層防禦與 Perception 劇本",
@@ -641,6 +630,17 @@
     "summary": "AWS IAM 宣布將 IAM Access Analyzer 內建之免費「未使用存取分析器（unused access analyzer）」期限由 90 天延長至 120 天，並擴大至所有停用 role manager 的商業區域帳號（每帳號限一次）。該分析器可在不變動既有角色與權限下自動盤點閒置權限，協助雲端與代理工作負載收斂至最小權限原則。",
     "relevance": "輔助多代理與雲端工作負載落實 IAM 最小權限盤點與暴露面縮減。",
     "badge": "7d 回補 / IAM"
+  },
+  {
+    "id": "darpa-maritime-mascal-rfi-20261209",
+    "category": "UAV / Defense AI",
+    "title": "DARPA 發布「Maritime MASCAL」RFI：徵求海上大規模傷亡搜救之自主系統、機器人與抗干擾 C2 通訊技術（7d 回補）",
+    "source": "DARPA",
+    "date": "2026-12-09",
+    "url": "https://www.darpa.mil/work-with-us/opportunities/darpa-sn-27-11",
+    "summary": "DARPA 生物科技辦公室（BTO）於 12 月 9 日發布特別通知 DARPA-SN-27-11（SAM.gov 公告至 2027-01-15 16:00 UTC 截止），針對海上大規模傷亡事件（數百至數千名人員）徵求產學研與非傳統防務廠商提供技術資訊；研究主題標記為 Autonomy|Biological|Maritime|Systems，明確徵求用於快速搜尋、定位、防護與打撈救援之感測、自主系統（autonomous systems）、機器人及抗電磁干擾（contested EM）C2 韌性通訊技術。",
+    "relevance": "屬於 7d 視窗內尚未收錄之 DARPA 官方徵詢，直接涉及海上搜救場域之無人自主載具、機器人與電磁對抗環境下的感測／C2 通訊。",
+    "badge": "7d 回補"
   },
   {
     "id": "diu-gambit-deadline-1215",
@@ -881,7 +881,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.palantir.com/newsroom/ + /sitemap.xml + /docs/foundry/announcements/2026-12/ + search_web",
@@ -913,7 +913,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://news.lockheedmartin.com/ + search_web",
@@ -921,7 +921,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.rtx.com/news + search_web",
@@ -1187,7 +1187,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (15)", "success_empty (18)", "failed (7)"];
     const COVERAGE_CHART_DATA = [15, 18, 7];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261213";
     const CURRENT_RUN_DATE = "2026-12-13";

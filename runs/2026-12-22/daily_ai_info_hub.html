@@ -93,11 +93,11 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
             <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -544,61 +544,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "shield-ai-xbat-vertical-engine-run-20261222",
-    "category": "UAV / Defense AI",
-    "title": "Shield AI 完成 X-BAT 自主垂起戰機原型機首次垂直姿態發動機試車，推進 2027 年首飛時程",
-    "source": "Shield AI",
-    "date": "2026-12-22",
-    "url": "https://armyrecognition.com/news/aerospace-news/2026/shield-ai-completes-x-bat-autonomous-fighters-first-vertical-engine-runs-ahead-of-2027-flight-tests",
-    "summary": "Shield AI 於 12 月 22 日宣布在堪薩斯州 Newton 市 X-Forge 2 飛行測試基地，完成全尺寸 X-BAT 自主垂直起降（VTOL）戰機原型機的首次垂直姿態發動機地面試車。測試將 GE Aerospace F110 渦扇發動機結合軸對稱向量噴嘴（AVEN）置於機體垂直立姿狀態，驗證燃料輸送、潤滑、電力供應、控制系統與垂直進氣氣流整合，為後續繫留懸停與 2027 年初無跑道自由垂直飛行奠基；機載搭載 Hivemind 自主飛行軟體。",
-    "relevance": "直接追蹤 Track A UAV 無跑道自主系統整合與 Hivemind 機載自主飛控實測進展。",
-    "badge": "24h 新增"
-  },
-  {
-    "id": "shield-ai-aechelon-simulation-cca-handoff-7d-20261216",
-    "category": "UAV / Defense AI",
-    "title": "Shield AI（Aechelon）推進高保真感測器模擬與人機交接驗證環境，支援 CCA 自主協同作戰機測試",
-    "source": "Shield AI",
-    "date": "2026-12-16",
-    "url": "https://shield.ai/aechelons-year-in-simulation-a-conversation-with-bert-sawyer/",
-    "summary": "7d 回補新增：Shield AI 併購模擬廠商 Aechelon 後公布年度模擬技術回顧，說明以單一高保真全球視覺與地形資料庫同步驅動飛行員艙外視景與自主飛機感測器模擬，並在天候與光照劇變下反覆驗證自主演算法反應；針對美國空軍 CCA 協同作戰機建立「受限情境人機交接（handoff）」與失效提示之模擬復盤流程。",
-    "relevance": "對應 Track A Simulation-based Evaluation、感測器物理模擬與人機不確定性交接機制。",
-    "badge": "7d 回補"
-  },
-  {
-    "id": "shield-ai-hivemind-green-wolf-ew-7d-20261215",
-    "category": "UAV / Defense AI",
-    "title": "Hivemind 自主軟體整合 L3Harris Green Wolf 電戰載具完成實飛重規劃與多機 SEAD 模擬",
-    "source": "Shield AI",
-    "date": "2026-12-15",
-    "url": "https://shield.ai/autonomy-meets-electronic-warfare-hivemind-on-green-wolf/",
-    "summary": "7d 回補新增：Shield AI 發布 Hivemind 任務自主軟體整合至 L3Harris「Green Wolf」空射電戰無人載具之測試成果：海上實飛搭載 Deceptor 射頻酬載並串接 DiSCO 電磁戰場管理系統，在操作員臨時更改搜尋區時於 1 秒內完成即時自主重規劃；HITL 模擬亦展示多機自動分割搜尋區與複查未知輻射源之協同分工。",
-    "relevance": "高度契合 Track A UAV/ISR 抗電戰自主任務重規劃與多代理協同分工。",
-    "badge": "7d 回補"
-  },
-  {
-    "id": "gmail-nvidia-robotics-alpamayo-isaac-newton-20261221",
-    "category": "UAV / Defense AI",
-    "title": "NVIDIA 12 月實體 AI 與機器人更新：Alpamayo 推理導航、Isaac Lab 3.1、Newton 1.9 與 Microduck Jetson 代理",
-    "source": "Gmail personal",
-    "date": "2026-12-21",
-    "url": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/",
-    "summary": "NVIDIA Robotics & Edge AI 電子報彙整 12 月核心更新：改編自駕推理模型 Alpamayo 執行人形與越野機器人推理導航；於 Hugging Face 公開以 Cosmos＋Nemotron Bolt 在 Jetson Orin Nano 與 Isaac Sim 驅動 Microduck 之代理控制（https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck）；並同步釋出強化學習模擬框架 Isaac Lab 3.1 與物理引擎 Newton 1.9（https://github.com/newton-physics/newton/releases/tag/v1.9.0）。",
-    "relevance": "直接對接 Track A Jetson Orin Nano 邊緣自主導航、Isaac Sim 模擬與物理引擎開源工具鏈。",
-    "badge": "24h 電子報 / NVIDIA Robotics"
-  },
-  {
-    "id": "gmail-pi-robotics-pi1-horizon-20261222",
-    "category": "UAV / Defense AI",
-    "title": "Physical Intelligence 機器人基礎模型 π₁ 里程碑：長程家務物理操作進展達人類遠控 7 分鐘水準",
-    "source": "Gmail personal",
-    "date": "2026-12-22",
-    "url": "https://www.pi.website/blog/pi1",
-    "summary": "Turing Post 追蹤 Physical Intelligence 發布新世代機器人基礎模型 π₁，能自主完成相當於專業人類遠端操作近 7 分鐘複雜摺衣與整理流程一半之長視界物理任務，較 8 個月前 π₀.₇ 的 39 秒基準顯著躍進。",
-    "relevance": "追蹤具身基礎模型（Embodied Foundation Models）長視界實體操作泛化邊界。",
-    "badge": "24h 電子報 / Turing Post"
-  },
-  {
     "id": "anthropic-model8-14day-rsi-cooldown-pilot-20261221",
     "category": "AI Reliability / Eval",
     "title": "Anthropic 完成「AI 自我改進 14 天冷卻期」首輪試點（Model 8 能力研發佔比降至 0.3%），揭露研究員代理支出年增百倍",
@@ -940,6 +885,61 @@
     "badge": "24h 電子報 / 財報狗"
   },
   {
+    "id": "shield-ai-xbat-vertical-engine-run-20261222",
+    "category": "UAV / Defense AI",
+    "title": "Shield AI 完成 X-BAT 自主垂起戰機原型機首次垂直姿態發動機試車，推進 2027 年首飛時程",
+    "source": "Shield AI",
+    "date": "2026-12-22",
+    "url": "https://armyrecognition.com/news/aerospace-news/2026/shield-ai-completes-x-bat-autonomous-fighters-first-vertical-engine-runs-ahead-of-2027-flight-tests",
+    "summary": "Shield AI 於 12 月 22 日宣布在堪薩斯州 Newton 市 X-Forge 2 飛行測試基地，完成全尺寸 X-BAT 自主垂直起降（VTOL）戰機原型機的首次垂直姿態發動機地面試車。測試將 GE Aerospace F110 渦扇發動機結合軸對稱向量噴嘴（AVEN）置於機體垂直立姿狀態，驗證燃料輸送、潤滑、電力供應、控制系統與垂直進氣氣流整合，為後續繫留懸停與 2027 年初無跑道自由垂直飛行奠基；機載搭載 Hivemind 自主飛行軟體。",
+    "relevance": "直接追蹤 Track A UAV 無跑道自主系統整合與 Hivemind 機載自主飛控實測進展。",
+    "badge": "24h 新增"
+  },
+  {
+    "id": "shield-ai-aechelon-simulation-cca-handoff-7d-20261216",
+    "category": "UAV / Defense AI",
+    "title": "Shield AI（Aechelon）推進高保真感測器模擬與人機交接驗證環境，支援 CCA 自主協同作戰機測試",
+    "source": "Shield AI",
+    "date": "2026-12-16",
+    "url": "https://shield.ai/aechelons-year-in-simulation-a-conversation-with-bert-sawyer/",
+    "summary": "7d 回補新增：Shield AI 併購模擬廠商 Aechelon 後公布年度模擬技術回顧，說明以單一高保真全球視覺與地形資料庫同步驅動飛行員艙外視景與自主飛機感測器模擬，並在天候與光照劇變下反覆驗證自主演算法反應；針對美國空軍 CCA 協同作戰機建立「受限情境人機交接（handoff）」與失效提示之模擬復盤流程。",
+    "relevance": "對應 Track A Simulation-based Evaluation、感測器物理模擬與人機不確定性交接機制。",
+    "badge": "7d 回補"
+  },
+  {
+    "id": "shield-ai-hivemind-green-wolf-ew-7d-20261215",
+    "category": "UAV / Defense AI",
+    "title": "Hivemind 自主軟體整合 L3Harris Green Wolf 電戰載具完成實飛重規劃與多機 SEAD 模擬",
+    "source": "Shield AI",
+    "date": "2026-12-15",
+    "url": "https://shield.ai/autonomy-meets-electronic-warfare-hivemind-on-green-wolf/",
+    "summary": "7d 回補新增：Shield AI 發布 Hivemind 任務自主軟體整合至 L3Harris「Green Wolf」空射電戰無人載具之測試成果：海上實飛搭載 Deceptor 射頻酬載並串接 DiSCO 電磁戰場管理系統，在操作員臨時更改搜尋區時於 1 秒內完成即時自主重規劃；HITL 模擬亦展示多機自動分割搜尋區與複查未知輻射源之協同分工。",
+    "relevance": "高度契合 Track A UAV/ISR 抗電戰自主任務重規劃與多代理協同分工。",
+    "badge": "7d 回補"
+  },
+  {
+    "id": "gmail-nvidia-robotics-alpamayo-isaac-newton-20261221",
+    "category": "UAV / Defense AI",
+    "title": "NVIDIA 12 月實體 AI 與機器人更新：Alpamayo 推理導航、Isaac Lab 3.1、Newton 1.9 與 Microduck Jetson 代理",
+    "source": "Gmail personal",
+    "date": "2026-12-21",
+    "url": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/",
+    "summary": "NVIDIA Robotics & Edge AI 電子報彙整 12 月核心更新：改編自駕推理模型 Alpamayo 執行人形與越野機器人推理導航；於 Hugging Face 公開以 Cosmos＋Nemotron Bolt 在 Jetson Orin Nano 與 Isaac Sim 驅動 Microduck 之代理控制（https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck）；並同步釋出強化學習模擬框架 Isaac Lab 3.1 與物理引擎 Newton 1.9（https://github.com/newton-physics/newton/releases/tag/v1.9.0）。",
+    "relevance": "直接對接 Track A Jetson Orin Nano 邊緣自主導航、Isaac Sim 模擬與物理引擎開源工具鏈。",
+    "badge": "24h 電子報 / NVIDIA Robotics"
+  },
+  {
+    "id": "gmail-pi-robotics-pi1-horizon-20261222",
+    "category": "UAV / Defense AI",
+    "title": "Physical Intelligence 機器人基礎模型 π₁ 里程碑：長程家務物理操作進展達人類遠控 7 分鐘水準",
+    "source": "Gmail personal",
+    "date": "2026-12-22",
+    "url": "https://www.pi.website/blog/pi1",
+    "summary": "Turing Post 追蹤 Physical Intelligence 發布新世代機器人基礎模型 π₁，能自主完成相當於專業人類遠端操作近 7 分鐘複雜摺衣與整理流程一半之長視界物理任務，較 8 個月前 π₀.₇ 的 39 秒基準顯著躍進。",
+    "relevance": "追蹤具身基礎模型（Embodied Foundation Models）長視界實體操作泛化邊界。",
+    "badge": "24h 電子報 / Turing Post"
+  },
+  {
     "id": "mnd-navy-vtol-uav-tender-1223",
     "category": "即將截止提醒",
     "title": "明日 12/23 09:00 截止（剩 1 天）：台灣海軍 359.73 億元「智慧垂直起降型無人機」遠鴞專案（案號 PA16355L136）",
@@ -1208,7 +1208,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.palantir.com/newsroom/ + /sitemap.xml + search_web site:palantir.com/newsroom",
@@ -1240,7 +1240,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://news.lockheedmartin.com/news-releases?pagetemplate=rss",
@@ -1248,7 +1248,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "24h+7d",
     "query": "https://www.rtx.com/news (403) + search_web site:rtx.com/news",
@@ -1498,7 +1498,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (22)", "success_empty (14)", "failed (2)"];
     const COVERAGE_CHART_DATA = [22, 14, 2];
-    const TREND_SERIES = [{"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261222";
     const CURRENT_RUN_DATE = "2026-12-22";

@@ -93,10 +93,10 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -543,28 +543,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "shieldai-netherlands-ip-20261209",
-    "category": "UAV / Defense AI",
-    "title": "Shield AI 與荷蘭政府簽署工業參與協議，推進 V-BAT/X-BAT 與 Hivemind 自主飛行測試（搜尋驗證）",
-    "source": "Shield AI",
-    "date": "2026-12-09",
-    "url": "https://shield.ai/shield-signs-industrial-participation-agreement-to-strengthen-collaboration-with-netherlands-defence-technological-and-industrial-base/",
-    "summary": "Shield AI 於 12 月 9 日與荷蘭經濟事務與氣候政策部軍事生產專員辦公室（CMP）簽署首份正式工業參與協議，建立荷蘭當地採購 V-BAT 無人機零組件框架，並攜手荷蘭應用科學研究院（TNO）及皇家荷蘭航空航太中心（NLR）針對 Hivemind AI 自主駕駛平台與 X-BAT 無跑道依賴自主打擊戰機展開聯合研發與實測合作（因官網直連 HTTP 403，本則官方頁面已透過搜尋驗證）。",
-    "relevance": "涵蓋 Hivemind 自主飛行 AI 平台、V-BAT/X-BAT 無人航空系統之北約盟國聯合測試與驗證（T&E）。",
-    "badge": "官方新聞 (搜尋驗證)"
-  },
-  {
-    "id": "mnd-mq9b-arrival-20261208",
-    "category": "UAV / Defense AI",
-    "title": "空軍花蓮基地接裝首批 2 架 MQ-9B 型無人機，強化長滯空與多元 ISR 情監偵能量",
-    "source": "MND/DIO",
-    "date": "2026-12-08",
-    "url": "https://www.mnd.gov.tw/news/mnd/88445",
-    "summary": "中華民國國防部於 12 月 8 日公告空軍司令部在花蓮基地舉行首批兩架 MQ-9B 無人機接裝典禮（美國在台協會代表出席），該型機具備長時間滯空與多元情監偵（ISR）感測能力，後續將整合現有偵照能量、推動維保訓練與系統整合以加速形成戰力。",
-    "relevance": "台灣大型長滯空 ISR 無人載具（UAS）關鍵部署節點，牽動情監偵系統整合與空海態勢感知能量。",
-    "badge": "台灣國防 / ISR"
-  },
-  {
     "id": "anthropic-wag-mcp-standard-20261208",
     "category": "AI Reliability / Eval",
     "title": "Anthropic 發表 Workload Authorization Grant (WAG) 開放標準，強化代理存取 MCP 伺服器權限隔離",
@@ -807,6 +785,28 @@
     "badge": "World Model Infra"
   },
   {
+    "id": "shieldai-netherlands-ip-20261209",
+    "category": "UAV / Defense AI",
+    "title": "Shield AI 與荷蘭政府簽署工業參與協議，推進 V-BAT/X-BAT 與 Hivemind 自主飛行測試（搜尋驗證）",
+    "source": "Shield AI",
+    "date": "2026-12-09",
+    "url": "https://shield.ai/shield-signs-industrial-participation-agreement-to-strengthen-collaboration-with-netherlands-defence-technological-and-industrial-base/",
+    "summary": "Shield AI 於 12 月 9 日與荷蘭經濟事務與氣候政策部軍事生產專員辦公室（CMP）簽署首份正式工業參與協議，建立荷蘭當地採購 V-BAT 無人機零組件框架，並攜手荷蘭應用科學研究院（TNO）及皇家荷蘭航空航太中心（NLR）針對 Hivemind AI 自主駕駛平台與 X-BAT 無跑道依賴自主打擊戰機展開聯合研發與實測合作（因官網直連 HTTP 403，本則官方頁面已透過搜尋驗證）。",
+    "relevance": "涵蓋 Hivemind 自主飛行 AI 平台、V-BAT/X-BAT 無人航空系統之北約盟國聯合測試與驗證（T&E）。",
+    "badge": "官方新聞 (搜尋驗證)"
+  },
+  {
+    "id": "mnd-mq9b-arrival-20261208",
+    "category": "UAV / Defense AI",
+    "title": "空軍花蓮基地接裝首批 2 架 MQ-9B 型無人機，強化長滯空與多元 ISR 情監偵能量",
+    "source": "MND/DIO",
+    "date": "2026-12-08",
+    "url": "https://www.mnd.gov.tw/news/mnd/88445",
+    "summary": "中華民國國防部於 12 月 8 日公告空軍司令部在花蓮基地舉行首批兩架 MQ-9B 無人機接裝典禮（美國在台協會代表出席），該型機具備長時間滯空與多元情監偵（ISR）感測能力，後續將整合現有偵照能量、推動維保訓練與系統整合以加速形成戰力。",
+    "relevance": "台灣大型長滯空 ISR 無人載具（UAS）關鍵部署節點，牽動情監偵系統整合與空海態勢感知能量。",
+    "badge": "台灣國防 / ISR"
+  },
+  {
     "id": "diu-gauntlet2-deadline-1209",
     "category": "即將截止提醒",
     "title": "今日截止 (12/09 23:59 EST)：DIU Drone Dominance Extended Range Strike - Gauntlet II 遠程無人機挑戰賽 (PROJ00725)",
@@ -1034,7 +1034,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_results",
     "window": "24h",
     "query": "https://www.palantir.com/newsroom/ + /docs/foundry/announcements/2026-12/ + search_web",
@@ -1066,7 +1066,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://news.lockheedmartin.com/",
@@ -1074,7 +1074,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://www.rtx.com/news + /sitemap.xml",
@@ -1340,7 +1340,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (22)", "success_empty (12)", "failed (6)"];
     const COVERAGE_CHART_DATA = [22, 12, 6];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261209";
     const CURRENT_RUN_DATE = "2026-12-09";

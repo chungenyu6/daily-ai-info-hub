@@ -93,11 +93,11 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" id="categoryFilters">
             <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部</button>
-            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="AI Reliability / Eval" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">AI Reliability / Eval</button>
             <button type="button" data-cat="企業與產品" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">企業與產品</button>
             <button type="button" data-cat="Cloud / 基礎設施" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cloud / 基礎設施</button>
             <button type="button" data-cat="產業財務" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">產業財務</button>
+            <button type="button" data-cat="UAV / Defense AI" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UAV / Defense AI</button>
             <button type="button" data-cat="即將截止提醒" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">即將截止提醒</button>
           </div>
           <div class="flex items-center gap-2">
@@ -544,28 +544,6 @@
 
     const BRIEFING_ITEMS = [
   {
-    "id": "diu-usaf-mma-7-vendors-20261205",
-    "category": "UAV / Defense AI",
-    "title": "美國空軍與 DIU 公布「大規模模組化無人機（Massed Modular Aircraft, MMA）」初階設計 7 家入選廠商（含 Anduril 與 Shield AI）",
-    "source": "DIU / USAF",
-    "date": "2026-12-05",
-    "url": "https://www.af.mil/News/Article-Display/Article/4669523/usaf-diu-award-vendors-for-massed-modular-aircraft-initial-design/",
-    "summary": "美國空軍（USAF）與國防創新單位（DIU）宣布選定 7 家廠商推進 Massed Modular Aircraft（MMA）計畫初階設計與原型研製，入選廠商包括 Anduril Industries、Chaos Industries、General Atomics、Grid Aero、Otto Aerospace、Shield AI 與 Swarm Aero。該計畫鎖定低成本、可大規模量產並採用開放任務系統（Open Mission Systems）標準介面之模組化無人機，目標載重 2,800 磅並可依任務快速抽換 ISR 感測器與防區外打擊酬載。",
-    "relevance": "直接涵蓋美軍空軍與 DIU 最新開放式任務架構自主 ISR／打擊無人載具原型計畫，並同時納入雙雄 Anduril 與 Shield AI。",
-    "badge": "Modular UAS / OMS"
-  },
-  {
-    "id": "palantir-aip-grok-46-47-dod-il5-backfill",
-    "category": "UAV / Defense AI",
-    "title": "Palantir AIP 於美國政府租戶（DoD IL2 / IL4 / IL5）上線 xAI Grok 4.6 與 Grok 4.7（7d 回補）",
-    "source": "Palantir",
-    "date": "2026-12-01",
-    "url": "https://www.palantir.com/docs/foundry/announcements/2026-12",
-    "summary": "Palantir 於 Foundry/AIP 官方 2026-12 更新公告宣布，透過 AWS GovCloud (US) Amazon Bedrock 在 AIP 針對美國政府租戶開放 xAI Grok 4.6 與 Grok 4.7 實驗性支援，可部署於 DoD Impact Level 2 / 4 / 5（IL2/IL4/IL5）及 FedRAMP Moderate / High 環境，支援多模態輸入、可調式推理深度與結構化工具調用。",
-    "relevance": "追蹤美軍受控等級（DoD IL4/IL5）防務指揮與情報平台之多模型代理推理整合進度。",
-    "badge": "DoD IL5 / GovCloud"
-  },
-  {
     "id": "openai-anthropic-joint-cryptography-statement-20261205",
     "category": "AI Reliability / Eval",
     "title": "OpenAI 與 Anthropic 同步發布密碼學進展聯合聲明：未公開模型獨立發現網路基礎密碼弱點，PQC 遷移提前至 2027 H1",
@@ -685,6 +663,28 @@
     "summary": "受惠 Q4 合約價延續漲勢，南亞科（2408）11 月營收 473.28 億元（年增 365%）、華邦電（2344）305.2 億元（年增 254%）、晶豪科 71.71 億元（年增 412%）；但 TrendForce 指 NAND 現貨價三週跌逾 20%、128Gb MLC 合約價 23 個月首跌（-8.0%），隨低價庫存耗盡，創見（Q3 毛利率 77.0%→56.5%）、宇瞻與威剛毛利率顯著滑落；反觀十銓（4967）因 AI 伺服器與企業 B2B 營收占比拉升至 64.68%（去年同期 24.68%），Q3 毛利率逆勢升至 49.3%。",
     "relevance": "揭示台系記憶體與模組廠在消費性需求反轉與 AI 伺服器 B2B 結構分化下的真實獲利韌性。",
     "badge": "TW Memory & AI Server"
+  },
+  {
+    "id": "diu-usaf-mma-7-vendors-20261205",
+    "category": "UAV / Defense AI",
+    "title": "美國空軍與 DIU 公布「大規模模組化無人機（Massed Modular Aircraft, MMA）」初階設計 7 家入選廠商（含 Anduril 與 Shield AI）",
+    "source": "DIU / USAF",
+    "date": "2026-12-05",
+    "url": "https://www.af.mil/News/Article-Display/Article/4669523/usaf-diu-award-vendors-for-massed-modular-aircraft-initial-design/",
+    "summary": "美國空軍（USAF）與國防創新單位（DIU）宣布選定 7 家廠商推進 Massed Modular Aircraft（MMA）計畫初階設計與原型研製，入選廠商包括 Anduril Industries、Chaos Industries、General Atomics、Grid Aero、Otto Aerospace、Shield AI 與 Swarm Aero。該計畫鎖定低成本、可大規模量產並採用開放任務系統（Open Mission Systems）標準介面之模組化無人機，目標載重 2,800 磅並可依任務快速抽換 ISR 感測器與防區外打擊酬載。",
+    "relevance": "直接涵蓋美軍空軍與 DIU 最新開放式任務架構自主 ISR／打擊無人載具原型計畫，並同時納入雙雄 Anduril 與 Shield AI。",
+    "badge": "Modular UAS / OMS"
+  },
+  {
+    "id": "palantir-aip-grok-46-47-dod-il5-backfill",
+    "category": "UAV / Defense AI",
+    "title": "Palantir AIP 於美國政府租戶（DoD IL2 / IL4 / IL5）上線 xAI Grok 4.6 與 Grok 4.7（7d 回補）",
+    "source": "Palantir",
+    "date": "2026-12-01",
+    "url": "https://www.palantir.com/docs/foundry/announcements/2026-12",
+    "summary": "Palantir 於 Foundry/AIP 官方 2026-12 更新公告宣布，透過 AWS GovCloud (US) Amazon Bedrock 在 AIP 針對美國政府租戶開放 xAI Grok 4.6 與 Grok 4.7 實驗性支援，可部署於 DoD Impact Level 2 / 4 / 5（IL2/IL4/IL5）及 FedRAMP Moderate / High 環境，支援多模態輸入、可調式推理深度與結構化工具調用。",
+    "relevance": "追蹤美軍受控等級（DoD IL4/IL5）防務指揮與情報平台之多模型代理推理整合進度。",
+    "badge": "DoD IL5 / GovCloud"
   },
   {
     "id": "diu-gauntlet2-deadline-1206",
@@ -924,7 +924,7 @@
   },
   {
     "source": "Palantir",
-    "url": "https://www.palantir.com/newsroom/",
+    "url": "",
     "status": "success_results",
     "window": "7d",
     "query": "https://www.palantir.com/newsroom/ + /docs/foundry/announcements/2026-12 + search_web",
@@ -956,7 +956,7 @@
   },
   {
     "source": "Lockheed Martin",
-    "url": "https://news.lockheedmartin.com/",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://news.lockheedmartin.com/",
@@ -964,7 +964,7 @@
   },
   {
     "source": "RTX",
-    "url": "https://www.rtx.com/news",
+    "url": "",
     "status": "success_empty",
     "window": "7d",
     "query": "https://www.rtx.com/news + search_web(site:rtx.com/news 2026 December)",
@@ -1230,7 +1230,7 @@
 
     const COVERAGE_CHART_LABELS = ["success_results (21)", "success_empty (16)", "failed (3)"];
     const COVERAGE_CHART_DATA = [21, 16, 3];
-    const TREND_SERIES = [{"label": "12-15 (週二)", "queried": 32, "briefing": 35, "radar": 8}, {"label": "12-16 (週三)", "queried": 32, "briefing": 38, "radar": 8}, {"label": "12-17 (週四)", "queried": 31, "briefing": 25, "radar": 8}, {"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}];
+    const TREND_SERIES = [{"label": "12-18 (週五)", "queried": 35, "briefing": 32, "radar": 8}, {"label": "12-19 (週六)", "queried": 35, "briefing": 40, "radar": 8}, {"label": "12-20 (週日)", "queried": 35, "briefing": 17, "radar": 8}, {"label": "12-21 (週一)", "queried": 36, "briefing": 27, "radar": 8}, {"label": "12-22 (週二)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-23 (週三)", "queried": 36, "briefing": 42, "radar": 8}, {"label": "12-24 (週四)", "queried": 36, "briefing": 39, "radar": 8}];
 
     const BOOKMARK_STORAGE_KEY = "daily_ai_info_hub_bookmarks_20261206";
     const CURRENT_RUN_DATE = "2026-12-06";
