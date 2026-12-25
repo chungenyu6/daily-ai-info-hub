@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gist_sync import GIST_SYNC_JS  # noqa: E402
 WEEKDAYS_ZH = ["週一", "週二", "週三", "週四", "週五", "週六", "週日"]
 PAPER_BADGES = {"preprint", "top venue paper", "peer-reviewed", "research core"}
-PAPER_SOURCE_RE = re.compile(r"^(?:arXiv|alphaXiv|Hugging Face(?:\s+Papers)?|HF\s+(?:Daily\s+)?Papers|OpenReview|PMLR)\b", re.I)
+PAPER_SOURCE_RE = re.compile(r"^(?:arXiv|alphaXiv|Hugging Face(?!\s+Blog)(?:\s+Papers)?|HF\s+(?:Daily\s+)?Papers|OpenReview|PMLR)\b", re.I)
 
 CATEGORY_ORDER_MAP = {
     "Frontier Lab Research": 0,

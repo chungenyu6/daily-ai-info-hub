@@ -1,0 +1,22 @@
+# Live Execution Coverage Audit (`daily-ai-info-hub` v1.4 / AOS v1.5)
+- **Status**: `DEGRADED_43_OF_45` (43/45 registry units in updated `config/SOURCES.yaml` queried successfully, including `Gmail personal` OAuth via `google-workspace` MCP, all 9 Frontier Lab / Research Blogs, all 3 Cloud blogs, all 8 commercial UAV/robotics sources, `Hacker News`, and all 4 Taiwan defense/UAV sources; `Meta`, `Microsoft`, `Shield AI`, and `DoD/CDAO` verified via legal public RSS/`search_web` per `AOS.md` §2.1; 2 sources marked `failed`: `OpenReview` `api2.openreview.net` HTTP 403 Forbidden and `Semantic Scholar` Graph API HTTP 429; 5 parallel `self` subagents executed via `invoke_subagent`).
+- **Execution Timestamp (Actual Cutoff)**: `2026-12-25T08:00:00-06:00` (`2026-12-25T14:00:00+00:00` UTC / `2026-12-25 09:00:00 EST` / `2026-12-25 22:00:00 CST`).
+- **Configuration Read**: `AGENTS.md` (`v1.4`), `config/AOS.md` (`v1.5`), `config/SOURCES.yaml` (45 registry units), `config/RESEARCH_PROFILE.md`, `config/venues.json`, `state/dedup_index.jsonl` (214 prior records).
+- **Venue Tracker Status**: Live check of `https://raw.githubusercontent.com/chungenyu6/venue-tracker/main/conference_tracker.md` succeeded (`HTTP 200`, `Last updated: 2026-11-01`), matching local `config/venues.json` (26 whitelisted venues).
+- **Gmail Personal Connector**:
+  - `google-workspace` MCP `search_gmail_messages` (`newer_than:1d -in:spam -in:trash -from:linkedin.com`) succeeded: 12 emails inspected; 8 non-AI personal/banking/promotional emails filtered out; 4 tech/AI/finance newsletters processed (37 extracted items deduplicated against `runs/2026-12-18..24`, incl. dropping `roundup-looped-transformers` already covered on `2026-12-19`, and merging `IEEE Spectrum` wheeled humanoid item); 0 embedded papers.
+  - All personal email addresses, message/thread IDs, user-authenticated Gmail query URLs, and newsletter tracking/unsubscribe tokens stripped; public web-version or canonical URLs verified HTTP 200.
+- **Query Execution Breakdown (45 Registry Units)**:
+  - `success_results`: 16 (`Gmail personal`, `Hugging Face Blog`, `Berkeley BAIR Blog`, `IEEE Spectrum Robotics`, `Unitree`, `MND/DIO`, `Hacker News`, `arXiv`, `alphaXiv`, `Hugging Face`, `PMLR`, `other formal proceedings`, `OpenAlex`, `ACL Anthology`, `CVF`, `author GitHub`)
+  - `success_empty`: 27 (`OpenAI`, `Anthropic`, `Google DeepMind`, `Meta`, `Microsoft`, `NVIDIA`, `AllenAI / Ai2 Blog`, `AWS`, `Azure`, `Google Cloud`, `DJI Enterprise Insights`, `Agibot`, `Figure AI`, `Skild AI`, `Skydio`, `AeroVironment`, `Anduril`, `Shield AI`, `DARPA`, `DIU`, `DoD/CDAO`, `ARL`, `AFRL`, `NIST`, `NCSIST`, `Space ChiaYi (亞創中心)`, `Tron Future (創未來)`)
+  - `failed`: 2 (`OpenReview` `api2.openreview.net` HTTP 403 Forbidden; `Semantic Scholar` Graph API HTTP 429)
+  - `not_queried`: 0
+  - **Query Execution Rate**: `43/45` (`95.6%`).
+- **Dev/Ops Fix Applied**:
+  - Fixed `PAPER_SOURCE_RE` in `scripts/build_daily_dashboard.py` (`Hugging Face(?!\s+Blog)(?:\s+Papers)?`) because `"Hugging Face Blog"` (added in `SOURCES.yaml` v1.4) previously falsely matched `"Hugging Face\b"` in `validate_no_paper_in_briefing`.
+- **Deduplication, Paper Isolation & Deadline Verification**:
+  - Prior records in `state/dedup_index.jsonl`: 214
+  - New papers added to `state/dedup_index.jsonl`: 8 (`EMNLP2026:2026.emnlp-main.2326`, `CVPR2026:Zhang-APEX`, `HF:2612.41450`, `alphaXiv:2612.39801`, `arXiv:2612.41065`, `arXiv:2612.38965`, `HF:2612.41454`, `alphaXiv:2612.39739`), bringing total to 222 records.
+  - Paper isolation verified: zero preprints or conference papers placed in `briefing_items`.
+  - Relevance Gate filtering: excluded `Agibot` Chimelong parade PR (10:27 CST > cutoff & entertainment), `DoD` Cyber Command 2.0 general policy, `MND` F-16 inspection / Air Force commander ceremony / 584th Brigade live fire, `DARPA-SN-27-14` QBI quantum workshop, and `AWS` routine EC2/RDS maintenance.
+  - **Deadline Verification (`2026-12-25` to `2027-01-01`, 1 active item)**: `DIU PROJ00728` and `PROJ00729` expired `2026-12-24 23:59:59 EST` (verified HTTP 404 & removed from open solicitations). Remaining 1 active deadline: Taiwan Navy suicide USV public feedback (due today `2026-12-25`).

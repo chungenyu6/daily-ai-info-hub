@@ -212,3 +212,12 @@
 {"id": "HF:2612.39625", "url": "https://huggingface.co/papers/2612.39625", "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence", "first_seen": "2026-12-24", "status": "open-source"}
 {"id": "alphaXiv:2612.37604", "url": "https://www.alphaxiv.org/abs/2612.37604", "title": "KDA: Kernel Design Agents", "first_seen": "2026-12-24", "status": "open-source"}
 {"id": "HF:2612.37536", "url": "https://huggingface.co/papers/2612.37536", "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents", "first_seen": "2026-12-24", "status": "preprint"}
+
+{"id": "EMNLP2026:2026.emnlp-main.2326", "url": "https://aclanthology.org/2026.emnlp-main.2326/", "title": "Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving LLM Agents", "first_seen": "2026-12-25", "status": "open-source"}
+{"id": "CVPR2026:Zhang-APEX", "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_APEX_A_Decoupled_Memory-based_Explorer_for_Asynchronous_Aerial_Object_Goal_CVPR_2026_paper.html", "title": "APEX: A Decoupled Memory-based Explorer for Asynchronous Aerial Object Goal Navigation", "first_seen": "2026-12-25", "status": "peer-reviewed"}
+{"id": "HF:2612.41450", "url": "https://huggingface.co/papers/2612.41450", "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?", "first_seen": "2026-12-25", "status": "open-source"}
+{"id": "alphaXiv:2612.39801", "url": "https://www.alphaxiv.org/abs/2612.39801", "title": "Scout-and-Probe: Online Label-Free Monitor for Multi-Agent Systems", "first_seen": "2026-12-25", "status": "preprint"}
+{"id": "arXiv:2612.41065", "url": "https://arxiv.org/abs/2612.41065", "title": "Turning Sampling Uncertainty into Risk Guarantees for MLLM-Based Video Temporal Grounding", "first_seen": "2026-12-25", "status": "preprint"}
+{"id": "arXiv:2612.38965", "url": "https://arxiv.org/abs/2612.38965", "title": "Uncertainty-Weighted AoA Localization for UAV Swarms under Spatially Heterogeneous Turbulence", "first_seen": "2026-12-25", "status": "preprint"}
+{"id": "HF:2612.41454", "url": "https://huggingface.co/papers/2612.41454", "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison", "first_seen": "2026-12-25", "status": "open-source"}
+{"id": "alphaXiv:2612.39739", "url": "https://www.alphaxiv.org/abs/2612.39739", "title": "The Harness: One Agent Harness for Anything that Acts", "first_seen": "2026-12-25", "status": "open-source"}
