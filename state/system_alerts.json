@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-27T14:08:28.259142+00:00",
+  "checked_at": "2026-12-27T14:23:21.745571+00:00",
   "oauth": {
     "status": "ok",
     "age_days": 0.0,
     "testing_days_left": 7.0
   },
   "privacy_passed": true,
-  "public_files_scanned": 155,
+  "public_files_scanned": 157,
   "alerts": [
     {
       "id": "coverage-failed-2026-12-27",
