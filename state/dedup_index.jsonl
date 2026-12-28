@@ -237,3 +237,11 @@
 {"id": "arXiv:2612.39946", "url": "https://arxiv.org/abs/2612.39946", "title": "What Makes an LLM Swarm Police Itself?", "first_seen": "2026-12-27", "status": "open-source"}
 {"id": "HF:2612.41291", "url": "https://huggingface.co/papers/2612.41291", "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements", "first_seen": "2026-12-27", "status": "open-source"}
 {"id": "alphaXiv:2612.39768", "url": "https://www.alphaxiv.org/abs/2612.39768", "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula", "first_seen": "2026-12-27", "status": "preprint"}
+{"id": "NeurIPS2026:poster-153336", "url": "https://neurips.cc/virtual/2026/poster/153336", "title": "MoMHa: Multi-Objective Optimization of LLM Harnesses over Accuracy, Safety, and Tokens", "first_seen": "2026-12-28", "status": "peer-reviewed"}
+{"id": "ICML2026:v306-sun26an", "url": "https://proceedings.mlr.press/v306/sun26an.html", "title": "AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation", "first_seen": "2026-12-28", "status": "open-source"}
+{"id": "arXiv:2612.41017", "url": "https://arxiv.org/abs/2612.41017", "title": "GCL-MAD: Graph-Guided Conflict Localization for LLM Multi-Agent Debate", "first_seen": "2026-12-28", "status": "peer-reviewed"}
+{"id": "arXiv:2612.40340", "url": "https://arxiv.org/abs/2612.40340", "title": "Recursive Self-Improvement of Agentic Systems for Spacecraft Rendezvous Trajectory Design", "first_seen": "2026-12-28", "status": "preprint"}
+{"id": "arXiv:2612.40035", "url": "https://arxiv.org/abs/2612.40035", "title": "Robust Calibration of Interactive Verification Systems for LLM Agents", "first_seen": "2026-12-28", "status": "preprint"}
+{"id": "arXiv:2612.40285", "url": "https://arxiv.org/abs/2612.40285", "title": "Physics-informed Anomaly Detection for Unmanned Aerial Vehicles", "first_seen": "2026-12-28", "status": "preprint"}
+{"id": "HF:2612.41456", "url": "https://huggingface.co/papers/2612.41456", "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction", "first_seen": "2026-12-28", "status": "open-source"}
+{"id": "alphaXiv:2612.41057", "url": "https://www.alphaxiv.org/abs/2612.41057", "title": "Nesterov Policy Optimization", "first_seen": "2026-12-28", "status": "open-source"}
