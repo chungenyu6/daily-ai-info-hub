@@ -1,17 +1,17 @@
 {
-  "checked_at": "2027-01-01T14:05:51.947528+00:00",
+  "checked_at": "2027-01-02T14:06:30.083774+00:00",
   "oauth": {
     "status": "ok",
     "age_days": 0.0,
     "testing_days_left": 7.0
   },
   "privacy_passed": true,
-  "public_files_scanned": 184,
+  "public_files_scanned": 189,
   "alerts": [
     {
-      "id": "coverage-failed-2027-01-01",
+      "id": "coverage-failed-2027-01-02",
       "level": "warning",
-      "title": "2027-01-01 來源查詢出現降級（2 項失敗）",
+      "title": "2027-01-02 來源查詢出現降級（2 項失敗）",
       "detail": "失敗來源：OpenReview, Semantic Scholar。請檢查對應連接器與執行日誌。"
     }
   ]
